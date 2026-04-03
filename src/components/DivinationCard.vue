@@ -1,40 +1,44 @@
 <template>
-  <div 
-    class="divination-card" 
-    :class="{ disabled }"
-    @click="handleClick"
-  >
+  <div class="divination-card" :class="{ disabled }" @click="handleClick">
     <div class="card-content">
-      <div class="card-icon">{{ icon }}</div>
-      <h3 class="card-title">{{ title }}</h3>
-      <p class="card-description">{{ description }}</p>
-      <div class="card-process">{{ process }}</div>
+      <div class="card-icon">
+        {{ icon }}
+      </div>
+      <h3 class="card-title">
+        {{ title }}
+      </h3>
+      <p class="card-description">
+        {{ description }}
+      </p>
+      <div class="card-process">
+        {{ process }}
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 interface Props {
-  icon: string
-  title: string
-  description: string
-  process: string
-  disabled?: boolean
+  icon: string;
+  title: string;
+  description: string;
+  process: string;
+  disabled?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  disabled: false
-})
+  disabled: false,
+});
 
 const emit = defineEmits<{
-  (e: 'click'): void
-}>()
+  (e: 'click'): void;
+}>();
 
 const handleClick = () => {
   if (!props.disabled) {
-    emit('click')
+    emit('click');
   }
-}
+};
 </script>
 
 <style scoped lang="scss">

@@ -15,14 +15,14 @@ describe('签诗算卦算法测试', () => {
     const result = performQianShiDivination();
     expect(result).toHaveProperty('poem');
     expect(result).toHaveProperty('interpretation');
-    
+
     // 验证签诗对象结构
     expect(result.poem).toHaveProperty('number');
     expect(result.poem).toHaveProperty('title');
     expect(result.poem).toHaveProperty('content');
     expect(result.poem).toHaveProperty('explanation');
     expect(result.poem).toHaveProperty('meaning');
-    
+
     // 验证签诗编号在合理范围内
     expect(result.poem.number).toBeGreaterThanOrEqual(1);
     expect(result.poem.number).toBeLessThanOrEqual(100);
@@ -36,7 +36,7 @@ describe('签诗算卦算法测试', () => {
       const result = performQianShiDivination();
       results.push(result.poem.number);
     }
-    
+
     // 检查是否至少有一些不同的结果（随机性测试）
     const uniqueResults = [...new Set(results)];
     expect(uniqueResults.length).toBeGreaterThan(1);
@@ -45,13 +45,13 @@ describe('签诗算卦算法测试', () => {
   // 测试解释功能
   test('签诗解释功能测试', () => {
     const result = performQianShiDivination();
-    
+
     // 检查解释是否包含必要的信息
     expect(result.interpretation).toContain('您抽到的是');
     expect(result.interpretation).toContain('签诗内容');
     expect(result.interpretation).toContain('签诗解释');
     expect(result.interpretation).toContain('寓意');
-    
+
     // 检查是否包含具体的签诗信息
     expect(result.interpretation).toContain(result.poem.title);
     expect(result.interpretation).toContain(result.poem.content);

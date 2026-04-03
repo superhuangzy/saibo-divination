@@ -1,30 +1,30 @@
 <template>
-  <div class="cyber-animation" ref="animationContainer">
+  <div ref="animationContainer" class="cyber-animation">
     <div class="animation-content">
-      <slot></slot>
+      <slot />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-import { gsap } from 'gsap'
+import { ref, onMounted, onUnmounted } from 'vue';
+import { gsap } from 'gsap';
 
 interface Props {
-  animationType?: 'pulse' | 'float' | 'glitch' | 'scanline'
-  duration?: number
+  animationType?: 'pulse' | 'float' | 'glitch' | 'scanline';
+  duration?: number;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   animationType: 'pulse',
-  duration: 2
-})
+  duration: 2,
+});
 
-const animationContainer = ref<HTMLElement | null>(null)
-let animationInstance: gsap.core.Tween | null = null
+const animationContainer = ref<HTMLElement | null>(null);
+let animationInstance: gsap.core.Tween | null = null;
 
 const playAnimation = () => {
-  if (!animationContainer.value) return
+  if (!animationContainer.value) return;
 
   switch (props.animationType) {
     case 'pulse':
@@ -34,20 +34,20 @@ const playAnimation = () => {
         duration: props.duration,
         repeat: -1,
         yoyo: true,
-        ease: "power1.inOut"
-      })
-      break
-      
+        ease: 'power1.inOut',
+      });
+      break;
+
     case 'float':
       animationInstance = gsap.to(animationContainer.value, {
         y: -10,
         duration: props.duration,
         repeat: -1,
         yoyo: true,
-        ease: "power1.inOut"
-      })
-      break
-      
+        ease: 'power1.inOut',
+      });
+      break;
+
     case 'glitch':
       // 简化的故障效果
       animationInstance = gsap.to(animationContainer.value, {
@@ -56,25 +56,25 @@ const playAnimation = () => {
         repeat: -1,
         yoyo: true,
         repeatRefresh: true,
-        ease: "steps(2)"
-      })
-      break
-      
+        ease: 'steps(2)',
+      });
+      break;
+
     case 'scanline':
       // 扫描线效果需要额外的元素
-      break
+      break;
   }
-}
+};
 
 onMounted(() => {
-  playAnimation()
-})
+  playAnimation();
+});
 
 onUnmounted(() => {
   if (animationInstance) {
-    animationInstance.kill()
+    animationInstance.kill();
   }
-})
+});
 </script>
 
 <style scoped lang="scss">

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { RouterView } from 'vue-router'
-import CyberHeader from './components/CyberHeader.vue'
+import { RouterView } from 'vue-router';
+import CyberHeader from './components/CyberHeader.vue';
 </script>
 
 <template>

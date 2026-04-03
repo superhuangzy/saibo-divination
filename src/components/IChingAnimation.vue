@@ -1,181 +1,197 @@
 <template>
   <div class="iching-animation-container">
-    <div class="coins-container" ref="coinsContainer">
+    <div ref="coinsContainer" class="coins-container">
       <!-- 投掷动画 -->
       <div v-if="isTossing" class="tossing-animation">
         <div class="hexagram-title">易经六爻占卜</div>
-        
-        <div 
-          v-for="(coin, index) in coins" 
+
+        <div
+          v-for="(coin, index) in coins"
           :key="index"
           class="coin"
           :class="{ tossing: coin.isTossing, landed: coin.isLanded }"
           :style="getCoinStyle(index)"
         >
           <div class="coin-inner">
-            <div class="coin-front">{{ coin.side === 'front' ? '正' : '反' }}</div>
-            <div class="coin-back">{{ coin.side === 'front' ? '反' : '正' }}</div>
+            <div class="coin-front">
+              {{ coin.side === 'front' ? '正' : '反' }}
+            </div>
+            <div class="coin-back">
+              {{ coin.side === 'front' ? '反' : '正' }}
+            </div>
           </div>
         </div>
-        
+
         <div class="toss-progress">
           <div class="progress-bar">
-            <div class="progress-fill" :style="{ width: progressPercent + '%' }"></div>
+            <div class="progress-fill" :style="{ width: progressPercent + '%' }" />
           </div>
-          <div class="progress-text">{{ tossProgressText }}</div>
+          <div class="progress-text">
+            {{ tossProgressText }}
+          </div>
         </div>
-        
+
         <div class="yao-progress">
-          <div class="yao-indicator" v-for="(_, idx) in 6" :key="idx">
-            <div class="yao-dot" :class="{ 
-              'completed': idx < currentYao, 
-              'current': idx === currentYao,
-              'pending': idx > currentYao 
-            }"></div>
-            <div class="yao-label">{{ getYaoPosition(idx) }}</div>
+          <div v-for="(_, idx) in 6" :key="idx" class="yao-indicator">
+            <div
+              class="yao-dot"
+              :class="{
+                completed: idx < currentYao,
+                current: idx === currentYao,
+                pending: idx > currentYao,
+              }"
+            />
+            <div class="yao-label">
+              {{ getYaoPosition(idx) }}
+            </div>
           </div>
         </div>
       </div>
-      
+
       <!-- 六爻结果展示 -->
       <div v-else-if="showHexagram" class="hexagram-result">
         <div class="result-header">
           <h2>卦象结果</h2>
           <div class="hexagram-number">第{{ hexagramNumber }}卦</div>
         </div>
-        
+
         <div class="yao-container">
-          <div 
-            v-for="(yao, index) in yaoResults" 
+          <div
+            v-for="(yao, index) in yaoResults"
             :key="index"
             class="yao-line"
             :class="getYaoClass(yao)"
           >
             <div class="yao-content">
-              <div class="yao-symbol">{{ getYaoSymbol(yao) }}</div>
-              <div class="yao-position">{{ getYaoPosition(index) }}</div>
+              <div class="yao-symbol">
+                {{ getYaoSymbol(yao) }}
+              </div>
+              <div class="yao-position">
+                {{ getYaoPosition(index) }}
+              </div>
             </div>
           </div>
         </div>
-        
+
         <div class="hexagram-info">
-          <div class="changing-info" v-if="changingLines.length > 0">
+          <div v-if="changingLines.length > 0" class="changing-info">
             变爻: {{ changingLines.length }}个
           </div>
         </div>
       </div>
-      
+
       <!-- 开始按钮 -->
       <div v-else class="start-section">
         <div class="start-button" @click="startTossing">
           <div class="button-text">点击开始投币</div>
           <div class="button-subtext">六爻占卜</div>
         </div>
-        <div class="toss-instruction">
-          需要投掷三次硬币生成一爻，共六次生成六爻
-        </div>
+        <div class="toss-instruction">需要投掷三次硬币生成一爻，共六次生成六爻</div>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed } from 'vue';
 
 interface Coin {
-  side: 'front' | 'back'
-  isTossing: boolean
-  isLanded: boolean
+  side: 'front' | 'back';
+  isTossing: boolean;
+  isLanded: boolean;
 }
 
 interface YaoResult {
-  type: 'yin' | 'yang'
-  isChanging: boolean
+  type: 'yin' | 'yang';
+  isChanging: boolean;
 }
 
 const emit = defineEmits<{
-  (e: 'complete', result: { yao: number[], changingLines: boolean[], hexagramNumber: number }): void
-}>()
+  (
+    e: 'complete',
+    result: { yao: number[]; changingLines: boolean[]; hexagramNumber: number }
+  ): void;
+}>();
 
-const isTossing = ref(false)
-const showHexagram = ref(false)
-const currentYao = ref(0)
-const tossStep = ref(0)
-const coins = ref<Coin[]>([])
-const yaoResults = ref<YaoResult[]>([])
-const hexagramNumber = ref(0)
-const changingLines = ref<number[]>([])
-const progressPercent = ref(0)
+const isTossing = ref(false);
+const showHexagram = ref(false);
+const currentYao = ref(0);
+const tossStep = ref(0);
+const coins = ref<Coin[]>([]);
+const yaoResults = ref<YaoResult[]>([]);
+const hexagramNumber = ref(0);
+const changingLines = ref<number[]>([]);
+const progressPercent = ref(0);
 
 const tossProgressText = computed(() => {
-  if (currentYao.value === 0 && tossStep.value === 0) return "准备投掷第一爻..."
-  if (tossStep.value === 0) return `准备投掷第${currentYao.value + 1}爻...`
-  return `第${currentYao.value + 1}爻第${tossStep.value}次投掷`
-})
+  if (currentYao.value === 0 && tossStep.value === 0) return '准备投掷第一爻...';
+  if (tossStep.value === 0) return `准备投掷第${currentYao.value + 1}爻...`;
+  return `第${currentYao.value + 1}爻第${tossStep.value}次投掷`;
+});
 
 const getYaoClass = (yao: YaoResult) => {
   return {
     'yin-line': yao.type === 'yin',
     'yang-line': yao.type === 'yang',
-    'changing': yao.isChanging
-  }
-}
+    changing: yao.isChanging,
+  };
+};
 
 const getYaoSymbol = (yao: YaoResult) => {
   if (yao.type === 'yang') {
-    return yao.isChanging ? '━━━ ○' : '━━━━━'
+    return yao.isChanging ? '━━━ ○' : '━━━━━';
   } else {
-    return yao.isChanging ? '━ ━ ✕' : '━ ━ ━'
+    return yao.isChanging ? '━ ━ ✕' : '━ ━ ━';
   }
-}
+};
 
 const getYaoPosition = (index: number) => {
-  const positions = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻']
-  return positions[5 - index]
-}
+  const positions = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'];
+  return positions[5 - index];
+};
 
 const getCoinStyle = (index: number) => {
   return {
     '--index': index,
-    'animation-delay': `${index * 0.2}s`
-  }
-}
+    'animation-delay': `${index * 0.2}s`,
+  };
+};
 
 const startTossing = () => {
-  isTossing.value = true
-  currentYao.value = 0
-  tossStep.value = 0
-  yaoResults.value = []
-  progressPercent.value = 0
-  generateYao()
-}
+  isTossing.value = true;
+  currentYao.value = 0;
+  tossStep.value = 0;
+  yaoResults.value = [];
+  progressPercent.value = 0;
+  generateYao();
+};
 
 const generateYao = () => {
   if (currentYao.value < 6) {
-    tossStep.value = 0
+    tossStep.value = 0;
     // 更新进度
-    progressPercent.value = (currentYao.value / 6) * 100
-    tossCoins()
+    progressPercent.value = (currentYao.value / 6) * 100;
+    tossCoins();
   } else {
     // 完成所有爻的生成
-    progressPercent.value = 100
-    calculateHexagram()
-    showHexagram.value = true
-    isTossing.value = false
-    
+    progressPercent.value = 100;
+    calculateHexagram();
+    showHexagram.value = true;
+    isTossing.value = false;
+
     // 发送完成事件
-    const yaoValues = yaoResults.value.map(yao => yao.type === 'yang' ? 2 : 3)
-    const changingFlags = yaoResults.value.map(yao => yao.isChanging)
-    
+    const yaoValues = yaoResults.value.map(yao => (yao.type === 'yang' ? 2 : 3));
+    const changingFlags = yaoResults.value.map(yao => yao.isChanging);
+
     setTimeout(() => {
       emit('complete', {
         yao: yaoValues,
         changingLines: changingFlags,
-        hexagramNumber: hexagramNumber.value
-      })
-    }, 2000)
+        hexagramNumber: hexagramNumber.value,
+      });
+    }, 2000);
   }
-}
+};
 
 const tossCoins = () => {
   if (tossStep.value < 3) {
@@ -183,87 +199,92 @@ const tossCoins = () => {
     coins.value = Array.from({ length: 3 }, () => ({
       side: Math.random() > 0.5 ? 'front' : 'back',
       isTossing: true,
-      isLanded: false
-    }))
-    
+      isLanded: false,
+    }));
+
     // 模拟投掷动画
     setTimeout(() => {
       // 硬币落地
       coins.value.forEach(coin => {
-        coin.isTossing = false
-        coin.isLanded = true
-      })
-      
-      tossStep.value++
-      
+        coin.isTossing = false;
+        coin.isLanded = true;
+      });
+
+      tossStep.value++;
+
       // 继续下一次投掷或生成爻
       setTimeout(() => {
         if (tossStep.value < 3) {
-          tossCoins()
+          tossCoins();
         } else {
           // 三次投掷完成，生成爻
-          generateYaoResult()
+          generateYaoResult();
         }
-      }, 1000)
-    }, 2000)
+      }, 1000);
+    }, 2000);
   }
-}
+};
 
 const generateYaoResult = () => {
   // 计算爻的类型
-  const frontCount = coins.value.filter(coin => coin.side === 'front').length
-  const backCount = 3 - frontCount
-  
-  let yaoType: 'yin' | 'yang'
-  let isChanging = false
-  
+  const frontCount = coins.value.filter(coin => coin.side === 'front').length;
+  const backCount = 3 - frontCount;
+
+  let yaoType: 'yin' | 'yang';
+  let isChanging = false;
+
   // 根据传统规则确定爻的类型
   if (frontCount === 3) {
     // 三正面为老阳爻（变爻）
-    yaoType = 'yang'
-    isChanging = true
+    yaoType = 'yang';
+    isChanging = true;
   } else if (backCount === 3) {
     // 三反面为老阴爻（变爻）
-    yaoType = 'yin'
-    isChanging = true
+    yaoType = 'yin';
+    isChanging = true;
   } else if (frontCount === 2) {
     // 两正面一反面为少阳爻（不变爻）
-    yaoType = 'yang'
+    yaoType = 'yang';
   } else {
     // 两反面一正面为少阴爻（不变爻）
-    yaoType = 'yin'
+    yaoType = 'yin';
   }
-  
+
   yaoResults.value.push({
     type: yaoType,
-    isChanging
-  })
-  
+    isChanging,
+  });
+
   if (isChanging) {
-    changingLines.value.push(currentYao.value)
+    changingLines.value.push(currentYao.value);
   }
-  
-  currentYao.value++
-  
+
+  currentYao.value++;
+
   // 继续生成下一个爻
   setTimeout(() => {
-    generateYao()
-  }, 1500)
-}
+    generateYao();
+  }, 1500);
+};
 
 const calculateHexagram = () => {
   // 计算卦象编号
-  let binary = ""
+  let binary = '';
   for (let i = 5; i >= 0; i--) {
-    if (yaoResults.value && Array.isArray(yaoResults.value) && i < yaoResults.value.length && yaoResults.value[i]) {
-      binary += yaoResults.value[i]!.type === 'yang' ? "1" : "0"
+    if (
+      yaoResults.value &&
+      Array.isArray(yaoResults.value) &&
+      i < yaoResults.value.length &&
+      yaoResults.value[i]
+    ) {
+      binary += yaoResults.value[i]!.type === 'yang' ? '1' : '0';
     } else {
-      binary += "0" // 如果yaoResults[i]不存在，默认为阴爻
+      binary += '0'; // 如果yaoResults[i]不存在，默认为阴爻
     }
   }
-  
-  hexagramNumber.value = parseInt(binary, 2) + 1
-}
+
+  hexagramNumber.value = parseInt(binary, 2) + 1;
+};
 </script>
 
 <style scoped lang="scss">
@@ -316,12 +337,12 @@ const calculateHexagram = () => {
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
-  
+
   &:hover {
     transform: scale(1.05);
     box-shadow: 0 0 40px rgba(188, 19, 254, 0.9);
   }
-  
+
   &::before {
     content: '';
     position: absolute;
@@ -332,7 +353,7 @@ const calculateHexagram = () => {
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
     transition: 0.5s;
   }
-  
+
   &:hover::before {
     left: 100%;
   }
@@ -379,7 +400,7 @@ const calculateHexagram = () => {
   transform: translate(-50%, -50%);
   left: 50%;
   top: 50%;
-  
+
   &.tossing {
     animation: toss 1.5s ease-in-out infinite;
   }
@@ -396,7 +417,8 @@ const calculateHexagram = () => {
   transition: transform 0.8s;
 }
 
-.coin-front, .coin-back {
+.coin-front,
+.coin-back {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -425,16 +447,30 @@ const calculateHexagram = () => {
 }
 
 @keyframes toss {
-  0% { transform: translate(-50%, -50%) rotate(0deg); }
-  25% { transform: translate(-50%, -50%) rotate(180deg) translateY(-80px); }
-  50% { transform: translate(-50%, -50%) rotate(360deg) translateY(0); }
-  75% { transform: translate(-50%, -50%) rotate(540deg) translateY(-40px); }
-  100% { transform: translate(-50%, -50%) rotate(720deg); }
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  25% {
+    transform: translate(-50%, -50%) rotate(180deg) translateY(-80px);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(360deg) translateY(0);
+  }
+  75% {
+    transform: translate(-50%, -50%) rotate(540deg) translateY(-40px);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(720deg);
+  }
 }
 
 @keyframes land {
-  0% { transform: translate(-50%, -50%) rotate(0deg); }
-  100% { transform: translate(-50%, -50%) rotate(360deg); }
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
 .toss-progress {
@@ -492,27 +528,33 @@ const calculateHexagram = () => {
   margin-bottom: 5px;
   background: #333;
   border: 1px solid #666;
-  
+
   &.completed {
     background: #00f0ff;
     box-shadow: 0 0 8px rgba(0, 240, 255, 0.7);
   }
-  
+
   &.current {
     background: #bc13fe;
     box-shadow: 0 0 12px rgba(188, 19, 254, 0.9);
     animation: pulse 1.5s infinite;
   }
-  
+
   &.pending {
     background: #333;
   }
 }
 
 @keyframes pulse {
-  0% { box-shadow: 0 0 8px rgba(188, 19, 254, 0.7); }
-  50% { box-shadow: 0 0 15px rgba(188, 19, 254, 0.9); }
-  100% { box-shadow: 0 0 8px rgba(188, 19, 254, 0.7); }
+  0% {
+    box-shadow: 0 0 8px rgba(188, 19, 254, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(188, 19, 254, 0.9);
+  }
+  100% {
+    box-shadow: 0 0 8px rgba(188, 19, 254, 0.7);
+  }
 }
 
 .yao-label {
@@ -557,17 +599,17 @@ const calculateHexagram = () => {
   text-align: center;
   transition: all 0.3s ease;
   animation: fadeIn 0.5s ease-out;
-  
+
   &.yang-line {
     background: rgba(188, 19, 254, 0.2);
     border: 1px solid #bc13fe;
   }
-  
+
   &.yin-line {
     background: rgba(0, 240, 255, 0.2);
     border: 1px solid #00f0ff;
   }
-  
+
   &.changing {
     box-shadow: 0 0 20px rgba(255, 255, 0, 0.7);
     animation: pulse 2s infinite;
@@ -575,8 +617,14 @@ const calculateHexagram = () => {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .yao-content {

@@ -1,36 +1,36 @@
 <template>
-  <button 
-    class="cyber-button" 
+  <button
+    class="cyber-button"
     :class="[variant, size, { disabled }]"
     :disabled="disabled"
     @click="handleClick"
   >
-    <slot></slot>
+    <slot />
   </button>
 </template>
 
 <script setup lang="ts">
 interface Props {
-  variant?: 'primary' | 'secondary' | 'ghost'
-  size?: 'small' | 'medium' | 'large'
-  disabled?: boolean
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'small' | 'medium' | 'large';
+  disabled?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   variant: 'primary',
   size: 'medium',
-  disabled: false
-})
+  disabled: false,
+});
 
 const emit = defineEmits<{
-  (e: 'click'): void
-}>()
+  (e: 'click'): void;
+}>();
 
 const handleClick = () => {
   if (!props.disabled) {
-    emit('click')
+    emit('click');
   }
-}
+};
 </script>
 
 <style scoped lang="scss">

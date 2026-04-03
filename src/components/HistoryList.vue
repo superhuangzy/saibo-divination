@@ -1,91 +1,83 @@
 <template>
   <div class="history-list">
-    <div 
-      class="history-item" 
-      v-for="record in records" 
-      :key="record.id"
-    >
+    <div v-for="record in records" :key="record.id" class="history-item">
       <div class="item-header">
-        <div class="item-type">{{ getDivinationTypeName(record.type) }}</div>
-        <div class="item-date">{{ formatDate(record.timestamp) }}</div>
-      </div>
-      
-      <div class="item-content">
-        <div class="item-icon">{{ getResultIcon(record.type) }}</div>
-        <div class="item-details">
-          <div class="item-question" v-if="record.question">
-            <strong>问题:</strong> {{ record.question }}
-          </div>
-          <div class="item-interpretation">
-            <strong>解读:</strong> {{ record.interpretation }}
-          </div>
+        <div class="item-type">
+          {{ getDivinationTypeName(record.type) }}
+        </div>
+        <div class="item-date">
+          {{ formatDate(record.timestamp) }}
         </div>
       </div>
-      
-      <div class="item-actions" v-if="showActions">
-        <CyberButton 
-          variant="secondary" 
-          size="small" 
-          @click="$emit('view', record.id)"
-        >
+
+      <div class="item-content">
+        <div class="item-icon">
+          {{ getResultIcon(record.type) }}
+        </div>
+        <div class="item-details">
+          <div v-if="record.question" class="item-question">
+            <strong>问题:</strong> {{ record.question }}
+          </div>
+          <div class="item-interpretation"><strong>解读:</strong> {{ record.interpretation }}</div>
+        </div>
+      </div>
+
+      <div v-if="showActions" class="item-actions">
+        <CyberButton variant="secondary" size="small" @click="$emit('view', record.id)">
           查看详情
         </CyberButton>
-        <CyberButton 
-          variant="ghost" 
-          size="small" 
-          @click="$emit('delete', record.id)"
-        >
+        <CyberButton variant="ghost" size="small" @click="$emit('delete', record.id)">
           删除
         </CyberButton>
       </div>
     </div>
-    
-    <div class="no-records" v-if="records.length === 0">
+
+    <div v-if="records.length === 0" class="no-records">
       <p>{{ emptyText }}</p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import CyberButton from './CyberButton.vue'
-import { useDivinationStore } from '../store/divination'
-import type { DivinationRecord } from '../store/index'
+import CyberButton from './CyberButton.vue';
+import { useDivinationStore } from '../store/divination';
+import type { DivinationRecord } from '../store/index';
 
 interface Props {
-  records: DivinationRecord[]
-  showActions?: boolean
-  emptyText?: string
+  records: DivinationRecord[];
+  showActions?: boolean;
+  emptyText?: string;
 }
 
 withDefaults(defineProps<Props>(), {
   showActions: true,
-  emptyText: '暂无历史记录'
-})
+  emptyText: '暂无历史记录',
+});
 
 defineEmits<{
-  (e: 'view', id: string): void
-  (e: 'delete', id: string): void
-}>()
+  (e: 'view', id: string): void;
+  (e: 'delete', id: string): void;
+}>();
 
-const divinationStore = useDivinationStore()
+const divinationStore = useDivinationStore();
 
 const getDivinationTypeName = (typeId: string) => {
-  const type = divinationStore.getDivinationTypeById(typeId)
-  return type ? type.name : typeId
-}
+  const type = divinationStore.getDivinationTypeById(typeId);
+  return type ? type.name : typeId;
+};
 
 const getResultIcon = (typeId: string) => {
   const icons: Record<string, string> = {
     iChing: '🔮',
     tarot: '🃏',
-    qianShi: '🎋'
-  }
-  return icons[typeId] || '🔮'
-}
+    qianShi: '🎋',
+  };
+  return icons[typeId] || '🔮';
+};
 
 const formatDate = (timestamp: number) => {
-  return new Date(timestamp).toLocaleString('zh-CN')
-}
+  return new Date(timestamp).toLocaleString('zh-CN');
+};
 </script>
 
 <style scoped lang="scss">
@@ -135,13 +127,15 @@ const formatDate = (timestamp: number) => {
   flex: 1;
 }
 
-.item-question, .item-interpretation {
+.item-question,
+.item-interpretation {
   color: #00f0ff;
   margin-bottom: 0.5rem;
   line-height: 1.4;
 }
 
-.item-question strong, .item-interpretation strong {
+.item-question strong,
+.item-interpretation strong {
   color: #ff00ff;
 }
 

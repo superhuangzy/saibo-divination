@@ -31,7 +31,7 @@ body {
 ::-webkit-scrollbar-thumb {
   background: $neon-purple;
   border-radius: 4px;
-  
+
   &:hover {
     background: $neon-blue;
   }
@@ -42,7 +42,7 @@ a {
   color: $neon-blue;
   text-decoration: none;
   transition: all 0.3s ease;
-  
+
   &:hover {
     color: $neon-pink;
     text-shadow: 0 0 5px rgba($neon-pink, 0.5);
@@ -50,14 +50,16 @@ a {
 }
 
 // 输入框样式
-input, textarea, select {
+input,
+textarea,
+select {
   background: rgba(8, 8, 16, 0.7);
   border: 1px solid $border-purple;
   border-radius: 5px;
   padding: 0.5rem;
   color: $text-primary;
   font-family: inherit;
-  
+
   &:focus {
     outline: none;
     border-color: $neon-blue;
@@ -72,7 +74,12 @@ textarea {
 }
 
 // 标题样式
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   margin-bottom: 1rem;
   @include gradient-text();
 }
@@ -97,7 +104,8 @@ p {
 }
 
 // 列表样式
-ul, ol {
+ul,
+ol {
   margin-bottom: 1rem;
   padding-left: 1.5rem;
 }
@@ -117,19 +125,19 @@ li {
 .cyber-grid {
   display: grid;
   gap: 2rem;
-  
+
   &.grid-cols-1 {
     grid-template-columns: 1fr;
   }
-  
+
   &.grid-cols-2 {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   }
-  
+
   &.grid-cols-3 {
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   }
-  
+
   @include respond-to(mobile) {
     gap: 1rem;
   }
@@ -138,11 +146,11 @@ li {
 // 赛博朋克面板
 .cyber-panel {
   @include cyber-card();
-  
+
   &.secondary {
     border-color: $neon-blue;
     box-shadow: 0 0 15px rgba($neon-blue, 0.2);
-    
+
     &:hover {
       box-shadow: 0 5px 25px rgba($neon-blue, 0.5);
       border-color: $neon-purple;
@@ -153,37 +161,37 @@ li {
 // 赛博朋克按钮
 .cyber-button {
   @include cyber-button();
-  
+
   &.secondary {
     background: transparent;
     border: 1px solid $neon-blue;
     color: $neon-blue;
     box-shadow: 0 0 15px rgba($neon-blue, 0.3);
-    
+
     &:hover:not(:disabled) {
       background: rgba($neon-blue, 0.1);
       box-shadow: 0 5px 20px rgba($neon-blue, 0.5);
     }
   }
-  
+
   &.ghost {
     background: transparent;
     border: 1px solid $neon-purple;
     color: $neon-purple;
     box-shadow: 0 0 15px rgba($neon-purple, 0.2);
-    
+
     &:hover:not(:disabled) {
       background: rgba($neon-purple, 0.1);
       box-shadow: 0 5px 20px rgba($neon-purple, 0.3);
     }
   }
-  
+
   &.small {
     padding: 8px 15px;
     font-size: 0.9rem;
     border-radius: 20px;
   }
-  
+
   &.large {
     padding: 15px 35px;
     font-size: 1.1rem;
@@ -198,7 +206,7 @@ li {
   font-weight: 700;
   margin-bottom: 1rem;
   text-align: center;
-  
+
   &.glitch {
     @include glitch-effect();
   }
@@ -225,8 +233,12 @@ li {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 // 响应式设计
@@ -234,11 +246,11 @@ li {
   .cyber-title {
     font-size: 2rem;
   }
-  
+
   .cyber-subtitle {
     font-size: 1rem;
   }
-  
+
   .cyber-button {
     padding: 10px 20px;
   }

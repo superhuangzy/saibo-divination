@@ -1,68 +1,65 @@
 <template>
   <div class="qianshi-animation-container">
-    <div class="qianshi-container" ref="qianshiContainer">
+    <div ref="qianshiContainer" class="qianshi-container">
       <!-- 签筒 -->
       <div v-if="!isDrawing" class="qiantong-section">
-        <div class="qiantong" @click="startDrawing" :class="{ disabled: isDrawing }">
+        <div class="qiantong" :class="{ disabled: isDrawing }" @click="startDrawing">
           <div class="qiantong-body">
-            <div class="qiantong-top"></div>
-            <div class="qiantong-middle"></div>
-            <div class="qiantong-bottom"></div>
+            <div class="qiantong-top" />
+            <div class="qiantong-middle" />
+            <div class="qiantong-bottom" />
             <div class="qian-sticks">
-              <div 
-                v-for="n in 30" 
-                :key="n" 
+              <div
+                v-for="n in 30"
+                :key="n"
                 class="qian-stick"
                 :style="{ transform: `rotate(${n * 12}deg) translateY(-90px)` }"
-              ></div>
+              />
             </div>
           </div>
-          <div class="qiantong-glow"></div>
+          <div class="qiantong-glow" />
         </div>
         <div class="draw-hint">点击签筒开始抽签</div>
         <div class="draw-subtitle">虔诚祈祷后点击</div>
       </div>
-      
+
       <!-- 抽签动画 -->
       <div v-else-if="isDrawing" class="drawing-animation">
         <div class="qiantong-wrapper">
           <div class="qiantong-shaking">
             <div class="qiantong">
               <div class="qiantong-body">
-                <div class="qiantong-top"></div>
-                <div class="qiantong-middle"></div>
-                <div class="qiantong-bottom"></div>
+                <div class="qiantong-top" />
+                <div class="qiantong-middle" />
+                <div class="qiantong-bottom" />
                 <div class="qian-sticks">
-                  <div 
-                    v-for="n in 30" 
-                    :key="n" 
+                  <div
+                    v-for="n in 30"
+                    :key="n"
                     class="qian-stick"
                     :style="{ transform: `rotate(${n * 12 + shakeAngle}deg) translateY(-90px)` }"
-                  ></div>
+                  />
                 </div>
               </div>
-              <div class="qiantong-glow"></div>
+              <div class="qiantong-glow" />
             </div>
           </div>
-          
-          <div class="floating-sticks" v-if="showFloatingSticks">
-            <div 
-              v-for="n in 5" 
-              :key="n"
-              class="floating-stick"
-              :style="getFloatingStickStyle(n)"
-            ></div>
+
+          <div v-if="showFloatingSticks" class="floating-sticks">
+            <div v-for="n in 5" :key="n" class="floating-stick" :style="getFloatingStickStyle(n)" />
           </div>
         </div>
-        
+
         <div class="progress-container">
           <div class="progress-bar">
-            <div class="progress-fill" :style="{ width: progressPercent + '%' }"></div>
+            <div class="progress-fill" :style="{ width: progressPercent + '%' }" />
           </div>
-          <div class="progress-text">{{ drawProgressText }}</div>
+          <div class="progress-text">
+            {{ drawProgressText }}
+          </div>
         </div>
       </div>
-      
+
       <!-- 签诗结果 -->
       <div v-else-if="showResult" class="result-section">
         <div class="qian-card">
@@ -70,27 +67,37 @@
             <div class="qian-symbol">筶</div>
             <div class="qian-number">第{{ qianNumber }}签</div>
           </div>
-          <div class="qian-title">{{ qianTitle }}</div>
-          <div class="qian-divider"></div>
-          <div class="qian-content">{{ qianContent }}</div>
+          <div class="qian-title">
+            {{ qianTitle }}
+          </div>
+          <div class="qian-divider" />
+          <div class="qian-content">
+            {{ qianContent }}
+          </div>
         </div>
-        
+
         <div class="result-actions">
           <button class="cyber-button" @click="revealPoem">查看签诗详解</button>
         </div>
       </div>
-      
+
       <!-- 签诗内容 -->
       <div v-else-if="showPoem" class="poem-section">
         <div class="poem-card">
           <div class="poem-header">
             <div class="poem-number">第{{ qianNumber }}签</div>
-            <div class="poem-title">{{ qianTitle }}</div>
+            <div class="poem-title">
+              {{ qianTitle }}
+            </div>
           </div>
-          <div class="poem-divider"></div>
-          <div class="poem-content">{{ qianContent }}</div>
-          <div class="poem-divider"></div>
-          <div class="poem-explanation">{{ qianExplanation }}</div>
+          <div class="poem-divider" />
+          <div class="poem-content">
+            {{ qianContent }}
+          </div>
+          <div class="poem-divider" />
+          <div class="poem-explanation">
+            {{ qianExplanation }}
+          </div>
         </div>
       </div>
     </div>
@@ -98,136 +105,137 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onUnmounted } from 'vue'
-import { performQianShiDivination } from '../utils/divinationAlgorithms/qianShi'
+import { ref, computed, onUnmounted } from 'vue';
+import { performQianShiDivination } from '../utils/divinationAlgorithms/qianShi';
 
 const emit = defineEmits<{
-  (e: 'complete', qianNumber: number): void
-}>()
+  (e: 'complete', qianNumber: number): void;
+}>();
 
-const isDrawing = ref(false)
-const showResult = ref(false)
-const showPoem = ref(false)
-const qianNumber = ref(0)
-const qianTitle = ref('')
-const qianContent = ref('')
-const qianExplanation = ref('')
-const shakeAngle = ref(0)
-const drawStep = ref(0)
-const shakeInterval = ref<number | null>(null)
-const showFloatingSticks = ref(false)
-const progressPercent = ref(0)
+const isDrawing = ref(false);
+const showResult = ref(false);
+const showPoem = ref(false);
+const qianNumber = ref(0);
+const qianTitle = ref('');
+const qianContent = ref('');
+const qianExplanation = ref('');
+const shakeAngle = ref(0);
+const drawStep = ref(0);
+const shakeInterval = ref<number | null>(null);
+const showFloatingSticks = ref(false);
+const progressPercent = ref(0);
 
 const drawProgressText = computed(() => {
-  if (drawStep.value === 0) return "虔诚祈祷中..."
-  if (drawStep.value === 1) return "摇动签筒中..."
-  if (drawStep.value === 2) return "签诗即将出现..."
-  return "抽签完成!"
-})
+  if (drawStep.value === 0) return '虔诚祈祷中...';
+  if (drawStep.value === 1) return '摇动签筒中...';
+  if (drawStep.value === 2) return '签诗即将出现...';
+  return '抽签完成!';
+});
 
 const getFloatingStickStyle = (index: number) => {
   return {
     '--index': index,
-    'animation-delay': `${index * 0.3}s`
-  }
-}
+    'animation-delay': `${index * 0.3}s`,
+  };
+};
 
 const startDrawing = () => {
   // 防止重复点击
-  if (isDrawing.value) return
-  
-  isDrawing.value = true
-  showResult.value = false
-  showPoem.value = false
-  drawStep.value = 0
-  progressPercent.value = 0
-  
+  if (isDrawing.value) return;
+
+  isDrawing.value = true;
+  showResult.value = false;
+  showPoem.value = false;
+  drawStep.value = 0;
+  progressPercent.value = 0;
+
   // 第一步：祈祷动画
   setTimeout(() => {
-    drawStep.value = 1
-    progressPercent.value = 30
-    
+    drawStep.value = 1;
+    progressPercent.value = 30;
+
     // 开始摇动签筒
-    startShaking()
-    
+    startShaking();
+
     // 显示飞出的签
     setTimeout(() => {
-      showFloatingSticks.value = true
-    }, 1000)
-    
+      showFloatingSticks.value = true;
+    }, 1000);
+
     // 模拟抽签过程
     setTimeout(() => {
-      stopShaking()
-      drawStep.value = 2
-      progressPercent.value = 70
-      
+      stopShaking();
+      drawStep.value = 2;
+      progressPercent.value = 70;
+
       // 使用真实的签诗算法
       try {
-        const result = performQianShiDivination()
-        const selectedQian = result.poem
-        
-        qianNumber.value = selectedQian.number
-        qianTitle.value = selectedQian.title
-        qianContent.value = selectedQian.content
-        qianExplanation.value = selectedQian.explanation
+        const result = performQianShiDivination();
+        const selectedQian = result.poem;
+
+        qianNumber.value = selectedQian.number;
+        qianTitle.value = selectedQian.title;
+        qianContent.value = selectedQian.content;
+        qianExplanation.value = selectedQian.explanation;
       } catch (error) {
-        console.error("签诗抽取失败:", error)
+        console.error('签诗抽取失败:', error);
         // 使用默认签诗
-        qianNumber.value = 1
-        qianTitle.value = "第一签 - 上上签"
-        qianContent.value = "天开地辟作良缘，日吉时良万物全；若得此签非小可，人行忠正帝王宣。"
-        qianExplanation.value = "此签为上上签，表示天时地利人和，凡事皆吉。求得此签者，将会得到贵人相助，事业顺利，家庭和睦。"
+        qianNumber.value = 1;
+        qianTitle.value = '第一签 - 上上签';
+        qianContent.value = '天开地辟作良缘，日吉时良万物全；若得此签非小可，人行忠正帝王宣。';
+        qianExplanation.value =
+          '此签为上上签，表示天时地利人和，凡事皆吉。求得此签者，将会得到贵人相助，事业顺利，家庭和睦。';
       }
-      
+
       setTimeout(() => {
-        drawStep.value = 3
-        progressPercent.value = 100
-        
+        drawStep.value = 3;
+        progressPercent.value = 100;
+
         // 短暂延迟后再显示结果
         setTimeout(() => {
-          showResult.value = true
-          
+          showResult.value = true;
+
           // 发送完成事件
-          emit('complete', qianNumber.value)
-          
+          emit('complete', qianNumber.value);
+
           // 完成后再设置isDrawing为false，防止重复点击
           setTimeout(() => {
-            isDrawing.value = false
-          }, 500)
-        }, 1000)
-      }, 1500)
-    }, 3000)
-  }, 1000)
-}
+            isDrawing.value = false;
+          }, 500);
+        }, 1000);
+      }, 1500);
+    }, 3000);
+  }, 1000);
+};
 
 const startShaking = () => {
   if (shakeInterval.value) {
-    clearInterval(shakeInterval.value)
+    clearInterval(shakeInterval.value);
   }
-  
+
   shakeInterval.value = window.setInterval(() => {
-    shakeAngle.value = Math.sin(Date.now() / 100) * 40
-  }, 50) as unknown as number
-}
+    shakeAngle.value = Math.sin(Date.now() / 100) * 40;
+  }, 50) as unknown as number;
+};
 
 const stopShaking = () => {
   if (shakeInterval.value) {
-    clearInterval(shakeInterval.value)
-    shakeInterval.value = null
+    clearInterval(shakeInterval.value);
+    shakeInterval.value = null;
   }
-  shakeAngle.value = 0
-}
+  shakeAngle.value = 0;
+};
 
 const revealPoem = () => {
-  showResult.value = false
-  showPoem.value = true
-}
+  showResult.value = false;
+  showPoem.value = true;
+};
 
 onUnmounted(() => {
   if (shakeInterval.value) {
-    clearInterval(shakeInterval.value)
+    clearInterval(shakeInterval.value);
   }
-})
+});
 </script>
 
 <style scoped lang="scss">
@@ -274,7 +282,7 @@ onUnmounted(() => {
   cursor: pointer;
   perspective: 1000px;
   position: relative;
-  
+
   &.disabled {
     cursor: not-allowed;
     opacity: 0.7;
@@ -422,7 +430,8 @@ onUnmounted(() => {
     opacity: 1;
   }
   100% {
-    transform: translate(calc(-50% + var(--index) * 40px - 80px), -200px) rotate(calc(var(--index) * 30deg));
+    transform: translate(calc(-50% + var(--index) * 40px - 80px), -200px)
+      rotate(calc(var(--index) * 30deg));
     opacity: 0;
   }
 }
@@ -558,12 +567,12 @@ onUnmounted(() => {
   box-shadow: 0 0 20px rgba(188, 19, 254, 0.7);
   position: relative;
   overflow: hidden;
-  
+
   &:hover {
     transform: translateY(-3px);
     box-shadow: 0 5px 25px rgba(188, 19, 254, 0.9);
   }
-  
+
   &::before {
     content: '';
     position: absolute;
@@ -574,7 +583,7 @@ onUnmounted(() => {
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
     transition: 0.5s;
   }
-  
+
   &:hover::before {
     left: 100%;
   }
@@ -656,14 +665,26 @@ onUnmounted(() => {
 }
 
 @keyframes glow-pulse {
-  0% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); }
-  50% { box-shadow: 0 0 35px rgba(255, 215, 0, 0.9); }
-  100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); }
+  0% {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(255, 215, 0, 0.9);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+  }
 }
 
 @keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-15px); }
-  100% { transform: translateY(0px); }
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
 }
 </style>

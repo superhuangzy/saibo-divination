@@ -4,19 +4,23 @@
       <h1 class="cyber-title">选择算卦方式</h1>
       <p class="cyber-subtitle">选择您想要体验的算卦类型</p>
     </div>
-    
+
     <div class="content">
       <div class="divination-grid">
-        <div 
-          class="divination-card" 
-          v-for="type in divinationTypes" 
+        <div
+          v-for="type in divinationTypes"
           :key="type.id"
+          class="divination-card"
           @click="selectDivination(type.id)"
         >
-          <div class="card-icon">{{ getIcon(type.id) }}</div>
+          <div class="card-icon">
+            {{ getIcon(type.id) }}
+          </div>
           <h3>{{ type.name }}</h3>
           <p>{{ type.description }}</p>
-          <div class="card-process">{{ type.process }}</div>
+          <div class="card-process">
+            {{ type.process }}
+          </div>
         </div>
       </div>
     </div>
@@ -24,27 +28,23 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
-import { useDivinationStore } from '../store/divination'
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { useDivinationStore } from '../store/divination';
+import { DIVINATION_ICONS } from '../constants';
 
-const router = useRouter()
-const store = useDivinationStore()
+const router = useRouter();
+const store = useDivinationStore();
 
-const divinationTypes = ref(store.divinationTypes)
+const divinationTypes = ref(store.divinationTypes);
 
 const selectDivination = (typeId: string) => {
-  router.push(`/divination/${typeId}/process`)
-}
+  router.push(`/divination/${typeId}/process`);
+};
 
 const getIcon = (typeId: string) => {
-  const icons: Record<string, string> = {
-    iChing: '🔮',
-    tarot: '🃏',
-    qianShi: '🎋'
-  }
-  return icons[typeId] || '🔮'
-}
+  return DIVINATION_ICONS[typeId as keyof typeof DIVINATION_ICONS] || '🔮';
+};
 </script>
 
 <style scoped lang="scss">

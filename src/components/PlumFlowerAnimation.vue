@@ -5,104 +5,110 @@
       <div v-if="!isCalculating" class="input-section">
         <h3>梅花易数</h3>
         <p>请输入数字进行算卦</p>
-        
+
         <div class="number-inputs">
           <div class="input-group">
             <label for="number1">第一个数字</label>
             <div class="custom-number-input">
-              <button 
-                class="number-btn decrement" 
-                @click="decrementNumber('first')"
+              <button
+                class="number-btn decrement"
                 :disabled="isFirstNumberMin"
+                @click="decrementNumber('first')"
               >
                 -
               </button>
-              <input 
-                id="number1" 
-                type="number" 
-                v-model="firstNumber" 
-                min="1" 
+              <input
+                id="number1"
+                v-model="firstNumber"
+                type="number"
+                min="1"
                 max="9999"
                 placeholder="1-9999"
-                @input="validateInput('first', $event)"
                 class="number-input"
+                @input="validateInput('first', $event)"
               />
-              <button 
-                class="number-btn increment" 
-                @click="incrementNumber('first')"
+              <button
+                class="number-btn increment"
                 :disabled="isFirstNumberMax"
+                @click="incrementNumber('first')"
               >
                 +
               </button>
             </div>
           </div>
-          
+
           <div class="input-group">
             <label for="number2">第二个数字</label>
             <div class="custom-number-input">
-              <button 
-                class="number-btn decrement" 
-                @click="decrementNumber('second')"
+              <button
+                class="number-btn decrement"
                 :disabled="isSecondNumberMin"
+                @click="decrementNumber('second')"
               >
                 -
               </button>
-              <input 
-                id="number2" 
-                type="number" 
-                v-model="secondNumber" 
-                min="1" 
+              <input
+                id="number2"
+                v-model="secondNumber"
+                type="number"
+                min="1"
                 max="9999"
                 placeholder="1-9999"
-                @input="validateInput('second', $event)"
                 class="number-input"
+                @input="validateInput('second', $event)"
               />
-              <button 
-                class="number-btn increment" 
-                @click="incrementNumber('second')"
+              <button
+                class="number-btn increment"
                 :disabled="isSecondNumberMax"
+                @click="incrementNumber('second')"
               >
                 +
               </button>
             </div>
           </div>
         </div>
-        
-        <button class="cyber-button" @click="startCalculation" :disabled="!canCalculate">
+
+        <button class="cyber-button" :disabled="!canCalculate" @click="startCalculation">
           开始计算
         </button>
       </div>
-      
+
       <!-- 计算动画 -->
       <div v-else class="calculation-animation">
         <div class="hexagram-display">
           <div class="upper-trigram">
-            <div 
-              v-for="(yao, index) in upperYao" 
+            <div
+              v-for="(yao, index) in upperYao"
               :key="index"
               class="yao-line"
               :class="getYaoClass(yao)"
             >
-              <div class="yao-symbol">{{ getYaoSymbol(yao) }}</div>
+              <div class="yao-symbol">
+                {{ getYaoSymbol(yao) }}
+              </div>
             </div>
           </div>
-          
+
           <div class="lower-trigram">
-            <div 
-              v-for="(yao, index) in lowerYao" 
+            <div
+              v-for="(yao, index) in lowerYao"
               :key="index"
               class="yao-line"
               :class="getYaoClass(yao)"
             >
-              <div class="yao-symbol">{{ getYaoSymbol(yao) }}</div>
+              <div class="yao-symbol">
+                {{ getYaoSymbol(yao) }}
+              </div>
             </div>
           </div>
         </div>
-        
+
         <div class="calculation-progress">
-          <div class="progress-text">{{ progressText }}</div>
+          <div class="progress-text">
+            {{ progressText }}
+          </div>
           <div class="progress-bar">
-            <div class="progress-fill" :style="{ width: progressPercent + '%' }"></div>
+            <div class="progress-fill" :style="{ width: progressPercent + '%' }" />
           </div>
         </div>
       </div>
@@ -111,220 +117,214 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed } from 'vue';
 
 const emit = defineEmits<{
-  (e: 'complete', result: { upperYao: number[], lowerYao: number[], hexagramNumber: number }): void
-}>()
+  (e: 'complete', result: { upperYao: number[]; lowerYao: number[]; hexagramNumber: number }): void;
+}>();
 
-const firstNumber = ref<number | null>(null)
-const secondNumber = ref<number | null>(null)
-const isCalculating = ref(false)
-const progressPercent = ref(0)
-const upperYao = ref<number[]>([])
-const lowerYao = ref<number[]>([])
-const currentStep = ref(0)
+const firstNumber = ref<number | null>(null);
+const secondNumber = ref<number | null>(null);
+const isCalculating = ref(false);
+const progressPercent = ref(0);
+const upperYao = ref<number[]>([]);
+const lowerYao = ref<number[]>([]);
+const currentStep = ref(0);
 
 // 计算属性用于按钮禁用状态
 const isFirstNumberMin = computed(() => {
-  return firstNumber.value === null || firstNumber.value <= 1
-})
+  return firstNumber.value === null || firstNumber.value <= 1;
+});
 
 const isFirstNumberMax = computed(() => {
-  return firstNumber.value !== null && firstNumber.value >= 9999
-})
+  return firstNumber.value !== null && firstNumber.value >= 9999;
+});
 
 const isSecondNumberMin = computed(() => {
-  return secondNumber.value === null || secondNumber.value <= 1
-})
+  return secondNumber.value === null || secondNumber.value <= 1;
+});
 
 const isSecondNumberMax = computed(() => {
-  return secondNumber.value !== null && secondNumber.value >= 9999
-})
+  return secondNumber.value !== null && secondNumber.value >= 9999;
+});
 
 const canCalculate = computed(() => {
-  return firstNumber.value !== null && 
-         secondNumber.value !== null && 
-         firstNumber.value > 0 && 
-         secondNumber.value > 0 &&
-         firstNumber.value <= 9999 &&
-         secondNumber.value <= 9999
-})
+  return (
+    firstNumber.value !== null &&
+    secondNumber.value !== null &&
+    firstNumber.value > 0 &&
+    secondNumber.value > 0 &&
+    firstNumber.value <= 9999 &&
+    secondNumber.value <= 9999
+  );
+});
 
 const progressText = computed(() => {
-  if (currentStep.value === 0) return "分析第一个数字..."
-  if (currentStep.value === 1) return "分析第二个数字..."
-  if (currentStep.value === 2) return "生成上卦..."
-  if (currentStep.value === 3) return "生成下卦..."
-  if (currentStep.value === 4) return "计算卦象..."
-  return "完成!"
-})
+  if (currentStep.value === 0) return '分析第一个数字...';
+  if (currentStep.value === 1) return '分析第二个数字...';
+  if (currentStep.value === 2) return '生成上卦...';
+  if (currentStep.value === 3) return '生成下卦...';
+  if (currentStep.value === 4) return '计算卦象...';
+  return '完成!';
+});
 
 const getYaoClass = (yao: number) => {
   return {
     'yin-line': yao === 0,
-    'yang-line': yao === 1
-  }
-}
+    'yang-line': yao === 1,
+  };
+};
 
 const getYaoSymbol = (yao: number) => {
-  return yao === 1 ? '━━━━━' : '━ ━ ━'
-}
+  return yao === 1 ? '━━━━━' : '━ ━ ━';
+};
 
 const incrementNumber = (type: 'first' | 'second') => {
   if (type === 'first') {
     if (firstNumber.value === null) {
-      firstNumber.value = 1
+      firstNumber.value = 1;
     } else if (firstNumber.value < 9999) {
-      firstNumber.value++
+      firstNumber.value++;
     }
   } else {
     if (secondNumber.value === null) {
-      secondNumber.value = 1
+      secondNumber.value = 1;
     } else if (secondNumber.value < 9999) {
-      secondNumber.value++
+      secondNumber.value++;
     }
   }
-}
+};
 
 const decrementNumber = (type: 'first' | 'second') => {
   if (type === 'first') {
     if (firstNumber.value === null || firstNumber.value <= 1) {
-      firstNumber.value = 1
+      firstNumber.value = 1;
     } else {
-      firstNumber.value--
+      firstNumber.value--;
     }
   } else {
     if (secondNumber.value === null || secondNumber.value <= 1) {
-      secondNumber.value = 1
+      secondNumber.value = 1;
     } else {
-      secondNumber.value--
+      secondNumber.value--;
     }
   }
-}
+};
 
 const validateInput = (type: 'first' | 'second', event: Event) => {
-  const input = event.target as HTMLInputElement
-  const value = parseInt(input.value)
-  
+  const input = event.target as HTMLInputElement;
+  const value = parseInt(input.value);
+
   if (isNaN(value) || value < 1) {
-    input.value = '1'
+    input.value = '1';
     if (type === 'first') {
-      firstNumber.value = 1
+      firstNumber.value = 1;
     } else {
-      secondNumber.value = 1
+      secondNumber.value = 1;
     }
   } else if (value > 9999) {
-    input.value = '9999'
+    input.value = '9999';
     if (type === 'first') {
-      firstNumber.value = 9999
+      firstNumber.value = 9999;
     } else {
-      secondNumber.value = 9999
+      secondNumber.value = 9999;
     }
   } else {
     if (type === 'first') {
-      firstNumber.value = value
+      firstNumber.value = value;
     } else {
-      secondNumber.value = value
+      secondNumber.value = value;
     }
   }
-}
+};
 
 const startCalculation = () => {
-  if (!canCalculate.value) return
-  
-  isCalculating.value = true
-  progressPercent.value = 0
-  currentStep.value = 0
-  upperYao.value = []
-  lowerYao.value = []
-  
+  if (!canCalculate.value) return;
+
+  isCalculating.value = true;
+  progressPercent.value = 0;
+  currentStep.value = 0;
+  upperYao.value = [];
+  lowerYao.value = [];
+
   // 开始计算过程
-  calculateStep()
-}
+  calculateStep();
+};
 
 const calculateStep = () => {
   // 使用循环替代递归调用，避免卡死
   const processSteps = async () => {
     for (let step = 0; step <= 4; step++) {
-      currentStep.value = step
-      progressPercent.value = (step / 4) * 100
-      
+      currentStep.value = step;
+      progressPercent.value = (step / 4) * 100;
+
       switch (step) {
         case 0:
           // 分析第一个数字
-          break
+          break;
         case 1:
           // 分析第二个数字
-          break
+          break;
         case 2:
           // 生成上卦
-          generateUpperTrigram()
-          break
+          generateUpperTrigram();
+          break;
         case 3:
           // 生成下卦
-          generateLowerTrigram()
-          break
+          generateLowerTrigram();
+          break;
         case 4:
           // 计算卦象
-          completeCalculation()
-          break
+          completeCalculation();
+          break;
       }
-      
+
       // 等待动画完成再继续
-      await new Promise(resolve => setTimeout(resolve, 800))
+      await new Promise(resolve => setTimeout(resolve, 800));
     }
-  }
-  
-  processSteps()
-}
+  };
+
+  processSteps();
+};
 
 const generateUpperTrigram = () => {
-  if (firstNumber.value === null) return
-  
+  if (firstNumber.value === null) return;
+
   // 根据第一个数字生成上卦的三个爻
-  const remainder1 = firstNumber.value % 3
-  const remainder2 = Math.floor(firstNumber.value / 10) % 3
-  const remainder3 = Math.floor(firstNumber.value / 100) % 3
-  
-  upperYao.value = [
-    remainder1 === 0 ? 1 : 0,
-    remainder2 === 0 ? 1 : 0,
-    remainder3 === 0 ? 1 : 0
-  ]
-}
+  const remainder1 = firstNumber.value % 3;
+  const remainder2 = Math.floor(firstNumber.value / 10) % 3;
+  const remainder3 = Math.floor(firstNumber.value / 100) % 3;
+
+  upperYao.value = [remainder1 === 0 ? 1 : 0, remainder2 === 0 ? 1 : 0, remainder3 === 0 ? 1 : 0];
+};
 
 const generateLowerTrigram = () => {
-  if (secondNumber.value === null) return
-  
+  if (secondNumber.value === null) return;
+
   // 根据第二个数字生成下卦的三个爻
-  const remainder1 = secondNumber.value % 3
-  const remainder2 = Math.floor(secondNumber.value / 10) % 3
-  const remainder3 = Math.floor(secondNumber.value / 100) % 3
-  
-  lowerYao.value = [
-    remainder1 === 0 ? 1 : 0,
-    remainder2 === 0 ? 1 : 0,
-    remainder3 === 0 ? 1 : 0
-  ]
-}
+  const remainder1 = secondNumber.value % 3;
+  const remainder2 = Math.floor(secondNumber.value / 10) % 3;
+  const remainder3 = Math.floor(secondNumber.value / 100) % 3;
+
+  lowerYao.value = [remainder1 === 0 ? 1 : 0, remainder2 === 0 ? 1 : 0, remainder3 === 0 ? 1 : 0];
+};
 
 const completeCalculation = () => {
   // 计算卦象编号
-  const upperBinary = upperYao.value.map(y => y.toString()).join('')
-  const lowerBinary = lowerYao.value.map(y => y.toString()).join('')
-  const hexagramBinary = upperBinary + lowerBinary
-  const hexagramNumber = parseInt(hexagramBinary, 2) + 1
-  
+  const upperBinary = upperYao.value.map(y => y.toString()).join('');
+  const lowerBinary = lowerYao.value.map(y => y.toString()).join('');
+  const hexagramBinary = upperBinary + lowerBinary;
+  const hexagramNumber = parseInt(hexagramBinary, 2) + 1;
+
   // 发送完成事件
   setTimeout(() => {
     emit('complete', {
       upperYao: upperYao.value,
       lowerYao: lowerYao.value,
-      hexagramNumber: hexagramNumber
-    })
-  }, 1000)
-}
+      hexagramNumber: hexagramNumber,
+    });
+  }, 1000);
+};
 </script>
 
 <style scoped lang="scss">
@@ -399,15 +399,15 @@ const completeCalculation = () => {
   border: 1px solid #bc13fe;
   border-radius: 5px;
   color: #00f0ff;
-  
+
   /* 隐藏浏览器默认的数字输入框上下箭头 */
   &::-webkit-outer-spin-button,
   &::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
   }
-  
-  &[type=number] {
+
+  &[type='number'] {
     -moz-appearance: textfield;
   }
 }
@@ -433,18 +433,18 @@ const completeCalculation = () => {
   cursor: pointer;
   transition: all 0.3s ease;
   box-shadow: 0 0 10px rgba(188, 19, 254, 0.5);
-  
+
   &:hover:not(:disabled) {
     transform: scale(1.1);
     box-shadow: 0 0 15px rgba(188, 19, 254, 0.8);
   }
-  
+
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
     transform: none !important;
   }
-  
+
   &.increment {
     background: linear-gradient(135deg, #00f0ff, #bc13fe);
   }
@@ -491,7 +491,8 @@ const completeCalculation = () => {
   gap: 1rem;
 }
 
-.upper-trigram, .lower-trigram {
+.upper-trigram,
+.lower-trigram {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -503,12 +504,12 @@ const completeCalculation = () => {
   border-radius: 5px;
   text-align: center;
   transition: all 0.3s ease;
-  
+
   &.yang-line {
     background: rgba(188, 19, 254, 0.2);
     border: 1px solid #bc13fe;
   }
-  
+
   &.yin-line {
     background: rgba(0, 240, 255, 0.2);
     border: 1px solid #00f0ff;

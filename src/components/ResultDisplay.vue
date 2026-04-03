@@ -1,15 +1,19 @@
 <template>
   <div class="result-display">
     <div class="result-header">
-      <div class="result-icon">{{ icon }}</div>
-      <h2 class="result-title">{{ title }}</h2>
+      <div class="result-icon">
+        {{ icon }}
+      </div>
+      <h2 class="result-title">
+        {{ title }}
+      </h2>
     </div>
-    
+
     <div class="result-content">
       <div class="result-main">
-        <slot name="result"></slot>
+        <slot name="result" />
       </div>
-      
+
       <div class="result-interpretation">
         <h3>解读</h3>
         <p>{{ interpretation }}</p>
@@ -20,12 +24,12 @@
 
 <script setup lang="ts">
 interface Props {
-  icon: string
-  title: string
-  interpretation: string
+  icon: string;
+  title: string;
+  interpretation: string;
 }
 
-defineProps<Props>()
+defineProps<Props>();
 </script>
 
 <style scoped lang="scss">
