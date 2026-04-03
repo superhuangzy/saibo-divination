@@ -1,696 +1,195 @@
-// 全局样式
+// 全局样式文件
+
+// 导入变量和混合宏
 @import 'variables';
 @import 'mixins';
 
-// 重置默认样式
+// 基础样式重置
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-// 基础样式
-body {
-  font-family: 'Rajdhani', 'Arial', sans-serif;
-  background: $gradient-cyber;
-  color: $text-primary;
-  min-height: 100vh;
+html, body {
+  font-family: $font-family;
+  font-size: $font-size-base;
   line-height: 1.6;
-  overflow-x: hidden;
-  position: relative;
-}
-
-// 背景网格效果
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: 
-    linear-gradient(rgba($neon-blue, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba($neon-blue, 0.1) 1px, transparent 1px);
-  background-size: 50px 50px;
-  z-index: -1;
-  animation: gridMove 20s linear infinite;
-}
-
-@keyframes gridMove {
-  0% {
-    transform: translate(0, 0);
-  }
-  100% {
-    transform: translate(50px, 50px);
-  }
-}
-
-// 滚动条样式
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
+  color: $text-primary;
   background: $cyber-darker;
-  border-radius: $radius-md;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-::-webkit-scrollbar-thumb {
-  background: $gradient-purple-blue;
-  border-radius: $radius-md;
-  transition: all $transition-normal ease;
-
-  &:hover {
-    background: $gradient-blue-pink;
-    box-shadow: 0 0 10px rgba($neon-blue, 0.5);
-  }
+// 全局背景
+body {
+  @include grid-background();
+  background-attachment: fixed;
 }
 
-// 链接样式
+// 全局链接样式
 a {
   color: $neon-blue;
   text-decoration: none;
-  transition: all $transition-normal ease;
-  position: relative;
-
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: $gradient-purple-blue;
-    transition: width $transition-normal ease;
-  }
+  transition: color $transition-normal ease;
 
   &:hover {
     color: $neon-pink;
-    text-shadow: 0 0 8px rgba($neon-pink, 0.6);
+    text-shadow: 0 0 10px rgba($neon-pink, 0.5);
+  }
 
-    &::after {
-      width: 100%;
-    }
+  &:focus {
+    outline: 2px solid $neon-blue;
+    outline-offset: 2px;
   }
 }
 
-// 输入框样式
-input,
-textarea,
-select {
-  background: rgba($cyber-darker, 0.8);
-  border: 1px solid $border-glass;
-  border-radius: $radius-lg;
-  padding: $spacing-md;
-  color: $text-primary;
+// 全局标题样式
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: $spacing-md;
+  @include gradient-text();
+  text-shadow: 0 0 15px rgba($neon-purple, 0.5);
+}
+
+h1 {
+  font-size: $font-4xl;
+}
+
+h2 {
+  font-size: $font-3xl;
+}
+
+h3 {
+  font-size: $font-2xl;
+}
+
+h4 {
+  font-size: $font-xl;
+}
+
+h5 {
+  font-size: $font-lg;
+}
+
+h6 {
+  font-size: $font-md;
+}
+
+// 全局段落样式
+p {
+  margin-bottom: $spacing-md;
+  line-height: 1.7;
+  color: $text-secondary;
+}
+
+// 全局列表样式
+ul, ol {
+  margin-bottom: $spacing-md;
+  padding-left: $spacing-xl;
+  color: $text-secondary;
+}
+
+li {
+  margin-bottom: $spacing-sm;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// 全局表单样式
+input, textarea, select {
   font-family: inherit;
   font-size: $font-md;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $neon-blue;
+  border-radius: $radius-lg;
+  background: rgba($cyber-dark, 0.8);
+  color: $text-primary;
   transition: all $transition-normal ease;
-  backdrop-filter: blur(10px);
 
   &:focus {
     outline: none;
-    border-color: $neon-blue;
-    box-shadow: $glow-blue;
+    border-color: $neon-purple;
+    box-shadow: $glow-combo;
     transform: translateY(-2px);
   }
 
   &::placeholder {
     color: $text-muted;
   }
-}
 
-// 文本区域样式
-textarea {
-  resize: vertical;
-  min-height: 120px;
-}
-
-// 标题样式
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin-bottom: $spacing-lg;
-  @include gradient-text();
-  font-weight: 700;
-  line-height: 1.2;
-  text-shadow: 0 0 15px rgba($neon-purple, 0.5);
-}
-
-h1 {
-  font-size: $font-5xl;
-  @include glitch-effect();
-}
-
-h2 {
-  font-size: $font-4xl;
-}
-
-h3 {
-  font-size: $font-3xl;
-  color: $text-secondary;
-}
-
-h4 {
-  font-size: $font-2xl;
-}
-
-h5 {
-  font-size: $font-xl;
-}
-
-h6 {
-  font-size: $font-lg;
-}
-
-// 段落样式
-p {
-  margin-bottom: $spacing-lg;
-  color: $text-primary;
-  font-size: $font-md;
-  line-height: 1.7;
-}
-
-// 列表样式
-ul,
-ol {
-  margin-bottom: $spacing-lg;
-  padding-left: $spacing-2xl;
-}
-
-li {
-  margin-bottom: $spacing-sm;
-  position: relative;
-
-  &::before {
-    content: '>';
-    position: absolute;
-    left: -$spacing-lg;
-    color: $neon-purple;
-    font-weight: bold;
+  &:disabled {
+    opacity: $opacity-disabled;
+    cursor: not-allowed;
   }
 }
 
-// 赛博朋克容器
-.cyber-container {
+// 全局按钮样式
+button {
+  font-family: inherit;
+  font-size: $font-md;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all $transition-normal ease;
+
+  &:disabled {
+    opacity: $opacity-disabled;
+    cursor: not-allowed;
+  }
+}
+
+// 全局卡片样式
+.card {
+  @include cyber-card();
+  padding: $spacing-lg;
+  border-radius: $radius-xl;
+  margin-bottom: $spacing-lg;
+}
+
+// 全局容器样式
+.container {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 $spacing-md;
+  padding: 0 $spacing-lg;
 
   @include respond-to(sm) {
-    padding: 0 $spacing-sm;
+    padding: 0 $spacing-md;
   }
 }
 
-// 赛博朋克网格
-.cyber-grid {
-  display: grid;
-  gap: $spacing-xl;
-
-  &.grid-cols-1 {
-    grid-template-columns: 1fr;
-  }
-
-  &.grid-cols-2 {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  }
-
-  &.grid-cols-3 {
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  }
-
-  &.grid-cols-4 {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  }
-
-  @include respond-to(sm) {
-    gap: $spacing-md;
-  }
+// 全局动画
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity $transition-normal ease;
 }
 
-// 赛博朋克面板
-.cyber-panel {
-  @include cyber-card();
-  backdrop-filter: blur(10px);
-  transition: all $transition-normal ease;
-
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: $glow-combo;
-  }
-
-  &.secondary {
-    border-color: $neon-blue;
-    box-shadow: 0 0 20px rgba($neon-blue, 0.2);
-
-    &:hover {
-      box-shadow: 0 0 30px rgba($neon-blue, 0.5);
-      border-color: $neon-purple;
-    }
-  }
-
-  &.glass {
-    background: $glass-bg;
-    border: 1px solid $glass-border;
-    box-shadow: $glass-shadow;
-    backdrop-filter: blur(15px);
-  }
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
 
-// 赛博朋克按钮
-.cyber-button {
-  @include cyber-button();
-  font-family: 'Rajdhani', sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-
-  &.secondary {
-    background: transparent;
-    border: 1px solid $neon-blue;
-    color: $neon-blue;
-    box-shadow: 0 0 20px rgba($neon-blue, 0.3);
-
-    &:hover:not(:disabled) {
-      background: rgba($neon-blue, 0.1);
-      box-shadow: 0 0 30px rgba($neon-blue, 0.5);
-      transform: translateY(-3px);
-    }
-  }
-
-  &.ghost {
-    background: transparent;
-    border: 1px solid $neon-purple;
-    color: $neon-purple;
-    box-shadow: 0 0 20px rgba($neon-purple, 0.2);
-
-    &:hover:not(:disabled) {
-      background: rgba($neon-purple, 0.1);
-      box-shadow: 0 0 30px rgba($neon-purple, 0.3);
-      transform: translateY(-3px);
-    }
-  }
-
-  &.small {
-    padding: $spacing-sm $spacing-lg;
-    font-size: $font-sm;
-    border-radius: $radius-full;
-  }
-
-  &.medium {
-    padding: $spacing-md $spacing-xl;
-    font-size: $font-md;
-    border-radius: $radius-full;
-  }
-
-  &.large {
-    padding: $spacing-lg $spacing-2xl;
-    font-size: $font-lg;
-    border-radius: $radius-full;
-  }
-
-  &.block {
-    display: block;
-    width: 100%;
-    text-align: center;
-  }
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform $transition-normal ease, opacity $transition-normal ease;
 }
 
-// 赛博朋克标题
-.cyber-title {
-  @include gradient-text();
-  font-size: $font-5xl;
-  font-weight: 700;
-  margin-bottom: $spacing-xl;
-  text-align: center;
-  line-height: 1.2;
-  letter-spacing: 1px;
-
-  &.glitch {
-    @include glitch-effect();
-  }
-
-  &.small {
-    font-size: $font-3xl;
-  }
-
-  @include respond-to(sm) {
-    font-size: $font-4xl;
-
-    &.small {
-      font-size: $font-2xl;
-    }
-  }
+.slide-enter-from {
+  transform: translateX(-100%);
+  opacity: 0;
 }
 
-// 赛博朋克副标题
-.cyber-subtitle {
-  color: $neon-blue;
-  text-shadow: 0 0 10px rgba($neon-blue, 0.6);
-  font-size: $font-xl;
-  text-align: center;
-  margin-bottom: $spacing-2xl;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-
-  @include respond-to(sm) {
-    font-size: $font-lg;
-  }
+.slide-leave-to {
+  transform: translateX(100%);
+  opacity: 0;
 }
 
-// 赛博朋克加载器
-.cyber-loader {
-  width: 60px;
-  height: 60px;
-  border: 3px solid rgba($neon-purple, 0.3);
-  border-top: 3px solid $neon-purple;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin: $spacing-2xl auto;
-  position: relative;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: -6px;
-    left: -6px;
-    right: -6px;
-    bottom: -6px;
-    border: 3px solid rgba($neon-blue, 0.2);
-    border-radius: 50%;
-    animation: spin-reverse 1.5s linear infinite;
-  }
-}
-
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes spin-reverse {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(-360deg);
-  }
-}
-
-// 赛博朋克卡片
-.cyber-card {
-  @include cyber-card();
-  transition: all $transition-normal ease;
-
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: $glow-combo;
-  }
-}
-
-// 赛博朋克分割线
-.cyber-divider {
-  height: 2px;
-  background: $gradient-accent;
-  margin: $spacing-xl 0;
-  border-radius: 1px;
-  box-shadow: 0 0 10px rgba($neon-purple, 0.5);
-}
-
-// 赛博朋克标签
-.cyber-tag {
-  display: inline-block;
-  padding: $spacing-xs $spacing-sm;
-  background: rgba($neon-purple, 0.2);
-  border: 1px solid $neon-purple;
-  border-radius: $radius-full;
-  font-size: $font-xs;
-  color: $neon-purple;
-  font-weight: bold;
-  margin-right: $spacing-sm;
-  margin-bottom: $spacing-sm;
-  transition: all $transition-normal ease;
-
-  &:hover {
-    background: rgba($neon-purple, 0.3);
-    box-shadow: 0 0 10px rgba($neon-purple, 0.5);
-  }
-
-  &.blue {
-    background: rgba($neon-blue, 0.2);
-    border-color: $neon-blue;
-    color: $neon-blue;
-
-    &:hover {
-      box-shadow: 0 0 10px rgba($neon-blue, 0.5);
-    }
-  }
-
-  &.green {
-    background: rgba($neon-green, 0.2);
-    border-color: $neon-green;
-    color: $neon-green;
-
-    &:hover {
-      box-shadow: 0 0 10px rgba($neon-green, 0.5);
-    }
-  }
-}
-
-// 响应式设计
-@include respond-to(sm) {
-  .cyber-title {
-    font-size: $font-4xl;
-  }
-
-  .cyber-subtitle {
-    font-size: $font-lg;
-  }
-
-  .cyber-button {
-    padding: $spacing-sm $spacing-lg;
-    font-size: $font-sm;
-  }
-
-  .cyber-grid {
-    gap: $spacing-md;
-  }
-}
-
-@include respond-to(md) {
-  .cyber-title {
-    font-size: $font-5xl;
-  }
-
-  .cyber-subtitle {
-    font-size: $font-xl;
-  }
-}
-
-// Element Plus 弹窗样式覆盖
-// 消息提示样式
-.el-message {
-  background: rgba($cyber-panel, 0.95) !important;
-  border: 1px solid $neon-purple !important;
-  box-shadow: $glow-purple !important;
-  backdrop-filter: blur(10px) !important;
-  .el-message__content {
-    color: $text-primary !important;
-    font-family: inherit !important;
-  }
-  // 成功消息
-  &.el-message--success {
-    .el-message__icon {
-      color: $neon-green !important;
-    }
-  }
-  // 信息消息
-  &.el-message--info {
-    .el-message__icon {
-      color: $neon-blue !important;
-    }
-  }
-  // 警告消息
-  &.el-message--warning {
-    .el-message__icon {
-      color: $neon-yellow !important;
-    }
-  }
-  // 错误消息
-  &.el-message--error {
-    .el-message__icon {
-      color: $neon-pink !important;
-    }
-  }
-}
-
-// 对话框样式
-.el-message-box {
-  background: rgba($cyber-dark, 0.98) !important;
-  border: 2px solid $neon-purple !important;
-  box-shadow: $glow-combo !important;
-  backdrop-filter: blur(15px) !important;
-  border-radius: $radius-xl !important;
-  .el-message-box__header {
-    border-bottom: 1px solid rgba($neon-blue, 0.3) !important;
-  }
-  .el-message-box__title {
-    color: $text-primary !important;
-    @include gradient-text();
-    font-family: inherit !important;
-    font-size: $font-xl !important;
-  }
-  .el-message-box__content {
-    color: $text-primary !important;
-    font-family: inherit !important;
-    .el-message-box__message {
-      color: $text-primary !important;
-      font-size: $font-md !important;
-    }
-  }
-  .el-message-box__btns {
-    .el-button--primary {
-      background: $gradient-purple-blue !important;
-      border: none !important;
-      color: $text-dark !important;
-      font-weight: bold !important;
-      font-family: inherit !important;
-      &:hover {
-        opacity: 0.9 !important;
-        transform: translateY(-2px) !important;
-      }
-    }
-    .el-button--default {
-      background: transparent !important;
-      border: 1px solid $neon-blue !important;
-      color: $neon-blue !important;
-      font-family: inherit !important;
-      &:hover {
-        background: rgba($neon-blue, 0.1) !important;
-        transform: translateY(-2px) !important;
-      }
-    }
-  }
-}
-
-// 通用Element Plus按钮样式覆盖
-.el-button {
-  font-family: 'Rajdhani', sans-serif !important;
-  font-weight: bold !important;
-  transition: all $transition-normal ease !important;
-  position: relative !important;
-  overflow: hidden !important;
-  outline: none !important;
-  border-radius: $radius-full !important;
-}
-
-// 主要按钮样式
-.el-button--primary {
-  background: $gradient-purple-blue !important;
-  border: none !important;
-  color: $text-dark !important;
-  box-shadow: 0 0 20px rgba($neon-purple, 0.5) !important;
-  &:hover {
-    transform: translateY(-3px) !important;
-    box-shadow: 0 0 30px rgba($neon-purple, 0.8) !important;
-    opacity: 0.9 !important;
-  }
-  &:active {
-    transform: translateY(0) !important;
-  }
-}
-
-// 默认按钮样式
-.el-button--default {
-  background: transparent !important;
-  border: 1px solid $neon-blue !important;
-  color: $neon-blue !important;
-  box-shadow: 0 0 15px rgba($neon-blue, 0.3) !important;
-  &:hover {
-    background: rgba($neon-blue, 0.1) !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 0 25px rgba($neon-blue, 0.5) !important;
-    border-color: $neon-blue !important;
-    color: $neon-blue !important;
-  }
-  &:active {
-    transform: translateY(0) !important;
-  }
-}
-
-// 次要按钮样式
-.el-button--success {
-  background: transparent !important;
-  border: 1px solid $neon-green !important;
-  color: $neon-green !important;
-  box-shadow: 0 0 15px rgba($neon-green, 0.3) !important;
-  &:hover {
-    background: rgba($neon-green, 0.1) !important;
-    box-shadow: 0 0 25px rgba($neon-green, 0.5) !important;
-    border-color: $neon-green !important;
-    color: $neon-green !important;
-    transform: translateY(-3px) !important;
-  }
-}
-
-.el-button--warning {
-  background: transparent !important;
-  border: 1px solid $neon-yellow !important;
-  color: $neon-yellow !important;
-  box-shadow: 0 0 15px rgba($neon-yellow, 0.3) !important;
-  &:hover {
-    background: rgba($neon-yellow, 0.1) !important;
-    box-shadow: 0 0 25px rgba($neon-yellow, 0.5) !important;
-    border-color: $neon-yellow !important;
-    color: $neon-yellow !important;
-    transform: translateY(-3px) !important;
-  }
-}
-
-.el-button--danger {
-  background: transparent !important;
-  border: 1px solid $neon-pink !important;
-  color: $neon-pink !important;
-  box-shadow: 0 0 15px rgba($neon-pink, 0.3) !important;
-  &:hover {
-    background: rgba($neon-pink, 0.1) !important;
-    box-shadow: 0 0 25px rgba($neon-pink, 0.5) !important;
-    border-color: $neon-pink !important;
-    color: $neon-pink !important;
-    transform: translateY(-3px) !important;
-  }
-}
-
-// 禁用状态
-.el-button.is-disabled {
-  opacity: 0.5 !important;
-  cursor: not-allowed !important;
-  transform: none !important;
-}
-
-// 按钮发光效果
-.el-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  transition: 0.6s;
-}
-
-.el-button:hover:not(.is-disabled)::before {
-  left: 100%;
-}
-
-// 工具类
+// 全局工具类
 .text-center {
   text-align: center;
 }
@@ -733,16 +232,317 @@ li {
 .p-4 { padding: $spacing-lg; }
 .p-5 { padding: $spacing-xl; }
 
-.w-full { width: 100%; }
-.h-full { height: 100%; }
+// 响应式工具类
+@media (max-width: $breakpoint-sm - 1) {
+  .sm-text-center {
+    text-align: center;
+  }
+  
+  .sm-block {
+    display: block;
+  }
+  
+  .sm-hidden {
+    display: none;
+  }
+}
 
-.flex { display: flex; }
-.flex-col { flex-direction: column; }
-.items-center { align-items: center; }
-.justify-center { justify-content: center; }
-.justify-between { justify-content: space-between; }
-.gap-1 { gap: $spacing-xs; }
-.gap-2 { gap: $spacing-sm; }
-.gap-3 { gap: $spacing-md; }
-.gap-4 { gap: $spacing-lg; }
-.gap-5 { gap: $spacing-xl; }
+// 滚动条样式
+@include custom-scrollbar();
+
+// 选择文本样式
+::selection {
+  background: rgba($neon-purple, 0.3);
+  color: $text-primary;
+}
+
+::-moz-selection {
+  background: rgba($neon-purple, 0.3);
+  color: $text-primary;
+}
+
+// 滚动行为
+html {
+  scroll-behavior: smooth;
+}
+
+// 加载状态
+.loading {
+  @include loading-animation();
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba($neon-blue, 0.3);
+  border-top-color: $neon-blue;
+  border-radius: 50%;
+  margin: $spacing-xl auto;
+}
+
+// 错误提示
+.error {
+  color: $error;
+  text-shadow: 0 0 10px rgba($error, 0.5);
+  margin-bottom: $spacing-md;
+}
+
+// 成功提示
+.success {
+  color: $success;
+  text-shadow: 0 0 10px rgba($success, 0.5);
+  margin-bottom: $spacing-md;
+}
+
+// 警告提示
+.warning {
+  color: $warning;
+  text-shadow: 0 0 10px rgba($warning, 0.5);
+  margin-bottom: $spacing-md;
+}
+
+// 信息提示
+.info {
+  color: $info;
+  text-shadow: 0 0 10px rgba($info, 0.5);
+  margin-bottom: $spacing-md;
+}
+
+// Element Plus 组件覆盖样式
+.el-button {
+  @include cyber-button();
+  border: none;
+  border-radius: $radius-full;
+  font-family: $font-family;
+  letter-spacing: 0.5px;
+
+  &--primary {
+    background: $gradient-purple-blue;
+    color: $text-dark;
+  }
+
+  &--success {
+    background: $success;
+    color: $text-dark;
+  }
+
+  &--warning {
+    background: $warning;
+    color: $text-dark;
+  }
+
+  &--danger {
+    background: $error;
+    color: $text-dark;
+  }
+
+  &--info {
+    background: $info;
+    color: $text-dark;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: $glow-combo;
+  }
+}
+
+.el-input {
+  .el-input__wrapper {
+    background: rgba($cyber-dark, 0.8);
+    border: 1px solid $neon-blue;
+    border-radius: $radius-lg;
+
+    &:hover {
+      border-color: $neon-purple;
+      box-shadow: $glow-combo;
+    }
+
+    &.is-focus {
+      border-color: $neon-purple;
+      box-shadow: $glow-combo;
+    }
+  }
+
+  .el-input__inner {
+    color: $text-primary;
+    font-family: $font-family;
+  }
+}
+
+.el-textarea {
+  .el-textarea__wrapper {
+    background: rgba($cyber-dark, 0.8);
+    border: 1px solid $neon-blue;
+    border-radius: $radius-lg;
+
+    &:hover {
+      border-color: $neon-purple;
+      box-shadow: $glow-combo;
+    }
+
+    &.is-focus {
+      border-color: $neon-purple;
+      box-shadow: $glow-combo;
+    }
+  }
+
+  .el-textarea__inner {
+    color: $text-primary;
+    font-family: $font-family;
+    line-height: 1.6;
+  }
+}
+
+.el-select {
+  .el-select__wrapper {
+    background: rgba($cyber-dark, 0.8);
+    border: 1px solid $neon-blue;
+    border-radius: $radius-lg;
+
+    &:hover {
+      border-color: $neon-purple;
+      box-shadow: $glow-combo;
+    }
+
+    &.is-focus {
+      border-color: $neon-purple;
+      box-shadow: $glow-combo;
+    }
+  }
+
+  .el-select__placeholder {
+    color: $text-muted;
+  }
+
+  .el-select__input {
+    color: $text-primary;
+    font-family: $font-family;
+  }
+
+  .el-select-dropdown {
+    background: rgba($cyber-dark, 0.95);
+    border: 1px solid $neon-blue;
+    border-radius: $radius-lg;
+    box-shadow: $glow-combo;
+
+    .el-select-dropdown__item {
+      color: $text-primary;
+      font-family: $font-family;
+
+      &:hover {
+        background: rgba($neon-blue, 0.1);
+        color: $neon-blue;
+      }
+
+      &.selected {
+        background: rgba($neon-purple, 0.2);
+        color: $neon-purple;
+      }
+    }
+  }
+}
+
+.el-dialog {
+  background: rgba($cyber-dark, 0.95);
+  border: 1px solid $neon-purple;
+  border-radius: $radius-xl;
+  box-shadow: $glow-combo;
+  backdrop-filter: blur(10px);
+
+  .el-dialog__header {
+    border-bottom: 1px solid rgba($neon-blue, 0.2);
+
+    .el-dialog__title {
+      color: $text-primary;
+      @include gradient-text();
+      font-family: $font-family;
+    }
+  }
+
+  .el-dialog__body {
+    color: $text-secondary;
+    font-family: $font-family;
+  }
+
+  .el-dialog__footer {
+    border-top: 1px solid rgba($neon-blue, 0.2);
+  }
+}
+
+.el-message {
+  background: rgba($cyber-dark, 0.95);
+  border: 1px solid $neon-blue;
+  border-radius: $radius-lg;
+  box-shadow: $glow-combo;
+  color: $text-primary;
+  font-family: $font-family;
+
+  &--success {
+    border-color: $success;
+    box-shadow: 0 0 20px rgba($success, 0.5);
+
+    .el-message__content {
+      color: $success;
+    }
+  }
+
+  &--warning {
+    border-color: $warning;
+    box-shadow: 0 0 20px rgba($warning, 0.5);
+
+    .el-message__content {
+      color: $warning;
+    }
+  }
+
+  &--error {
+    border-color: $error;
+    box-shadow: 0 0 20px rgba($error, 0.5);
+
+    .el-message__content {
+      color: $error;
+    }
+  }
+
+  &--info {
+    border-color: $info;
+    box-shadow: 0 0 20px rgba($info, 0.5);
+
+    .el-message__content {
+      color: $info;
+    }
+  }
+}
+
+// 全局媒体查询
+@include respond-to(sm) {
+  html {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: $font-3xl;
+  }
+
+  h2 {
+    font-size: $font-2xl;
+  }
+
+  h3 {
+    font-size: $font-xl;
+  }
+
+  .container {
+    padding: 0 $spacing-md;
+  }
+}
+
+// 打印样式
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .no-print {
+    display: none;
+  }
+}

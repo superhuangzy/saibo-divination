@@ -1,16 +1,59 @@
-// 现代赛博朋克风格混入
+// 赛博朋克风格混合宏
 
-@use 'sass:color';
-
-// 霓虹发光效果
-@mixin neon-glow($color: $neon-purple, $intensity: 20px) {
-  box-shadow: 0 0 $intensity rgba($color, $glow-opacity);
+// 响应式断点
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == sm {
+    @media (max-width: $breakpoint-sm - 1) {
+      @content;
+    }
+  }
+  @if $breakpoint == md {
+    @media (min-width: $breakpoint-md) and (max-width: $breakpoint-lg - 1) {
+      @content;
+    }
+  }
+  @if $breakpoint == lg {
+    @media (min-width: $breakpoint-lg) and (max-width: $breakpoint-xl - 1) {
+      @content;
+    }
+  }
+  @if $breakpoint == xl {
+    @media (min-width: $breakpoint-xl) and (max-width: $breakpoint-2xl - 1) {
+      @content;
+    }
+  }
+  @if $breakpoint == 2xl {
+    @media (min-width: $breakpoint-2xl) {
+      @content;
+    }
+  }
 }
 
-// 霓虹边框效果
-@mixin neon-border($color: $neon-purple) {
-  border: 1px solid $color;
-  @include neon-glow($color);
+// 玻璃效果
+@mixin glass-effect($opacity: 0.1) {
+  background: rgba($cyber-darker, $opacity);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba($neon-blue, 0.2);
+}
+
+// 赛博朋克卡片样式
+@mixin cyber-card($variant: 'primary') {
+  @if $variant == 'primary' {
+    background: rgba($cyber-dark, 0.8);
+    border: 1px solid $neon-purple;
+    box-shadow: $glow-purple;
+  } @else if $variant == 'secondary' {
+    background: rgba($cyber-medium, 0.8);
+    border: 1px solid $neon-blue;
+    box-shadow: $glow-blue;
+  } @else if $variant == 'glass' {
+    @include glass-effect(0.15);
+    border: 1px solid rgba($neon-blue, 0.3);
+    box-shadow: $glow-combo;
+  }
+  border-radius: $radius-xl;
+  transition: all $transition-normal ease;
 }
 
 // 赛博朋克按钮样式
@@ -26,6 +69,8 @@
   position: relative;
   overflow: hidden;
   outline: none;
+  font-family: $font-family;
+  letter-spacing: 0.5px;
 
   &:hover:not(:disabled) {
     transform: translateY(-3px);
@@ -33,12 +78,12 @@
     @if type-of($bg-color) == "string" and str-index($bg-color, "gradient") {
       box-shadow: 0 0 30px rgba($neon-purple, 0.8);
     } @else {
-      box-shadow: 0 0 30px rgba(color.scale($bg-color, $lightness: -20%), 0.8);
+      box-shadow: 0 0 30px rgba(scale-color($bg-color, $lightness: -20%), 0.8);
     }
   }
 
   &:disabled {
-    opacity: $disabled-opacity;
+    opacity: $opacity-disabled;
     cursor: not-allowed;
     transform: none !important;
   }
@@ -60,46 +105,45 @@
   }
 }
 
-// 赛博朋克卡片样式
-@mixin cyber-card($bg-color: $cyber-card) {
-  background: $bg-color;
-  border: 1px solid $border-purple;
-  border-radius: $radius-xl;
-  padding: $spacing-xl;
-  box-shadow: 0 0 20px rgba($neon-purple, 0.2);
-  transition: all $transition-normal ease;
-  backdrop-filter: blur(10px);
+// 渐变文本
+@mixin gradient-text() {
+  background: $gradient-accent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
 
+// 脉冲动画
+@mixin pulse-animation($duration: 2s) {
+  animation: pulse $duration infinite;
+}
+
+// 悬停缩放效果
+@mixin hover-scale($scale: 1.05) {
+  transition: transform $transition-normal ease;
   &:hover {
-    transform: translateY(-5px);
-    box-shadow: $glow-combo;
-    border-color: $neon-blue;
+    transform: scale($scale);
   }
 }
 
-// 扫描线动画
-@mixin scanline-animation($duration: 3s) {
-  position: relative;
-  overflow: hidden;
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: rgba($neon-blue, 0.4);
-    box-shadow: 0 0 15px rgba($neon-blue, 0.6);
-    animation: scan $duration linear infinite;
-  }
+// 霓虹文字效果
+@mixin neon-text($color: $neon-blue, $glow: 10px) {
+  color: $color;
+  text-shadow: 0 0 $glow rgba($color, 0.7);
 }
 
-// 故障效果 - 增强版
-@mixin glitch-effect($color1: $neon-purple, $color2: $neon-blue) {
-  position: relative;
-  display: inline-block;
+// 网格背景
+@mixin grid-background($size: 40px, $color: rgba($neon-blue, 0.1)) {
+  background-image: 
+    linear-gradient(to right, $color 1px, transparent 1px),
+    linear-gradient(to bottom, $color 1px, transparent 1px);
+  background-size: $size $size;
+}
 
+// 故障效果
+@mixin glitch-effect() {
+  position: relative;
   &::before,
   &::after {
     content: attr(data-text);
@@ -108,207 +152,224 @@
     left: 0;
     width: 100%;
     height: 100%;
-    opacity: 0.8;
   }
-
   &::before {
-    color: $color1;
-    animation: glitch-1 0.3s infinite;
-    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+    left: 2px;
+    text-shadow: -1px 0 $neon-pink;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
   }
-
   &::after {
-    color: $color2;
-    animation: glitch-2 0.3s infinite;
-    clip-path: polygon(0 80%, 100% 80%, 100% 100%, 0 100%);
+    left: -2px;
+    text-shadow: -1px 0 $neon-blue;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim2 3s infinite linear alternate-reverse;
   }
 }
 
-// 响应式断点 - 增强版
-@mixin respond-to($breakpoint) {
-  @if $breakpoint == sm {
-    @media (max-width: $breakpoint-sm - 1) {
-      @content;
-    }
+// 动画关键帧
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba($neon-purple, 0.4);
   }
-
-  @if $breakpoint == md {
-    @media (min-width: $breakpoint-md) and (max-width: $breakpoint-lg - 1) {
-      @content;
-    }
+  70% {
+    box-shadow: 0 0 0 10px rgba($neon-purple, 0);
   }
-
-  @if $breakpoint == lg {
-    @media (min-width: $breakpoint-lg) and (max-width: $breakpoint-xl - 1) {
-      @content;
-    }
-  }
-
-  @if $breakpoint == xl {
-    @media (min-width: $breakpoint-xl) {
-      @content;
-    }
-  }
-
-  @if $breakpoint == mobile {
-    @media (max-width: $breakpoint-md - 1) {
-      @content;
-    }
-  }
-
-  @if $breakpoint == tablet {
-    @media (min-width: $breakpoint-md) and (max-width: $breakpoint-lg - 1) {
-      @content;
-    }
-  }
-
-  @if $breakpoint == desktop {
-    @media (min-width: $breakpoint-lg) {
-      @content;
-    }
+  100% {
+    box-shadow: 0 0 0 0 rgba($neon-purple, 0);
   }
 }
 
-// 文字发光效果 - 增强版
-@mixin text-glow($color: $neon-purple, $intensity: 10px) {
-  color: $color;
-  text-shadow: 0 0 $intensity rgba($color, 0.6);
+@keyframes glitch-anim {
+  0% {
+    clip: rect(24px, 9999px, 90px, 0);
+  }
+  20% {
+    clip: rect(140px, 9999px, 66px, 0);
+  }
+  40% {
+    clip: rect(85px, 9999px, 140px, 0);
+  }
+  60% {
+    clip: rect(66px, 9999px, 10px, 0);
+  }
+  80% {
+    clip: rect(10px, 9999px, 24px, 0);
+  }
+  100% {
+    clip: rect(24px, 9999px, 90px, 0);
+  }
 }
 
-// 渐变文字 - 增强版
-@mixin gradient-text($gradient: $gradient-accent) {
-  background: $gradient;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 15px rgba($neon-purple, 0.5);
-  background-clip: text;
+@keyframes glitch-anim2 {
+  0% {
+    clip: rect(66px, 9999px, 10px, 0);
+  }
+  20% {
+    clip: rect(10px, 9999px, 24px, 0);
+  }
+  40% {
+    clip: rect(24px, 9999px, 90px, 0);
+  }
+  60% {
+    clip: rect(140px, 9999px, 66px, 0);
+  }
+  80% {
+    clip: rect(85px, 9999px, 140px, 0);
+  }
+  100% {
+    clip: rect(66px, 9999px, 10px, 0);
+  }
 }
 
-// 玻璃态效果
-@mixin glass-effect($bg-opacity: $glass-opacity, $border-opacity: 0.2) {
-  background: rgba($cyber-surface, $bg-opacity);
-  border: 1px solid rgba($neon-blue, $border-opacity);
-  box-shadow: $glass-shadow;
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-}
-
-// 脉冲动画
-@mixin pulse-animation($duration: 2s, $color: $neon-purple) {
-  animation: pulse $duration ease-in-out infinite;
-
-  @keyframes pulse {
-    0% {
-      box-shadow: 0 0 0 0 rgba($color, 0.4);
-    }
-    70% {
-      box-shadow: 0 0 0 15px rgba($color, 0);
-    }
-    100% {
-      box-shadow: 0 0 0 0 rgba($color, 0);
+// 滚动条样式
+@mixin custom-scrollbar() {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: $cyber-dark;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: $neon-purple;
+    border-radius: $radius-full;
+    
+    &:hover {
+      background: $neon-blue;
     }
   }
 }
 
-// 悬停放大效果
-@mixin hover-scale($scale: 1.05) {
-  transition: transform $transition-normal ease;
+// 全屏布局
+@mixin fullscreen-layout() {
+  width: 100vw;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
 
+// 居中布局
+@mixin center-layout() {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// 卡片悬停效果
+@mixin card-hover() {
+  transition: all $transition-normal ease;
+  
   &:hover {
-    transform: scale($scale);
+    transform: translateY(-5px);
+    box-shadow: $glow-combo;
   }
 }
 
-// 关键帧动画
-@keyframes scan {
-  0% {
-    top: 0;
-  }
-  100% {
-    top: 100%;
-  }
+// 文本截断
+@mixin text-truncate() {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-@keyframes glitch-1 {
-  0% {
-    transform: translateX(0);
-  }
-  20% {
-    transform: translateX(-3px);
-  }
-  40% {
-    transform: translateX(3px);
-  }
-  60% {
-    transform: translateX(-2px);
-  }
-  80% {
-    transform: translateX(2px);
-  }
-  100% {
-    transform: translateX(0);
-  }
+// 多行文本截断
+@mixin text-truncate-multiline($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-@keyframes glitch-2 {
-  0% {
-    transform: translateX(0);
-  }
-  20% {
-    transform: translateX(3px);
-  }
-  40% {
-    transform: translateX(-3px);
-  }
-  60% {
-    transform: translateX(2px);
-  }
-  80% {
-    transform: translateX(-2px);
-  }
-  100% {
-    transform: translateX(0);
-  }
+// 响应式字体大小
+@mixin responsive-font($base-size, $min-size: $base-size * 0.8, $max-size: $base-size * 1.2) {
+  font-size: clamp($min-size, $base-size + 0.5vw, $max-size);
 }
 
-// 浮动动画
-@keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-// 渐变背景动画
-@keyframes gradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+// 安全区域适配
+@mixin safe-area() {
+  padding-top: env(safe-area-inset-top, 0);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  padding-left: env(safe-area-inset-left, 0);
+  padding-right: env(safe-area-inset-right, 0);
 }
 
 // 加载动画
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-    opacity: 1;
+@mixin loading-animation() {
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
   }
-  50% {
-    transform: scale(1.1);
-    opacity: 0.8;
+  
+  animation: spin 1s linear infinite;
+}
+
+// 淡入动画
+@mixin fade-in($duration: $transition-normal) {
+  animation: fade-in $duration ease-in;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
   }
-  100% {
-    transform: scale(1);
+  to {
     opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// 滑入动画
+@mixin slide-in($direction: 'left', $distance: '100px', $duration: $transition-normal) {
+  animation: slide-in-#{$direction} $duration ease-out;
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

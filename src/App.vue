@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue';
 import { RouterView, useRouter } from 'vue-router';
-import CyberHeader from './components/CyberHeader.vue';
 
 const router = useRouter();
 
@@ -35,7 +34,6 @@ onUnmounted(() => {
     >
       跳转到主要内容
     </a>
-    <CyberHeader />
     <main
       id="main-content"
       role="main"
@@ -45,12 +43,23 @@ onUnmounted(() => {
   </div>
 </template>
 
-<style scoped>
-.app {
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
   font-family: 'Arial', sans-serif;
-  background: linear-gradient(135deg, #0c0c14 0%, #141428 100%);
-  color: #00f0ff;
+  background: #0c0c14;
+  color: #ffffff;
   min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0c0c14 0%, #141428 100%);
 }
 
 .skip-link {

@@ -1,48 +1,44 @@
 <template>
-  <div
+  <div 
     class="divination-card"
-    :class="{ disabled }"
-    @click="handleClick"
+    :class="{ disabled: disabled }"
+    @click="$emit('click')"
+    :disabled="disabled"
   >
-    <div class="card-content">
-      <div class="card-icon">
-        {{ icon }}
-      </div>
-      <h3 class="card-title">
-        {{ title }}
-      </h3>
-      <p class="card-description">
-        {{ description }}
-      </p>
-      <div class="card-process">
-        {{ process }}
-      </div>
+    <div class="card-icon">
+      {{ icon }}
     </div>
+    <h3 class="card-title">{{ title }}</h3>
+    <p class="card-description">{{ description }}</p>
+    <div class="card-process">{{ process }}</div>
   </div>
 </template>
 
 <script setup lang="ts">
-interface Props {
-  icon: string;
-  title: string;
-  description: string;
-  process: string;
-  disabled?: boolean;
-}
-
-const props = withDefaults(defineProps<Props>(), {
-  disabled: false,
+defineProps({
+  title: {
+    type: String,
+    required: true
+  },
+  description: {
+    type: String,
+    required: true
+  },
+  icon: {
+    type: String,
+    required: true
+  },
+  process: {
+    type: String,
+    required: true
+  },
+  disabled: {
+    type: Boolean,
+    default: false
+  }
 });
 
-const emit = defineEmits<{
-  (e: 'click'): void;
-}>();
-
-const handleClick = () => {
-  if (!props.disabled) {
-    emit('click');
-  }
-};
+defineEmits(['click']);
 </script>
 
 <style scoped lang="scss">
@@ -58,6 +54,7 @@ const handleClick = () => {
   transition: all $transition-normal ease;
   position: relative;
   overflow: hidden;
+  border-radius: $radius-xl;
 
   &:hover:not(.disabled) {
     transform: translateY(-8px);
@@ -66,7 +63,7 @@ const handleClick = () => {
   }
 
   &.disabled {
-    opacity: 0.5;
+    opacity: $opacity-disabled;
     cursor: not-allowed;
   }
 
@@ -84,6 +81,10 @@ const handleClick = () => {
   &:hover:not(.disabled)::before {
     left: 100%;
   }
+
+  @include respond-to(sm) {
+    padding: $spacing-md;
+  }
 }
 
 .card-icon {
@@ -91,10 +92,15 @@ const handleClick = () => {
   margin-bottom: $spacing-md;
   text-shadow: 0 0 15px rgba($neon-purple, 0.6);
   transition: all $transition-normal ease;
+  @include hover-scale(1.1);
 
   .divination-card:hover & {
     transform: scale(1.1);
     text-shadow: 0 0 20px rgba($neon-pink, 0.8);
+  }
+
+  @include respond-to(sm) {
+    font-size: $font-3xl;
   }
 }
 
@@ -104,6 +110,9 @@ const handleClick = () => {
   font-size: $font-lg;
   font-weight: 700;
   text-shadow: 0 0 10px rgba($neon-purple, 0.5);
+  @include respond-to(sm) {
+    font-size: $font-md;
+  }
 }
 
 .card-description {
@@ -111,6 +120,9 @@ const handleClick = () => {
   margin-bottom: $spacing-md;
   font-size: $font-sm;
   line-height: 1.5;
+  @include respond-to(sm) {
+    font-size: $font-xs;
+  }
 }
 
 .card-process {
@@ -122,5 +134,23 @@ const handleClick = () => {
   border: 1px solid rgba($neon-blue, 0.3);
   display: inline-block;
   box-shadow: 0 0 10px rgba($neon-blue, 0.2);
+  @include respond-to(sm) {
+    font-size: $font-xs;
+    padding: $spacing-xs;
+  }
+}
+
+/* Focus effect */
+.divination-card:focus-visible {
+  outline: 3px solid $neon-blue;
+  outline-offset: 3px;
+  transform: translateY(-5px);
+  box-shadow: $glow-combo;
+}
+
+/* Active effect */
+.divination-card:active:not(.disabled) {
+  transform: translateY(0);
+  box-shadow: $glow-purple;
 }
 </style>

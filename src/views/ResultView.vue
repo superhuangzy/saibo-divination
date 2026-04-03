@@ -1,757 +1,335 @@
 <template>
   <div class="result-view">
-    <Cyber3DAnimation />
-    <div class="result-container">
-      <div
-        v-if="typeId === 'iChing'"
-        class="iChing-result"
-      >
-        <h2>{{ $t('result.title') }}</h2>
-        <div class="hexagram-display">
-          <div class="hexagram-name">
-            {{ (currentResult?.details as any)?.hexagramData?.chineseName }}
-          </div>
-          <div class="hexagram-image">
-            {{ (currentResult?.details as any)?.hexagramData?.name }}
-          </div>
+    <div class="content">
+      <h1>占卜结果</h1>
+      
+      <div v-if="result" class="result-card">
+        <!-- 问题显示 -->
+        <div v-if="result.question" class="question-section">
+          <h2>您的问题</h2>
+          <p>{{ result.question }}</p>
         </div>
-        <div class="yao-details">
-          <div
-            v-for="(yao, index) in (currentResult?.details as any)?.yao"
-            :key="index"
-            class="yao-item"
-          >
-            <div class="yao-position">
-              {{ getYaoPosition(index, yao) }}
+        
+        <!-- 结果显示 -->
+        <div class="result-content">
+          <h2>占卜结果</h2>
+          
+          <!-- 塔罗牌结果 -->
+          <div v-if="result.type === 'tarot'" class="tarot-result">
+            <div class="cards">
+              <div
+                v-for="(card, index) in result.result.cards"
+                :key="index"
+                class="tarot-card"
+              >
+                <div class="card-name">
+                  {{ card.name }}
+                  <span v-if="card.reversed" class="reversed">逆位</span>
+                </div>
+                <div class="card-meaning">{{ card.meaning }}</div>
+              </div>
             </div>
-            <div class="yao-type">
-              {{ getYaoTypeText(yao) }}
-            </div>
-            <div
-              v-if="(currentResult?.details as any)?.changingLines?.[index]"
-              class="yao-changing"
-            >
-              变爻
-            </div>
-          </div>
-        </div>
-        <div class="hexagram-detail-section">
-          <h3>卦辞</h3>
-          <p>{{ (currentResult?.details as any)?.hexagramData?.judgment }}</p>
-          <h3>爻辞</h3>
-          <div
-            v-for="(yao, index) in (currentResult?.details as any)?.yao"
-            :key="index"
-            class="yao-line"
-          >
-            <div class="yao-line-title">
-              {{ getYaoPosition(index, yao) }}：
-            </div>
-            <div class="yao-line-content">
-              {{ getLineInterpretationContent((currentResult?.details as any)?.hexagramData?.number, index) }}
+            <div class="interpretation">
+              <h3>解读</h3>
+              <pre>{{ result.result.interpretation }}</pre>
             </div>
           </div>
-          <h3>象传</h3>
-          <p>{{ (currentResult?.details as any)?.hexagramData?.image }}</p>
-        </div>
-      </div>
-      <div
-        v-else-if="typeId === 'tarot'"
-        class="tarot-result"
-      >
-        <h2>{{ $t('result.title') }}</h2>
-        <div class="tarot-cards">
-          <div
-            v-for="(card, index) in (currentResult?.details as any)?.cards"
-            :key="index"
-            class="tarot-card-result"
-          >
-            <div class="card-symbol">
-              {{ getCardSymbol(card) }}
+          
+          <!-- 易经结果 -->
+          <div v-else-if="result.type === 'yi-jing'" class="yi-jing-result">
+            <div class="hexagram">
+              <h3>{{ result.result.hexagram.name }}</h3>
+              <div class="hexagram-symbol">{{ result.result.hexagram.symbol }}</div>
             </div>
-            <div class="card-name">
-              {{ getTarotCardName(card) }}
+            <div class="interpretation">
+              <h3>解读</h3>
+              <pre>{{ result.result.interpretation }}</pre>
             </div>
-            <div class="card-meaning">
-              {{ getCardMeaning(card) }}
+          </div>
+          
+          <!-- 签诗结果 -->
+          <div v-else-if="result.type === 'qian-shi'" class="qian-shi-result">
+            <div class="lottery">
+              <h3>{{ result.result.lottery.name }}</h3>
+              <div class="lottery-number">第{{ result.result.lottery.number }}签</div>
+            </div>
+            <div class="interpretation">
+              <h3>签文</h3>
+              <pre>{{ result.result.lottery.content }}</pre>
+              <h3>解读</h3>
+              <pre>{{ result.result.interpretation }}</pre>
+            </div>
+          </div>
+          
+          <!-- 梅花易数结果 -->
+          <div v-else-if="result.type === 'plum-blossom'" class="plum-blossom-result">
+            <div class="numbers">
+              <h3>梅花易数</h3>
+              <p>上卦: {{ result.result.upperTrigram.name }}</p>
+              <p>下卦: {{ result.result.lowerTrigram.name }}</p>
+              <p>动爻: {{ result.result.movingLine }}</p>
+            </div>
+            <div class="interpretation">
+              <h3>解读</h3>
+              <pre>{{ result.result.interpretation }}</pre>
             </div>
           </div>
         </div>
-        <div class="interpretation">
-          <h3>{{ $t('result.interpretation') }}</h3>
-          <p v-html="formatInterpretation((currentResult?.details as any)?.interpretation)" />
-        </div>
-      </div>
-      <div
-        v-else-if="typeId === 'qianShi'"
-        class="qianShi-result"
-      >
-        <h2>{{ $t('result.title') }}</h2>
-        <div class="poem-result">
-          <div
-            class="poem-rank"
-            :class="getRankClass((currentResult?.details as any)?.poemData?.rank)"
-          >
-            {{ getRankText((currentResult?.details as any)?.poemData?.rank) }}
-          </div>
-          <div class="poem-title">
-            <h3>{{ (currentResult?.details as any)?.poemData?.title }}</h3>
-          </div>
-          <div class="poem-content">
-            <h3>签诗</h3>
-            <p>{{ (currentResult?.details as any)?.poemData?.content }}</p>
-          </div>
-          <div class="poem-meaning">
-            <h3>解签</h3>
-            <p>{{ (currentResult?.details as any)?.poemData?.meaning }}</p>
-          </div>
+        
+        <!-- 操作按钮 -->
+        <div class="action-buttons">
+          <router-link to="/" class="button">返回首页</router-link>
+          <router-link to="/divination" class="button secondary">再次占卜</router-link>
         </div>
       </div>
-      <div
-        v-else-if="typeId === 'plumFlower'"
-        class="plumFlower-result"
-      >
-        <h2>{{ $t('result.title') }}</h2>
-        <div class="plum-flower-result">
-          <div class="hexagram-display">
-            <div class="hexagram-name">
-              {{ (currentResult?.details as any)?.hexagramName }}
-            </div>
-            <div class="hexagram-image">
-              {{ (currentResult?.details as any)?.hexagramImage }}
-            </div>
-          </div>
-          <div class="interpretation">
-            <h3>{{ $t('result.interpretation') }}</h3>
-            <p>{{ (currentResult?.details as any)?.interpretation }}</p>
-          </div>
-        </div>
+      
+      <div v-else class="no-result">
+        <p>暂无占卜结果</p>
+        <router-link to="/divination" class="button">开始占卜</router-link>
       </div>
-      <div
-        v-else
-        class="no-result"
-      >
-        <h2>无结果</h2>
-        <p>未找到占卜结果</p>
-      </div>
-    </div>
-    <div class="result-actions">
-      <button
-        class="action-btn"
-        @click="saveToHistory"
-      >
-        {{ $t('result.saveBtn') }}
-      </button>
-      <button
-        class="action-btn"
-        @click="shareResult"
-      >
-        {{ $t('result.shareBtn') }}
-      </button>
-      <button
-        class="action-btn"
-        @click="divineAgain"
-      >
-        {{ $t('result.newDivinationBtn') }}
-      </button>
-      <button
-        class="action-btn"
-        @click="goHome"
-      >
-        {{ $t('divination.backBtn') }}
-      </button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
 import { useDivinationStore } from '../store/divination';
-import { useHistoryStore } from '../store/history';
-import Cyber3DAnimation from '../components/Cyber3DAnimation.vue';
-import { ElMessage } from 'element-plus';
-import { allTarotCards } from '../utils/divinationAlgorithms/tarot';
-import {
-  getHexagramInterpretation,
-  getLineInterpretation,
-  getLineInterpretationContent,
-} from '../data/hexagrams';
 
-const route = useRoute();
-const router = useRouter();
 const divinationStore = useDivinationStore();
-const historyStore = useHistoryStore();
-
-// 从路由参数和store中获取typeId
-const typeId = computed(() => {
-  // 优先使用路由参数
-  const routeType = route.params.type as string;
-  if (routeType) {
-    return routeType;
-  }
-
-  // 如果路由参数不存在，尝试从结果中获取
-  const resultType = divinationStore.currentResult?.type;
-  if (resultType) {
-    return resultType;
-  }
-
-  // 如果都不存在，返回默认值
-  return '';
-});
-
-const currentResult = computed(() => {
-  return divinationStore.currentResult;
-});
-
-const getYaoPosition = (index: number, yao: number) => {
-  // 首先尝试从爻辞中提取爻位名称
-  const hexagramNumber = (currentResult.value?.details as any)?.hexagramData?.number;
-  if (hexagramNumber) {
-    const lineInterpretation = getLineInterpretation(hexagramNumber, index);
-    if (lineInterpretation && lineInterpretation !== '未找到对应的爻辞信息。') {
-      // 从爻辞中提取爻位名称（例如："初九：屦校灭趾，无咎。"中的"初九"）
-      const colonIndex = lineInterpretation.indexOf('：');
-      if (colonIndex > 0) {
-        return lineInterpretation.substring(0, colonIndex);
-      }
-    }
-  }
-
-  // 如果无法从爻辞中提取，则使用默认逻辑
-  const positions = [
-    yao === 0 ? '初六' : '初九', // 第一爻
-    yao === 0 ? '六二' : '九二', // 第二爻
-    yao === 0 ? '六三' : '九三', // 第三爻
-    yao === 0 ? '六四' : '九四', // 第四爻
-    yao === 0 ? '六五' : '九五', // 第五爻
-    yao === 0 ? '上六' : '上九', // 第六爻
-  ];
-
-  // 确保index在有效范围内，防止显示第七爻
-  if (index >= 0 && index < positions.length) {
-    return positions[index];
-  }
-  // 如果index超出范围，返回空字符串而不是显示第七爻
-  return '';
-};
-
-const getYaoTypeText = (yao: number) => {
-  return yao === 0 ? '阴爻' : '阳爻';
-};
-
-const getCardSymbol = (card: any) => {
-  // 根据卡牌编号判断花色
-  if (!card || !card.number) return '📜';
-
-  // 大阿卡那牌 (0-21)
-  if (card.number >= 0 && card.number <= 21) {
-    return '⭐';
-  }
-  // 权杖 (22-35)
-  else if (card.number >= 22 && card.number <= 35) {
-    return '🪄';
-  }
-  // 圣杯 (36-49)
-  else if (card.number >= 36 && card.number <= 49) {
-    return '🍷';
-  }
-  // 宝剑 (50-63)
-  else if (card.number >= 50 && card.number <= 63) {
-    return '⚔️';
-  }
-  // 星币 (64-77)
-  else if (card.number >= 64 && card.number <= 77) {
-    return '🪙';
-  }
-
-  // 默认返回
-  return '📜';
-};
-
-const getTarotCardName = (card: any) => {
-  // 检查卡牌是否存在
-  if (!card) return '未知卡牌';
-
-  // 如果卡牌有名称，直接返回
-  if (card.name) {
-    // 如果是逆位，添加逆位标识
-    return card.reversed ? `${card.name} (逆位)` : card.name;
-  }
-
-  // 如果没有名称，返回默认值
-  return '未知卡牌';
-};
-
-const getCardMeaning = (card: any) => {
-  // 检查卡牌是否存在
-  if (!card) return '未知含义';
-
-  // 如果是逆位，返回逆位含义
-  if (card.reversed === true) {
-    // 查找原始卡牌数据中的逆位含义
-    const originalCard = allTarotCards.find(c => c.number === card.number);
-    if (originalCard && originalCard.reversed) {
-      return originalCard.reversed;
-    }
-    return '逆位含义未知';
-  }
-
-  // 否则返回正位含义
-  if (card.meaning) {
-    return card.meaning;
-  }
-
-  // 如果当前卡牌没有含义字段，查找原始卡牌数据
-  const originalCard = allTarotCards.find(c => c.number === card.number);
-  return originalCard ? originalCard.meaning : '含义未知';
-};
-
-const formatInterpretation = (interpretation: string) => {
-  if (!interpretation) return '';
-
-  // 将解读文本中的换行符转换为HTML换行
-  return interpretation.replace(/\n/g, '<br>');
-};
-
-// 签诗相关方法
-const getRankClass = (rank: string) => {
-  const rankClasses: Record<string, string> = {
-    上签: 'rank-very-good',
-    中签: 'rank-neutral',
-    下签: 'rank-bad',
-  };
-  return rankClasses[rank] || 'rank-neutral';
-};
-
-const getRankText = (rank: string) => {
-  // 如果rank存在，直接返回
-  if (rank) return rank;
-
-  // 如果没有rank，尝试从poemData中推断等级
-  if (
-    currentResult.value &&
-    currentResult.value.details &&
-    (currentResult.value.details as any).poemData
-  ) {
-    const poemData = (currentResult.value.details as any).poemData;
-    const meaning = poemData.meaning || '';
-
-    // 根据含义内容推断等级
-    if (meaning.includes('大吉') || meaning.includes('上上')) {
-      return '上签';
-    } else if (meaning.includes('吉') || meaning.includes('顺利')) {
-      return '上签';
-    } else if (meaning.includes('中吉') || meaning.includes('平稳')) {
-      return '中签';
-    } else if (meaning.includes('凶') || meaning.includes('困难')) {
-      return '下签';
-    } else if (meaning.includes('大凶')) {
-      return '下签';
-    }
-  }
-
-  // 如果无法推断，返回默认值
-  return '未知等级';
-};
-
-const saveToHistory = () => {
-  if (!currentResult.value) {
-    return;
-  }
-  historyStore.addRecord(currentResult.value);
-  // 显示保存成功提示
-  ElMessage.success('已保存到历史记录');
-};
-
-const shareResult = () => {
-  // 实现分享功能
-  ElMessage.info('分享功能开发中');
-};
-
-const divineAgain = () => {
-  // 修正路由路径，添加/process后缀
-  router.push(`/divination/${typeId.value}/process`);
-};
-
-const goHome = () => {
-  router.push('/');
-};
+const result = computed(() => divinationStore.currentResult);
 </script>
 
-<style scoped lang="scss">
-@import '../styles/variables';
-@import '../styles/mixins';
-
+<style scoped>
 .result-view {
-  position: relative;
+  padding: 40px 20px;
   min-height: 100vh;
-  padding: $spacing-xl;
-  background: $gradient-cyber;
-  color: $text-primary;
-  padding-top: $spacing-3xl;
-
-  @include respond-to(sm) {
-    padding: $spacing-md;
-    padding-top: $spacing-2xl;
-  }
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 80px;
 }
 
-.result-container {
-  max-width: 800px;
+.content {
+  max-width: 1000px;
   margin: 0 auto;
-  padding: $spacing-xl;
-  @include cyber-card();
-  @include glass-effect(0.15);
-  border-radius: $radius-xl;
-  box-shadow: $glow-purple;
+  width: 100%;
+}
 
-  @include respond-to(sm) {
-    padding: $spacing-lg;
-  }
+h1 {
+  color: #00f0ff;
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 32px;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+.result-card {
+  background: rgba(20, 20, 40, 0.6);
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 4px 12px rgba(0, 240, 255, 0.1);
 }
 
 h2 {
-  @include gradient-text();
-  margin-bottom: $spacing-xl;
-  text-align: center;
-  font-size: $font-2xl;
-  font-weight: 700;
-  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
-
-  @include respond-to(sm) {
-    font-size: $font-xl;
-  }
+  color: #00f0ff;
+  margin-bottom: 15px;
+  font-size: 20px;
+  font-weight: 600;
 }
 
 h3 {
-  @include gradient-text();
-  margin-top: $spacing-lg;
-  margin-bottom: $spacing-md;
-  font-size: $font-lg;
-  font-weight: 700;
-  text-shadow: 0 0 10px rgba($neon-purple, 0.5);
-
-  @include respond-to(sm) {
-    font-size: $font-md;
-  }
+  color: #fff;
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: 600;
 }
 
-.hexagram-display {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: $spacing-lg;
-  padding: $spacing-md;
-  @include cyber-card('secondary');
-  @include glass-effect(0.1);
-  border-radius: $radius-lg;
-  box-shadow: $glow-blue;
-
-  @include respond-to(sm) {
-    flex-direction: column;
-    gap: $spacing-md;
-    text-align: center;
-  }
+.question-section {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #333;
 }
 
-.hexagram-name,
-.hexagram-image {
-  font-size: $font-lg;
-  font-weight: bold;
-  color: $neon-blue;
-  text-shadow: 0 0 10px rgba($neon-blue, 0.5);
-
-  @include respond-to(sm) {
-    font-size: $font-md;
-  }
+.question-section p {
+  color: #ccc;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-.yao-details {
-  margin-bottom: $spacing-lg;
+.result-content {
+  margin-bottom: 30px;
 }
 
-.yao-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: $spacing-md;
-  margin-bottom: $spacing-sm;
-  @include cyber-card('secondary');
-  @include glass-effect(0.1);
-  border-radius: $radius-lg;
-  transition: all $transition-normal ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: $glow-combo;
-  }
-
-  @include respond-to(sm) {
-    flex-direction: column;
-    gap: $spacing-sm;
-    text-align: center;
-  }
-}
-
-.yao-position {
-  font-weight: bold;
-  color: $neon-pink;
-  text-shadow: 0 0 8px rgba($neon-pink, 0.5);
-}
-
-.yao-type {
-  color: $text-secondary;
-}
-
-.yao-changing {
-  color: $neon-yellow;
-  font-weight: bold;
-  font-size: $font-sm;
-  padding: $spacing-xs $spacing-sm;
-  background: rgba($neon-yellow, 0.1);
-  border-radius: $radius-full;
-  border: 1px solid rgba($neon-yellow, 0.3);
-  box-shadow: 0 0 10px rgba($neon-yellow, 0.2);
-}
-
-.yao-line {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: $spacing-md;
-  padding: $spacing-md;
-  @include cyber-card('secondary');
-  @include glass-effect(0.1);
-  border-radius: $radius-lg;
-
-  @include respond-to(sm) {
-    padding: $spacing-sm;
-  }
-}
-
-.yao-line-title {
-  font-weight: bold;
-  margin-bottom: $spacing-sm;
-  color: $neon-pink;
-  text-shadow: 0 0 8px rgba($neon-pink, 0.5);
-}
-
-.yao-line-content {
-  flex: 1;
-  line-height: 1.6;
-  color: $text-primary;
-}
-
-.tarot-cards {
+/* 塔罗牌结果样式 */
+.tarot-result .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: $spacing-lg;
-  margin-bottom: $spacing-lg;
-
-  @include respond-to(sm) {
-    grid-template-columns: 1fr;
-    gap: $spacing-md;
-  }
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
 }
 
-.tarot-card-result {
-  padding: $spacing-lg;
-  @include cyber-card('secondary');
-  @include glass-effect(0.1);
-  border-radius: $radius-lg;
+.tarot-card {
+  background: rgba(30, 30, 60, 0.8);
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 20px;
   text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: all $transition-normal ease;
-
-  &:hover {
-    transform: translateY(-5px);
-    box-shadow: $glow-combo;
-  }
-
-  @include respond-to(sm) {
-    padding: $spacing-md;
-  }
-}
-
-.card-symbol {
-  font-size: $font-3xl;
-  margin-bottom: $spacing-sm;
-  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
-
-  @include respond-to(sm) {
-    font-size: $font-2xl;
-  }
 }
 
 .card-name {
+  color: #00f0ff;
   font-weight: bold;
-  margin-bottom: $spacing-sm;
-  font-size: $font-md;
-  color: $neon-blue;
-  text-shadow: 0 0 10px rgba($neon-blue, 0.5);
+  margin-bottom: 10px;
+}
+
+.card-name .reversed {
+  color: #ff4080;
+  font-size: 14px;
+  margin-left: 10px;
 }
 
 .card-meaning {
-  font-size: $font-sm;
-  color: $text-secondary;
+  color: #ccc;
+  font-size: 14px;
   line-height: 1.4;
-  text-align: left;
 }
 
-.poem-result {
-  margin-bottom: $spacing-lg;
-}
-
-.poem-rank {
-  padding: $spacing-md;
-  margin-bottom: $spacing-lg;
-  border-radius: $radius-lg;
+/* 易经结果样式 */
+.hexagram {
   text-align: center;
-  font-weight: bold;
-  font-size: $font-lg;
-  text-shadow: 0 0 15px rgba($neon-yellow, 0.6);
-  border: 1px solid rgba($neon-yellow, 0.3);
-  box-shadow: 0 0 20px rgba($neon-yellow, 0.2);
+  margin-bottom: 30px;
 }
 
-.rank-very-good {
-  background: rgba($neon-green, 0.1);
-  color: $neon-green;
-  border-color: rgba($neon-green, 0.3);
-  box-shadow: 0 0 20px rgba($neon-green, 0.2);
+.hexagram h3 {
+  color: #00f0ff;
+  margin-bottom: 10px;
 }
 
-.rank-good {
-  background: rgba($neon-blue, 0.1);
-  color: $neon-blue;
-  border-color: rgba($neon-blue, 0.3);
-  box-shadow: 0 0 20px rgba($neon-blue, 0.2);
+.hexagram-symbol {
+  font-size: 48px;
+  color: #fff;
+  line-height: 1.2;
 }
 
-.rank-neutral {
-  background: rgba($neon-yellow, 0.1);
-  color: $neon-yellow;
-  border-color: rgba($neon-yellow, 0.3);
-  box-shadow: 0 0 20px rgba($neon-yellow, 0.2);
-}
-
-.rank-bad {
-  background: rgba($neon-pink, 0.1);
-  color: $neon-pink;
-  border-color: rgba($neon-pink, 0.3);
-  box-shadow: 0 0 20px rgba($neon-pink, 0.2);
-}
-
-.rank-very-bad {
-  background: rgba($neon-red, 0.1);
-  color: $neon-red;
-  border-color: rgba($neon-red, 0.3);
-  box-shadow: 0 0 20px rgba($neon-red, 0.2);
-}
-
-.poem-title {
-  padding: $spacing-lg;
-  margin-bottom: $spacing-lg;
-  @include cyber-card('secondary');
-  @include glass-effect(0.1);
-  border-radius: $radius-lg;
+/* 签诗结果样式 */
+.lottery {
   text-align: center;
-  box-shadow: $glow-blue;
+  margin-bottom: 30px;
 }
 
-.poem-title h3 {
-  @include gradient-text();
-  margin: 0;
-  font-size: $font-xl;
-  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
-
-  @include respond-to(sm) {
-    font-size: $font-lg;
-  }
+.lottery h3 {
+  color: #00f0ff;
+  margin-bottom: 5px;
 }
 
-.poem-content,
-.poem-meaning {
-  padding: $spacing-lg;
-  margin-bottom: $spacing-lg;
-  @include cyber-card('secondary');
-  @include glass-effect(0.1);
-  border-radius: $radius-lg;
-
-  @include respond-to(sm) {
-    padding: $spacing-md;
-  }
+.lottery-number {
+  color: #ccc;
+  font-size: 14px;
 }
 
+/* 梅花易数结果样式 */
+.numbers {
+  margin-bottom: 30px;
+}
+
+.numbers p {
+  color: #ccc;
+  margin-bottom: 5px;
+}
+
+/* 解读样式 */
 .interpretation {
-  padding: $spacing-lg;
-  @include cyber-card('secondary');
-  @include glass-effect(0.1);
-  border-radius: $radius-lg;
-  margin-top: $spacing-lg;
-  box-shadow: $glow-purple;
-
-  @include respond-to(sm) {
-    padding: $spacing-md;
-  }
+  background: rgba(30, 30, 60, 0.6);
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 20px;
 }
 
-.interpretation h3 {
-  @include gradient-text();
-  margin-bottom: $spacing-md;
-  text-align: center;
-  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
+.interpretation pre {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  font-family: 'Arial', sans-serif;
 }
 
-.interpretation p {
-  white-space: pre-line;
-  line-height: 1.6;
-  color: $text-primary;
-}
-
-.result-actions {
+/* 操作按钮 */
+.action-buttons {
   display: flex;
+  gap: 15px;
+  margin-top: 30px;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: $spacing-md;
-  margin-top: $spacing-xl;
-
-  @include respond-to(sm) {
-    flex-direction: column;
-    align-items: center;
-  }
 }
 
-.action-btn {
-  @include cyber-button();
-  padding: $spacing-sm $spacing-lg;
-  font-size: $font-sm;
-  border-radius: $radius-full;
-  cursor: pointer;
-  transition: all $transition-normal ease;
-  font-weight: 700;
-  letter-spacing: 0.5px;
+.button {
+  display: inline-block;
+  background: linear-gradient(135deg, #00f0ff, #0066ff);
+  color: #0c0c14;
+  padding: 12px 24px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
 
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: $glow-combo;
-  }
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 240, 255, 0.3);
+}
 
-  @include respond-to(sm) {
-    width: 80%;
-    text-align: center;
-  }
+.button.secondary {
+  background: rgba(30, 30, 60, 0.8);
+  color: #00f0ff;
+  border: 1px solid #00f0ff;
+}
+
+.button.secondary:hover {
+  background: rgba(0, 240, 255, 0.1);
 }
 
 .no-result {
   text-align: center;
-  padding: $spacing-2xl;
-  @include cyber-card('secondary');
-  @include glass-effect(0.1);
-  border-radius: $radius-lg;
-  box-shadow: $glow-purple;
+  padding: 60px 20px;
+  background: rgba(20, 20, 40, 0.6);
+  border: 1px solid #333;
+  border-radius: 8px;
+}
+
+.no-result p {
+  color: #ccc;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .result-view {
+    padding: 20px;
+    padding-top: 60px;
+  }
+  
+  h1 {
+    font-size: 28px;
+  }
+  
+  .result-card {
+    padding: 20px;
+  }
+  
+  .tarot-result .cards {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .button {
+    width: 100%;
+    text-align: center;
+  }
 }
 </style>

@@ -1,24 +1,15 @@
 <template>
   <div class="home">
-    <!-- 3D背景 -->
-    <div class="home-3d-background">
-      <CyberAnimation />
-    </div>
-
-    <!-- 主要内容 -->
     <div class="content">
       <div class="intro-card">
-        <h2>{{ $t('home.welcome') }}</h2>
-        <p>{{ $t('home.description') }}</p>
+        <h2>欢迎使用赛博占卜</h2>
+        <p>探索古老的占卜智慧，结合现代科技的力量，为您提供精准的人生指导。</p>
         <router-link
           to="/divination"
-          class="cyber-button"
+          class="button"
         >
-          {{ $t('home.startBtn') }}
+          开始占卜
         </router-link>
-        <!-- 添加测试页面链接 -->
-        <!-- 隐藏塔罗牌动画测试按钮 -->
-        <!-- <router-link to="/tarot-test" class="cyber-button secondary" style="margin-left: 1rem;">塔罗牌动画测试</router-link> -->
       </div>
 
       <div class="features">
@@ -71,144 +62,127 @@
 </template>
 
 <script setup lang="ts">
-import CyberAnimation from '../components/CyberAnimation.vue';
 </script>
 
-<style scoped lang="scss">
-@import '../styles/variables';
-@import '../styles/mixins';
-
-.home-3d-background {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  opacity: 0.3;
-}
-
+<style scoped>
 .home {
-  padding: $spacing-xl;
+  padding: 40px 20px;
   min-height: 100vh;
-  background: $gradient-cyber;
-  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding-top: $spacing-3xl;
-
-  @include respond-to(sm) {
-    padding: $spacing-md;
-    padding-top: $spacing-2xl;
-  }
+  padding-top: 80px;
 }
 
 .content {
   max-width: 1200px;
   margin: 0 auto;
-  position: relative;
-  z-index: 1;
   width: 100%;
 }
 
 .intro-card {
-  @include cyber-card();
-  @include glass-effect(0.15);
-  padding: $spacing-xl;
+  background: rgba(20, 20, 40, 0.8);
+  border: 1px solid #333;
+  padding: 40px;
   text-align: center;
-  margin-bottom: $spacing-xl;
-  box-shadow: $glow-purple;
-
-  @include respond-to(sm) {
-    padding: $spacing-lg;
-  }
+  margin-bottom: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 240, 255, 0.1);
 }
 
 .intro-card h2 {
-  @include gradient-text();
-  margin-bottom: $spacing-md;
-  font-size: $font-2xl;
+  color: #00f0ff;
+  margin-bottom: 20px;
+  font-size: 28px;
   font-weight: 700;
-  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
 }
 
 .intro-card p {
-  color: $text-secondary;
-  margin-bottom: $spacing-xl;
-  font-size: $font-md;
+  color: #ccc;
+  margin-bottom: 30px;
+  font-size: 16px;
   line-height: 1.7;
+}
 
-  @include respond-to(sm) {
-    font-size: $font-sm;
-  }
+.button {
+  display: inline-block;
+  background: linear-gradient(135deg, #00f0ff, #0066ff);
+  color: #0c0c14;
+  padding: 12px 24px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 240, 255, 0.3);
 }
 
 .features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: $spacing-xl;
-
-  @include respond-to(sm) {
-    grid-template-columns: 1fr;
-    gap: $spacing-md;
-  }
+  gap: 20px;
 }
 
 .feature-card {
-  @include cyber-card('secondary');
-  @include glass-effect(0.1);
-  padding: $spacing-lg;
+  background: rgba(20, 20, 40, 0.6);
+  border: 1px solid #333;
+  padding: 30px;
   text-align: center;
-  transition: all $transition-normal ease;
+  transition: all 0.3s ease;
   text-decoration: none;
+  border-radius: 8px;
+}
 
-  &:hover {
-    transform: translateY(-8px);
-    box-shadow: $glow-combo;
-    border-color: $neon-blue;
-  }
-
-  @include respond-to(sm) {
-    padding: $spacing-md;
-  }
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 240, 255, 0.2);
+  border-color: #00f0ff;
 }
 
 .feature-icon {
-  font-size: $font-4xl;
-  margin-bottom: $spacing-md;
-  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
-  transition: all $transition-normal ease;
-
-  .feature-card:hover & {
-    transform: scale(1.1);
-    text-shadow: 0 0 20px rgba($neon-pink, 0.8);
-  }
-
-  @include respond-to(sm) {
-    font-size: $font-3xl;
-  }
+  font-size: 48px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
 }
 
 .feature-card h3 {
-  @include gradient-text();
-  margin-bottom: $spacing-sm;
-  font-size: $font-lg;
+  color: #00f0ff;
+  margin-bottom: 10px;
+  font-size: 18px;
   font-weight: 700;
-  text-shadow: 0 0 10px rgba($neon-purple, 0.5);
-
-  @include respond-to(sm) {
-    font-size: $font-md;
-  }
 }
 
 .feature-card p {
-  color: $text-secondary;
-  font-size: $font-sm;
+  color: #ccc;
+  font-size: 14px;
   line-height: 1.5;
+}
 
-  @include respond-to(sm) {
-    font-size: $font-xs;
+@media (max-width: 768px) {
+  .home {
+    padding: 20px;
+    padding-top: 60px;
+  }
+  
+  .intro-card {
+    padding: 30px;
+  }
+  
+  .intro-card h2 {
+    font-size: 24px;
+  }
+  
+  .features {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .feature-card {
+    padding: 20px;
   }
 }
 </style>

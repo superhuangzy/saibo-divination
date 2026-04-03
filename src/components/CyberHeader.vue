@@ -1,46 +1,44 @@
 <template>
   <header class="cyber-header">
     <div class="header-content">
-      <router-link
-        to="/"
-        class="logo-text"
-      >
-        {{ $t('app.title') }}
-      </router-link>
-
+      <div class="logo-section">
+        <router-link to="/" class="logo-text">
+          <span class="logo-icon">🔮</span>
+          <span class="logo-title">{{ $t('app.title') }}</span>
+        </router-link>
+      </div>
+      
+      <nav class="navigation">
+        <router-link 
+          to="/" 
+          class="nav-link" 
+          :class="{ active: $route.path === '/' }"
+        >
+          {{ $t('nav.home') }}
+        </router-link>
+        <router-link 
+          to="/divination" 
+          class="nav-link" 
+          :class="{ active: $route.path === '/divination' }"
+        >
+          {{ $t('nav.divination') }}
+        </router-link>
+        <router-link 
+          to="/history" 
+          class="nav-link" 
+          :class="{ active: $route.path === '/history' }"
+        >
+          {{ $t('nav.history') }}
+        </router-link>
+      </nav>
+      
       <div class="nav-container">
-        <nav class="navigation">
-          <router-link
-            to="/"
-            class="nav-link"
-            :class="{ active: isActive('/') }"
-          >
-            {{ $t('common.home') }}
-          </router-link>
-
-          <router-link
-            to="/divination"
-            class="nav-link"
-            :class="{ active: isActive('/divination') }"
-          >
-            算卦
-          </router-link>
-
-          <router-link
-            to="/history"
-            class="nav-link"
-            :class="{ active: isActive('/history') }"
-          >
-            {{ $t('common.history') }}
-          </router-link>
-        </nav>
-
         <div class="language-selector">
-          <button
+          <button 
             class="language-btn"
             @click="toggleLanguage"
           >
-            {{ currentLanguage }}
+            {{ currentLanguage === 'zh-CN' ? '中文' : 'English' }}
           </button>
         </div>
       </div>
@@ -50,28 +48,15 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useRoute } from 'vue-router';
-import i18n from '../plugins/i18n';
+import { useI18n } from 'vue-i18n';
 
-const route = useRoute();
+const { locale, setLocaleMessage, messages } = useI18n();
 
-const isActive = (path: string) => {
-  if (path === '/') {
-    return route.path === '/';
-  }
-  return route.path.startsWith(path);
-};
-
-const currentLanguage = computed(() => {
-  return i18n.global.locale.value === 'zh-CN' ? '中文' : 'English';
-});
+const currentLanguage = computed(() => locale.value);
 
 const toggleLanguage = () => {
-  const newLanguage = i18n.global.locale.value === 'zh-CN' ? 'en-US' : 'zh-CN';
-  i18n.global.locale.value = newLanguage;
-  localStorage.setItem('language', newLanguage);
-  // 重新加载页面以更新 Element Plus 语言
-  window.location.reload();
+  const newLocale = currentLanguage.value === 'zh-CN' ? 'en-US' : 'zh-CN';
+  locale.value = newLocale;
 };
 </script>
 
@@ -87,7 +72,8 @@ const toggleLanguage = () => {
   backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: $z-index-sticky;
+  @include safe-area();
 }
 
 .header-content {
@@ -105,11 +91,19 @@ const toggleLanguage = () => {
   }
 }
 
+.logo-section {
+  display: flex;
+  align-items: center;
+}
+
 .logo-text {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
   font-size: $font-2xl;
   font-weight: 700;
   @include gradient-text();
-  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
+  text-decoration: none;
   transition: all $transition-normal ease;
 
   &:hover {
@@ -120,6 +114,16 @@ const toggleLanguage = () => {
   @include respond-to(sm) {
     font-size: $font-xl;
   }
+}
+
+.logo-icon {
+  font-size: $font-3xl;
+  @include hover-scale(1.1);
+}
+
+.logo-title {
+  @include gradient-text();
+  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
 }
 
 .navigation {
