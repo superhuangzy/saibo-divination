@@ -1,0 +1,53 @@
+{
+  "app": {
+    "title": "Cyber Fortune Telling",
+    "subtitle": "Explore the digital prophecy of the future"
+  },
+  "home": {
+    "welcome": "Welcome to Cyber Fortune Telling",
+    "description": "Explore the mysteries of destiny in the digital world",
+    "startBtn": "Start Divination",
+    "historyBtn": "History"
+  },
+  "divination": {
+    "selectTitle": "Select Divination Method",
+    "tarot": "Tarot Cards",
+    "iChing": "I Ching",
+    "plumFlower": "Plum Blossom",
+    "qianShi": "Qian Shi",
+    "nextBtn": "Next",
+    "backBtn": "Back",
+    "question": "Please enter your question",
+    "askBtn": "Divine",
+    "processing": "Divination in progress...",
+    "pleaseWait": "Please wait..."
+  },
+  "result": {
+    "title": "Divination Result",
+    "interpretation": "Interpretation",
+    "accuracy": "Accuracy",
+    "shareBtn": "Share Result",
+    "saveBtn": "Save to History",
+    "newDivinationBtn": "New Divination",
+    "backBtn": "Back"
+  },
+  "history": {
+    "title": "History",
+    "empty": "No history records",
+    "date": "Date",
+    "type": "Type",
+    "question": "Question",
+    "viewBtn": "View",
+    "deleteBtn": "Delete",
+    "confirmDelete": "Are you sure you want to delete this record?",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "common": {
+    "home": "Home",
+    "history": "History",
+    "language": "Language",
+    "chinese": "Chinese",
+    "english": "English"
+  }
+}

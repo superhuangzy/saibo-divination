@@ -1,6 +1,12 @@
 <template>
-  <div ref="containerRef" class="cyber-3d-animation">
-    <canvas ref="canvasRef" class="animation-canvas" />
+  <div
+    ref="containerRef"
+    class="cyber-3d-animation"
+  >
+    <canvas
+      ref="canvasRef"
+      class="animation-canvas"
+    />
   </div>
 </template>
 

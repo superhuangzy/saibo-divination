@@ -1,6 +1,10 @@
 <template>
   <div class="history-list">
-    <div v-for="record in records" :key="record.id" class="history-item">
+    <div
+      v-for="record in records"
+      :key="record.id"
+      class="history-item"
+    >
       <div class="item-header">
         <div class="item-type">
           {{ getDivinationTypeName(record.type) }}
@@ -15,24 +19,43 @@
           {{ getResultIcon(record.type) }}
         </div>
         <div class="item-details">
-          <div v-if="record.question" class="item-question">
+          <div
+            v-if="record.question"
+            class="item-question"
+          >
             <strong>问题:</strong> {{ record.question }}
           </div>
-          <div class="item-interpretation"><strong>解读:</strong> {{ record.interpretation }}</div>
+          <div class="item-interpretation">
+            <strong>解读:</strong> {{ record.interpretation }}
+          </div>
         </div>
       </div>
 
-      <div v-if="showActions" class="item-actions">
-        <CyberButton variant="secondary" size="small" @click="$emit('view', record.id)">
+      <div
+        v-if="showActions"
+        class="item-actions"
+      >
+        <CyberButton
+          variant="secondary"
+          size="small"
+          @click="$emit('view', record.id)"
+        >
           查看详情
         </CyberButton>
-        <CyberButton variant="ghost" size="small" @click="$emit('delete', record.id)">
+        <CyberButton
+          variant="ghost"
+          size="small"
+          @click="$emit('delete', record.id)"
+        >
           删除
         </CyberButton>
       </div>
     </div>
 
-    <div v-if="records.length === 0" class="no-records">
+    <div
+      v-if="records.length === 0"
+      class="no-records"
+    >
       <p>{{ emptyText }}</p>
     </div>
   </div>

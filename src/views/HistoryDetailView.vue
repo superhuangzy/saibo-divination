@@ -1,14 +1,24 @@
 <template>
   <div class="history-detail-view">
     <div class="cyber-header">
-      <h1 class="cyber-title">历史记录详情</h1>
+      <h1 class="cyber-title">
+        历史记录详情
+      </h1>
     </div>
 
     <div class="content">
-      <div v-if="currentRecord" class="detail-container">
+      <div
+        v-if="currentRecord"
+        class="detail-container"
+      >
         <!-- 返回按钮 -->
         <div class="back-button">
-          <button class="cyber-button secondary" @click="goBack">← 返回历史记录</button>
+          <button
+            class="cyber-button secondary"
+            @click="goBack"
+          >
+            ← 返回历史记录
+          </button>
         </div>
 
         <!-- 详情内容 -->
@@ -28,7 +38,10 @@
           </div>
 
           <div class="detail-content">
-            <div v-if="currentRecord.question" class="detail-section">
+            <div
+              v-if="currentRecord.question"
+              class="detail-section"
+            >
               <h3>您的问题</h3>
               <p class="detail-question">
                 {{ currentRecord.question }}
@@ -37,7 +50,10 @@
 
             <div class="detail-section">
               <h3>算卦结果</h3>
-              <div v-if="currentRecord.result" class="detail-result">
+              <div
+                v-if="currentRecord.result"
+                class="detail-result"
+              >
                 <div v-if="currentRecord.type === 'iChing'">
                   <p>卦象编号: {{ currentRecord.result.hexagram }}</p>
                   <p v-if="currentRecord.result.changingLines">
@@ -65,11 +81,10 @@
                         <span
                           v-if="
                             currentRecord.details.changingLines &&
-                            currentRecord.details.changingLines[index]
+                              currentRecord.details.changingLines[index]
                           "
                           class="yao-changing"
-                          >变爻</span
-                        >
+                        >变爻</span>
                       </div>
                     </div>
                   </div>
@@ -77,7 +92,10 @@
                 <div v-else-if="currentRecord.type === 'tarot'">
                   <p>抽到的牌:</p>
                   <ul class="tarot-cards-list">
-                    <li v-for="(card, index) in currentRecord.result.cards" :key="index">
+                    <li
+                      v-for="(card, index) in currentRecord.result.cards"
+                      :key="index"
+                    >
                       {{ getTarotCardName(card) }}
                     </li>
                   </ul>
@@ -103,9 +121,17 @@
         </div>
       </div>
 
-      <div v-else class="no-record">
+      <div
+        v-else
+        class="no-record"
+      >
         <p>未找到记录</p>
-        <button class="cyber-button" @click="goBack">返回历史记录</button>
+        <button
+          class="cyber-button"
+          @click="goBack"
+        >
+          返回历史记录
+        </button>
       </div>
     </div>
   </div>

@@ -1,5 +1,8 @@
 <template>
-  <div v-if="hexagram" class="hexagram-detail">
+  <div
+    v-if="hexagram"
+    class="hexagram-detail"
+  >
     <div class="hexagram-header">
       <h2 class="hexagram-title">
         <span class="hexagram-number">第{{ hexagram.number }}卦</span>
@@ -25,7 +28,10 @@
         </div>
       </div>
 
-      <div v-if="yaoValues && yaoValues.length === 6" class="hexagram-section">
+      <div
+        v-if="yaoValues && yaoValues.length === 6"
+        class="hexagram-section"
+      >
         <h3>六爻详情</h3>
         <div class="yao-details">
           <div
@@ -37,7 +43,10 @@
             <div class="yao-header">
               <span class="yao-position">{{ getYaoPosition(index) }}</span>
               <span class="yao-type">{{ getYaoTypeText(yao) }}</span>
-              <span v-if="changingLines && changingLines[index]" class="yao-changing">变爻</span>
+              <span
+                v-if="changingLines && changingLines[index]"
+                class="yao-changing"
+              >变爻</span>
             </div>
             <div class="yao-interpretation">
               {{ getLineInterpretation(hexagram.number, 5 - index) }}
@@ -46,7 +55,10 @@
         </div>
       </div>
 
-      <div v-if="changingLines && changingLines.some(Boolean)" class="hexagram-section">
+      <div
+        v-if="changingLines && changingLines.some(Boolean)"
+        class="hexagram-section"
+      >
         <h3>变卦说明</h3>
         <div class="section-content">
           <p>此卦有变爻，表示情况会发生变化。变爻越多，变化越大。</p>
@@ -55,7 +67,12 @@
       </div>
     </div>
   </div>
-  <div v-else class="hexagram-not-found">未找到对应的卦象信息</div>
+  <div
+    v-else
+    class="hexagram-not-found"
+  >
+    未找到对应的卦象信息
+  </div>
 </template>
 
 <script setup lang="ts">

@@ -1,8 +1,12 @@
 <template>
   <div class="tarot-test-view">
     <div class="cyber-header">
-      <h1 class="cyber-title">增强版塔罗牌动画测试</h1>
-      <p class="cyber-subtitle">测试增强的动画效果和粒子系统</p>
+      <h1 class="cyber-title">
+        增强版塔罗牌动画测试
+      </h1>
+      <p class="cyber-subtitle">
+        测试增强的动画效果和粒子系统
+      </p>
     </div>
 
     <div class="test-container">
@@ -10,27 +14,44 @@
         <div class="control-group">
           <label>动画速度:</label>
           <select v-model="animationSpeed">
-            <option value="slow">慢速</option>
-            <option value="normal">正常</option>
-            <option value="fast">快速</option>
+            <option value="slow">
+              慢速
+            </option>
+            <option value="normal">
+              正常
+            </option>
+            <option value="fast">
+              快速
+            </option>
           </select>
         </div>
 
         <div class="control-group">
           <label>
-            <input v-model="enableEnhancedAnimation" type="checkbox" />
+            <input
+              v-model="enableEnhancedAnimation"
+              type="checkbox"
+            >
             启用增强动画
           </label>
         </div>
 
         <div class="control-group">
           <label>
-            <input v-model="particleEffects" type="checkbox" />
+            <input
+              v-model="particleEffects"
+              type="checkbox"
+            >
             启用粒子效果
           </label>
         </div>
 
-        <button class="cyber-button" @click="startTest">开始测试</button>
+        <button
+          class="cyber-button"
+          @click="startTest"
+        >
+          开始测试
+        </button>
       </div>
 
       <div class="animation-area">
@@ -46,7 +67,10 @@
           @particle-complete="onParticleComplete"
         />
 
-        <div v-else class="placeholder">
+        <div
+          v-else
+          class="placeholder"
+        >
           <p>点击"开始测试"按钮查看增强版塔罗牌动画效果</p>
         </div>
       </div>
@@ -54,7 +78,11 @@
       <div class="log-area">
         <h3>事件日志</h3>
         <div class="log-content">
-          <div v-for="(log, index) in logs" :key="index" class="log-item">
+          <div
+            v-for="(log, index) in logs"
+            :key="index"
+            class="log-item"
+          >
             {{ log }}
           </div>
         </div>

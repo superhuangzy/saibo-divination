@@ -1,21 +1,36 @@
 <template>
   <div class="tarot-animation-container">
-    <div ref="cardsContainer" class="cards-container">
+    <div
+      ref="cardsContainer"
+      class="cards-container"
+    >
       <!-- 牌堆 -->
-      <div v-if="!isDealing" class="card-pile" @click="startDeal">
+      <div
+        v-if="!isDealing"
+        class="card-pile"
+        @click="startDeal"
+      >
         <div
           v-for="n in 5"
           :key="n"
           class="card-back"
           :style="{ zIndex: n, transform: `translate(${(n - 3) * 2}px, ${(n - 3) * 2}px)` }"
         />
-        <div class="click-hint">点击开始抽牌</div>
+        <div class="click-hint">
+          点击开始抽牌
+        </div>
       </div>
 
       <!-- 抽牌动画 -->
-      <div v-else class="dealing-animation">
+      <div
+        v-else
+        class="dealing-animation"
+      >
         <!-- 牌堆（剩余的牌） -->
-        <div v-if="remainingCards > 0" class="remaining-cards">
+        <div
+          v-if="remainingCards > 0"
+          class="remaining-cards"
+        >
           <div
             v-for="n in Math.min(remainingCards, 3)"
             :key="n"
@@ -31,7 +46,10 @@
           :class="{ dealt: card.isDealt, revealed: card.isRevealed, 'in-deck': !card.isDealt }"
           :style="getCardStyle(index)"
         >
-          <div v-if="card.isRevealed" class="card-front">
+          <div
+            v-if="card.isRevealed"
+            class="card-front"
+          >
             <div class="card-symbol">
               {{ getCardSymbol(card.suit) }}
             </div>
@@ -42,10 +60,16 @@
               {{ card.number }}
             </div>
           </div>
-          <div v-else class="card-back" />
+          <div
+            v-else
+            class="card-back"
+          />
         </div>
 
-        <div v-if="isDealing" class="progress-text">
+        <div
+          v-if="isDealing"
+          class="progress-text"
+        >
           {{ dealProgressText }}
         </div>
       </div>

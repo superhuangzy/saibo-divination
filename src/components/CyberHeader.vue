@@ -1,25 +1,57 @@
 <template>
   <header class="cyber-header">
     <div class="header-content">
-      <router-link to="/" class="logo-text"> 赛博算卦 </router-link>
+      <router-link
+        to="/"
+        class="logo-text"
+      >
+        {{ $t('app.title') }}
+      </router-link>
 
-      <nav class="navigation">
-        <router-link to="/" class="nav-link" :class="{ active: isActive('/') }"> 首页 </router-link>
+      <div class="nav-container">
+        <nav class="navigation">
+          <router-link
+            to="/"
+            class="nav-link"
+            :class="{ active: isActive('/') }"
+          >
+            {{ $t('common.home') }}
+          </router-link>
 
-        <router-link to="/divination" class="nav-link" :class="{ active: isActive('/divination') }">
-          算卦
-        </router-link>
+          <router-link
+            to="/divination"
+            class="nav-link"
+            :class="{ active: isActive('/divination') }"
+          >
+            算卦
+          </router-link>
 
-        <router-link to="/history" class="nav-link" :class="{ active: isActive('/history') }">
-          历史记录
-        </router-link>
-      </nav>
+          <router-link
+            to="/history"
+            class="nav-link"
+            :class="{ active: isActive('/history') }"
+          >
+            {{ $t('common.history') }}
+          </router-link>
+        </nav>
+
+        <div class="language-selector">
+          <button
+            class="language-btn"
+            @click="toggleLanguage"
+          >
+            {{ currentLanguage }}
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import { useRoute } from 'vue-router';
+import i18n from '../plugins/i18n';
 
 const route = useRoute();
 
@@ -28,6 +60,18 @@ const isActive = (path: string) => {
     return route.path === '/';
   }
   return route.path.startsWith(path);
+};
+
+const currentLanguage = computed(() => {
+  return i18n.global.locale.value === 'zh-CN' ? '中文' : 'English';
+});
+
+const toggleLanguage = () => {
+  const newLanguage = i18n.global.locale.value === 'zh-CN' ? 'en-US' : 'zh-CN';
+  i18n.global.locale.value = newLanguage;
+  localStorage.setItem('language', newLanguage);
+  // 重新加载页面以更新 Element Plus 语言
+  window.location.reload();
 };
 </script>
 
@@ -113,5 +157,44 @@ const isActive = (path: string) => {
   width: 100%;
   height: 2px;
   background: linear-gradient(90deg, #bc13fe, #00f0ff);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+  }
+}
+
+.language-selector {
+  display: flex;
+  align-items: center;
+}
+
+.language-btn {
+  background: rgba(188, 19, 254, 0.2);
+  border: 1px solid #bc13fe;
+  border-radius: 5px;
+  color: #00f0ff;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+
+  @media (max-width: 768px) {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+}
+
+.language-btn:hover {
+  background: rgba(188, 19, 254, 0.3);
+  color: #ff00ff;
+  box-shadow: 0 0 10px rgba(188, 19, 254, 0.5);
 }
 </style>

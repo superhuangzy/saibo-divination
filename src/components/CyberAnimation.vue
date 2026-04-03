@@ -1,5 +1,8 @@
 <template>
-  <div ref="animationContainer" class="cyber-animation">
+  <div
+    ref="animationContainer"
+    class="cyber-animation"
+  >
     <div class="animation-content">
       <slot />
     </div>

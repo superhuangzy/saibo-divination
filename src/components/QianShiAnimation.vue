@@ -1,9 +1,19 @@
 <template>
   <div class="qianshi-animation-container">
-    <div ref="qianshiContainer" class="qianshi-container">
+    <div
+      ref="qianshiContainer"
+      class="qianshi-container"
+    >
       <!-- 签筒 -->
-      <div v-if="!isDrawing" class="qiantong-section">
-        <div class="qiantong" :class="{ disabled: isDrawing }" @click="startDrawing">
+      <div
+        v-if="!isDrawing"
+        class="qiantong-section"
+      >
+        <div
+          class="qiantong"
+          :class="{ disabled: isDrawing }"
+          @click="startDrawing"
+        >
           <div class="qiantong-body">
             <div class="qiantong-top" />
             <div class="qiantong-middle" />
@@ -19,12 +29,19 @@
           </div>
           <div class="qiantong-glow" />
         </div>
-        <div class="draw-hint">点击签筒开始抽签</div>
-        <div class="draw-subtitle">虔诚祈祷后点击</div>
+        <div class="draw-hint">
+          点击签筒开始抽签
+        </div>
+        <div class="draw-subtitle">
+          虔诚祈祷后点击
+        </div>
       </div>
 
       <!-- 抽签动画 -->
-      <div v-else-if="isDrawing" class="drawing-animation">
+      <div
+        v-else-if="isDrawing"
+        class="drawing-animation"
+      >
         <div class="qiantong-wrapper">
           <div class="qiantong-shaking">
             <div class="qiantong">
@@ -45,14 +62,25 @@
             </div>
           </div>
 
-          <div v-if="showFloatingSticks" class="floating-sticks">
-            <div v-for="n in 5" :key="n" class="floating-stick" :style="getFloatingStickStyle(n)" />
+          <div
+            v-if="showFloatingSticks"
+            class="floating-sticks"
+          >
+            <div
+              v-for="n in 5"
+              :key="n"
+              class="floating-stick"
+              :style="getFloatingStickStyle(n)"
+            />
           </div>
         </div>
 
         <div class="progress-container">
           <div class="progress-bar">
-            <div class="progress-fill" :style="{ width: progressPercent + '%' }" />
+            <div
+              class="progress-fill"
+              :style="{ width: progressPercent + '%' }"
+            />
           </div>
           <div class="progress-text">
             {{ drawProgressText }}
@@ -61,11 +89,18 @@
       </div>
 
       <!-- 签诗结果 -->
-      <div v-else-if="showResult" class="result-section">
+      <div
+        v-else-if="showResult"
+        class="result-section"
+      >
         <div class="qian-card">
           <div class="qian-header">
-            <div class="qian-symbol">筶</div>
-            <div class="qian-number">第{{ qianNumber }}签</div>
+            <div class="qian-symbol">
+              筶
+            </div>
+            <div class="qian-number">
+              第{{ qianNumber }}签
+            </div>
           </div>
           <div class="qian-title">
             {{ qianTitle }}
@@ -77,15 +112,25 @@
         </div>
 
         <div class="result-actions">
-          <button class="cyber-button" @click="revealPoem">查看签诗详解</button>
+          <button
+            class="cyber-button"
+            @click="revealPoem"
+          >
+            查看签诗详解
+          </button>
         </div>
       </div>
 
       <!-- 签诗内容 -->
-      <div v-else-if="showPoem" class="poem-section">
+      <div
+        v-else-if="showPoem"
+        class="poem-section"
+      >
         <div class="poem-card">
           <div class="poem-header">
-            <div class="poem-number">第{{ qianNumber }}签</div>
+            <div class="poem-number">
+              第{{ qianNumber }}签
+            </div>
             <div class="poem-title">
               {{ qianTitle }}
             </div>

@@ -2,10 +2,17 @@
   <div class="divination-icons">
     <div class="icons-container">
       <!-- 塔罗牌图标 -->
-      <div v-if="type === 'tarot'" class="tarot-icons">
+      <div
+        v-if="type === 'tarot'"
+        class="tarot-icons"
+      >
         <h3>塔罗牌图标介绍</h3>
         <div class="icons-grid">
-          <div v-for="card in majorArcanaCards" :key="card.number" class="icon-item">
+          <div
+            v-for="card in majorArcanaCards"
+            :key="card.number"
+            class="icon-item"
+          >
             <div class="icon-card">
               <div class="icon-number">
                 {{ card.number + 1 }}
@@ -21,10 +28,18 @@
         </div>
         <div class="minor-arcana">
           <h4>小阿卡那牌</h4>
-          <div v-for="suit in minorArcanaSuits" :key="suit.name" class="suit-section">
+          <div
+            v-for="suit in minorArcanaSuits"
+            :key="suit.name"
+            class="suit-section"
+          >
             <h5>{{ suit.name }}</h5>
             <div class="suit-icons">
-              <div v-for="card in suit.cards" :key="card.number" class="icon-item small">
+              <div
+                v-for="card in suit.cards"
+                :key="card.number"
+                class="icon-item small"
+              >
                 <div class="icon-card">
                   <div class="icon-name">
                     {{ card.name }}
@@ -37,10 +52,17 @@
       </div>
 
       <!-- 易经图标 -->
-      <div v-else-if="type === 'yi-jing'" class="iching-icons">
+      <div
+        v-else-if="type === 'yi-jing'"
+        class="iching-icons"
+      >
         <h3>易经八卦图标</h3>
         <div class="bagua-grid">
-          <div v-for="bagua in baguaSymbols" :key="bagua.name" class="bagua-item">
+          <div
+            v-for="bagua in baguaSymbols"
+            :key="bagua.name"
+            class="bagua-item"
+          >
             <div class="bagua-card">
               <div class="bagua-symbol">
                 {{ bagua.symbol }}
@@ -57,7 +79,11 @@
         <div class="hexagram-examples">
           <h4>六十四卦示例</h4>
           <div class="hexagram-grid">
-            <div v-for="hexagram in exampleHexagrams" :key="hexagram.number" class="hexagram-item">
+            <div
+              v-for="hexagram in exampleHexagrams"
+              :key="hexagram.number"
+              class="hexagram-item"
+            >
               <div class="hexagram-card">
                 <div class="hexagram-symbol">
                   {{ hexagram.symbol }}
@@ -65,7 +91,9 @@
                 <div class="hexagram-name">
                   {{ hexagram.chineseName }}
                 </div>
-                <div class="hexagram-number">第{{ hexagram.number }}卦</div>
+                <div class="hexagram-number">
+                  第{{ hexagram.number }}卦
+                </div>
               </div>
             </div>
           </div>
@@ -73,7 +101,10 @@
       </div>
 
       <!-- 签诗图标 -->
-      <div v-else-if="type === 'qian-shi'" class="qianshi-icons">
+      <div
+        v-else-if="type === 'qian-shi'"
+        class="qianshi-icons"
+      >
         <h3>签诗图标介绍</h3>
         <div class="qiantong-icon">
           <div class="qiantong-illustration">
@@ -91,9 +122,15 @@
         <div class="qian-examples">
           <h4>签诗示例</h4>
           <div class="qian-grid">
-            <div v-for="qian in exampleQians" :key="qian.number" class="qian-item">
+            <div
+              v-for="qian in exampleQians"
+              :key="qian.number"
+              class="qian-item"
+            >
               <div class="qian-card">
-                <div class="qian-number">第{{ qian.number }}签</div>
+                <div class="qian-number">
+                  第{{ qian.number }}签
+                </div>
                 <div class="qian-title">
                   {{ qian.title }}
                 </div>
@@ -107,12 +144,19 @@
       </div>
 
       <!-- 梅花易数图标 -->
-      <div v-else-if="type === 'plum-blossom'" class="plumflower-icons">
+      <div
+        v-else-if="type === 'plum-blossom'"
+        class="plumflower-icons"
+      >
         <h3>梅花易数图标介绍</h3>
         <div class="plumflower-illustration">
           <div class="plumflower-image">
             <div class="plum-blossom">
-              <div v-for="n in 5" :key="n" class="petal" />
+              <div
+                v-for="n in 5"
+                :key="n"
+                class="petal"
+              />
               <div class="center" />
             </div>
           </div>
@@ -126,7 +170,11 @@
         <div class="number-examples">
           <h4>数字与卦象对应</h4>
           <div class="number-grid">
-            <div v-for="item in numberExamples" :key="item.number" class="number-item">
+            <div
+              v-for="item in numberExamples"
+              :key="item.number"
+              class="number-item"
+            >
               <div class="number-card">
                 <div class="number-value">
                   {{ item.number }}

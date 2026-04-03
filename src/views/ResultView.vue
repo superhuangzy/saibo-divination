@@ -2,8 +2,11 @@
   <div class="result-view">
     <Cyber3DAnimation />
     <div class="result-container">
-      <div v-if="typeId === 'iChing'" class="iChing-result">
-        <h2>易经占卜结果</h2>
+      <div
+        v-if="typeId === 'iChing'"
+        class="iChing-result"
+      >
+        <h2>{{ $t('result.title') }}</h2>
         <div class="hexagram-display">
           <div class="hexagram-name">
             {{ (currentResult?.details as any)?.hexagramData?.chineseName }}
@@ -41,22 +44,22 @@
             :key="index"
             class="yao-line"
           >
-            <div class="yao-line-title">{{ getYaoPosition(index, yao) }}：</div>
+            <div class="yao-line-title">
+              {{ getYaoPosition(index, yao) }}：
+            </div>
             <div class="yao-line-content">
-              {{
-                getLineInterpretationContent(
-                  (currentResult?.details as any)?.hexagramData?.number,
-                  index
-                )
-              }}
+              {{ getLineInterpretationContent((currentResult?.details as any)?.hexagramData?.number, index) }}
             </div>
           </div>
           <h3>象传</h3>
           <p>{{ (currentResult?.details as any)?.hexagramData?.image }}</p>
         </div>
       </div>
-      <div v-else-if="typeId === 'tarot'" class="tarot-result">
-        <h2>塔罗牌占卜结果</h2>
+      <div
+        v-else-if="typeId === 'tarot'"
+        class="tarot-result"
+      >
+        <h2>{{ $t('result.title') }}</h2>
         <div class="tarot-cards">
           <div
             v-for="(card, index) in (currentResult?.details as any)?.cards"
@@ -75,12 +78,15 @@
           </div>
         </div>
         <div class="interpretation">
-          <h3>解读</h3>
+          <h3>{{ $t('result.interpretation') }}</h3>
           <p v-html="formatInterpretation((currentResult?.details as any)?.interpretation)" />
         </div>
       </div>
-      <div v-else-if="typeId === 'qianShi'" class="qianShi-result">
-        <h2>签诗占卜结果</h2>
+      <div
+        v-else-if="typeId === 'qianShi'"
+        class="qianShi-result"
+      >
+        <h2>{{ $t('result.title') }}</h2>
         <div class="poem-result">
           <div
             class="poem-rank"
@@ -101,8 +107,11 @@
           </div>
         </div>
       </div>
-      <div v-else-if="typeId === 'plumFlower'" class="plumFlower-result">
-        <h2>梅花易数结果</h2>
+      <div
+        v-else-if="typeId === 'plumFlower'"
+        class="plumFlower-result"
+      >
+        <h2>{{ $t('result.title') }}</h2>
         <div class="plum-flower-result">
           <div class="hexagram-display">
             <div class="hexagram-name">
@@ -113,21 +122,44 @@
             </div>
           </div>
           <div class="interpretation">
-            <h3>解读</h3>
+            <h3>{{ $t('result.interpretation') }}</h3>
             <p>{{ (currentResult?.details as any)?.interpretation }}</p>
           </div>
         </div>
       </div>
-      <div v-else class="no-result">
+      <div
+        v-else
+        class="no-result"
+      >
         <h2>无结果</h2>
         <p>未找到占卜结果</p>
       </div>
     </div>
     <div class="result-actions">
-      <button class="action-btn" @click="saveToHistory">保存到历史</button>
-      <button class="action-btn" @click="shareResult">分享结果</button>
-      <button class="action-btn" @click="divineAgain">再次占卜</button>
-      <button class="action-btn" @click="goHome">返回首页</button>
+      <button
+        class="action-btn"
+        @click="saveToHistory"
+      >
+        {{ $t('result.saveBtn') }}
+      </button>
+      <button
+        class="action-btn"
+        @click="shareResult"
+      >
+        {{ $t('result.shareBtn') }}
+      </button>
+      <button
+        class="action-btn"
+        @click="divineAgain"
+      >
+        {{ $t('result.newDivinationBtn') }}
+      </button>
+      <button
+        class="action-btn"
+        @click="goHome"
+      >
+        {{ $t('divination.backBtn') }}
+      </button>
     </div>
   </div>
 </template>

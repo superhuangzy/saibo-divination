@@ -1,8 +1,12 @@
 <template>
   <div class="divination-select">
     <div class="cyber-header">
-      <h1 class="cyber-title">选择算卦方式</h1>
-      <p class="cyber-subtitle">选择您想要体验的算卦类型</p>
+      <h1 class="cyber-title">
+        {{ $t('divination.selectTitle') }}
+      </h1>
+      <p class="cyber-subtitle">
+        选择您想要体验的算卦类型
+      </p>
     </div>
 
     <div class="content">
@@ -16,7 +20,7 @@
           <div class="card-icon">
             {{ getIcon(type.id) }}
           </div>
-          <h3>{{ type.name }}</h3>
+          <h3>{{ $t(`divination.${type.id}`) }}</h3>
           <p>{{ type.description }}</p>
           <div class="card-process">
             {{ type.process }}

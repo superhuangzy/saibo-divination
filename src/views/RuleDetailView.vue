@@ -64,7 +64,12 @@
           >
             开始占卜
           </router-link>
-          <router-link to="/" class="cyber-button secondary"> 返回首页 </router-link>
+          <router-link
+            to="/"
+            class="cyber-button secondary"
+          >
+            返回首页
+          </router-link>
         </div>
       </div>
     </div>

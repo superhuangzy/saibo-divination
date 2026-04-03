@@ -1,8 +1,15 @@
 <template>
   <div class="tarot-animation-container">
-    <div ref="cardsContainer" class="cards-container">
+    <div
+      ref="cardsContainer"
+      class="cards-container"
+    >
       <!-- 牌堆 -->
-      <div v-if="!isDealing" class="card-pile" @click="startDeal">
+      <div
+        v-if="!isDealing"
+        class="card-pile"
+        @click="startDeal"
+      >
         <div class="deck-container">
           <div
             v-for="n in 5"
@@ -14,13 +21,21 @@
             }"
           />
         </div>
-        <div class="click-hint">点击开始抽牌</div>
+        <div class="click-hint">
+          点击开始抽牌
+        </div>
       </div>
 
       <!-- 抽牌动画 -->
-      <div v-else class="dealing-animation">
+      <div
+        v-else
+        class="dealing-animation"
+      >
         <!-- 洗牌动画 -->
-        <div v-if="currentDealStep === 0" class="shuffling-area">
+        <div
+          v-if="currentDealStep === 0"
+          class="shuffling-area"
+        >
           <div class="shuffling-deck">
             <div
               v-for="n in 5"
@@ -32,13 +47,21 @@
               }"
             />
           </div>
-          <div class="shuffle-text">洗牌中...</div>
+          <div class="shuffle-text">
+            洗牌中...
+          </div>
         </div>
 
         <!-- 抽牌和翻牌动画 -->
-        <div v-else class="drawing-area">
+        <div
+          v-else
+          class="drawing-area"
+        >
           <!-- 剩余牌堆 -->
-          <div v-if="remainingCards > 0" class="remaining-deck">
+          <div
+            v-if="remainingCards > 0"
+            class="remaining-deck"
+          >
             <div
               v-for="n in Math.min(remainingCards, 3)"
               :key="n"
@@ -62,11 +85,17 @@
             }"
             :style="getCardStyle(index)"
           >
-            <div class="card-inner" :class="{ 'is-flipped': card.isRevealed }">
+            <div
+              class="card-inner"
+              :class="{ 'is-flipped': card.isRevealed }"
+            >
               <div class="card-face card-back-face">
                 <div class="card-back-design" />
               </div>
-              <div class="card-face card-front-face" :class="getSuitClass(card.suit, card.number)">
+              <div
+                class="card-face card-front-face"
+                :class="getSuitClass(card.suit, card.number)"
+              >
                 <div class="card-header">
                   <div class="card-number-top">
                     {{ getCardDisplayNumber(card) }}
@@ -97,12 +126,21 @@
         </div>
 
         <!-- 进度文本 -->
-        <div v-if="isDealing" class="progress-overlay">
+        <div
+          v-if="isDealing"
+          class="progress-overlay"
+        >
           <div class="progress-text">
             {{ dealProgressText }}
           </div>
-          <div v-if="currentDealStep > 0" class="progress-bar">
-            <div class="progress-fill" :style="{ width: progressPercent + '%' }" />
+          <div
+            v-if="currentDealStep > 0"
+            class="progress-bar"
+          >
+            <div
+              class="progress-fill"
+              :style="{ width: progressPercent + '%' }"
+            />
           </div>
         </div>
       </div>

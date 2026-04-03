@@ -63,12 +63,16 @@ class Particle {
     container.appendChild(this.element);
 
     // 初始化位置和速度
+    this.reset(container, config);
+  }
+
+  // 重置粒子状态以复用
+  reset(container: HTMLElement, config: ParticleConfig) {
+    // 重置位置
     this.x = container.offsetWidth / 2;
     this.y = container.offsetHeight / 2;
-    this.vx = (Math.random() - 0.5) * 10;
-    this.vy = (Math.random() - 0.5) * 10;
 
-    // 生命值
+    // 重置生命值
     this.life = 1;
     this.maxLife = config.duration;
 
@@ -95,6 +99,10 @@ class Particle {
         this.vy = Math.sin(fireworkAngle) * fireworkSpeed;
         break;
     }
+
+    // 重置样式
+    this.element.style.opacity = '0';
+    this.element.style.transform = `translate(${this.x}px, ${this.y}px)`;
   }
 
   update(deltaTime: number) {
@@ -111,10 +119,98 @@ class Particle {
     return this.life <= 0;
   }
 
+  // 释放粒子，不销毁DOM元素
+  release() {
+    this.element.style.display = 'none';
+  }
+
+  // 激活粒子
+  activate() {
+    this.element.style.display = 'block';
+  }
+
   destroy() {
     if (this.element.parentNode) {
       this.element.parentNode.removeChild(this.element);
     }
+  }
+}
+
+// 粒子池类
+class ParticlePool {
+  private container: HTMLElement;
+  private pool: Particle[] = [];
+  private activeParticles: Particle[] = [];
+  private maxPoolSize: number;
+
+  constructor(container: HTMLElement, maxPoolSize: number = STORAGE_LIMITS.MAX_PARTICLES) {
+    this.container = container;
+    this.maxPoolSize = maxPoolSize;
+    this.preallocateParticles();
+  }
+
+  // 预分配粒子
+  private preallocateParticles() {
+    // 创建默认配置用于预分配
+    const defaultConfig: ParticleConfig = {
+      type: 'sparkle',
+      count: 1,
+      duration: 2,
+      color: ['#00f0ff'],
+      size: { min: 2, max: 6 }
+    };
+
+    for (let i = 0; i < this.maxPoolSize; i++) {
+      const particle = new Particle(this.container, defaultConfig);
+      particle.release(); // 初始状态为释放
+      this.pool.push(particle);
+    }
+  }
+
+  // 获取粒子
+  acquire(container: HTMLElement, config: ParticleConfig): Particle {
+    let particle: Particle;
+
+    if (this.pool.length > 0) {
+      // 从池中获取粒子
+      particle = this.pool.pop()!;
+      particle.reset(container, config);
+      particle.activate();
+    } else {
+      // 如果池为空，创建新粒子
+      particle = new Particle(container, config);
+    }
+
+    this.activeParticles.push(particle);
+    return particle;
+  }
+
+  // 释放粒子
+  release(particle: Particle) {
+    const index = this.activeParticles.indexOf(particle);
+    if (index !== -1) {
+      this.activeParticles.splice(index, 1);
+      particle.release();
+
+      // 只有当池大小小于最大限制时才将粒子放回池
+      if (this.pool.length < this.maxPoolSize) {
+        this.pool.push(particle);
+      } else {
+        // 池已满，销毁多余的粒子
+        particle.destroy();
+      }
+    }
+  }
+
+  // 销毁所有粒子
+  destroy() {
+    // 销毁池中的粒子
+    this.pool.forEach(particle => particle.destroy());
+    this.pool = [];
+
+    // 销毁活跃的粒子
+    this.activeParticles.forEach(particle => particle.destroy());
+    this.activeParticles = [];
   }
 }
 
@@ -125,11 +221,13 @@ export class ParticleSystem {
   private animationId: number | null = null;
   private lastTime: number = 0;
   private isActive: boolean = false;
+  private particlePool: ParticlePool;
 
   constructor(container: HTMLElement) {
     this.container = container;
     this.container.style.position = 'relative';
     this.container.style.overflow = 'hidden';
+    this.particlePool = new ParticlePool(container);
   }
 
   // 创建粒子
@@ -138,7 +236,7 @@ export class ParticleSystem {
     const maxParticles = Math.min(config.count, STORAGE_LIMITS.MAX_PARTICLES);
 
     for (let i = 0; i < maxParticles; i++) {
-      const particle = new Particle(this.container, config);
+      const particle = this.particlePool.acquire(this.container, config);
       this.particles.push(particle);
     }
 
@@ -159,16 +257,25 @@ export class ParticleSystem {
 
     this.lastTime = currentTime;
 
-    // 更新所有粒子
-    for (let i = this.particles.length - 1; i >= 0; i--) {
+    // 更新所有粒子并收集死亡粒子
+    const deadParticles: Particle[] = [];
+    for (let i = 0; i < this.particles.length; i++) {
       const particle = this.particles[i];
       if (particle) {
         particle.update(deltaTime);
 
         if (particle.isDead()) {
-          particle.destroy();
-          this.particles.splice(i, 1);
+          deadParticles.push(particle);
         }
+      }
+    }
+
+    // 批量处理死亡粒子
+    for (const particle of deadParticles) {
+      const index = this.particles.indexOf(particle);
+      if (index !== -1) {
+        this.particlePool.release(particle);
+        this.particles.splice(index, 1);
       }
     }
 
@@ -186,10 +293,13 @@ export class ParticleSystem {
       cancelAnimationFrame(this.animationId);
     }
 
-    // 销毁所有粒子
-    this.particles.forEach(particle => particle.destroy());
+    // 释放所有粒子
+    this.particles.forEach(particle => this.particlePool.release(particle));
     this.particles = [];
     this.isActive = false;
+
+    // 销毁粒子池
+    this.particlePool.destroy();
   }
 }
 

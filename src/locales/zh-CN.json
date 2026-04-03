@@ -1,0 +1,53 @@
+{
+  "app": {
+    "title": "赛博算命",
+    "subtitle": "探索未来的数字预言"
+  },
+  "home": {
+    "welcome": "欢迎来到赛博算命",
+    "description": "在数字世界中探索命运的奥秘",
+    "startBtn": "开始占卜",
+    "historyBtn": "历史记录"
+  },
+  "divination": {
+    "selectTitle": "选择占卜方式",
+    "tarot": "塔罗牌",
+    "iChing": "易经",
+    "plumFlower": "梅花易数",
+    "qianShi": "签诗",
+    "nextBtn": "下一步",
+    "backBtn": "返回",
+    "question": "请输入你的问题",
+    "askBtn": "占卜",
+    "processing": "占卜进行中...",
+    "pleaseWait": "请稍候..."
+  },
+  "result": {
+    "title": "占卜结果",
+    "interpretation": "解读",
+    "accuracy": "准确度",
+    "shareBtn": "分享结果",
+    "saveBtn": "保存到历史",
+    "newDivinationBtn": "新的占卜",
+    "backBtn": "返回"
+  },
+  "history": {
+    "title": "历史记录",
+    "empty": "暂无历史记录",
+    "date": "日期",
+    "type": "类型",
+    "question": "问题",
+    "viewBtn": "查看",
+    "deleteBtn": "删除",
+    "confirmDelete": "确定要删除这条记录吗？",
+    "yes": "是",
+    "no": "否"
+  },
+  "common": {
+    "home": "首页",
+    "history": "历史",
+    "language": "语言",
+    "chinese": "中文",
+    "english": "英文"
+  }
+}

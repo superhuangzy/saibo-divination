@@ -8,23 +8,38 @@
     <!-- 主要内容 -->
     <div class="content">
       <div class="intro-card">
-        <h2>欢迎来到赛博算卦</h2>
-        <p>融合传统文化与现代科技的算卦体验</p>
-        <router-link to="/divination" class="cyber-button"> 开始算卦 </router-link>
+        <h2>{{ $t('home.welcome') }}</h2>
+        <p>{{ $t('home.description') }}</p>
+        <router-link
+          to="/divination"
+          class="cyber-button"
+        >
+          {{ $t('home.startBtn') }}
+        </router-link>
         <!-- 添加测试页面链接 -->
         <!-- 隐藏塔罗牌动画测试按钮 -->
         <!-- <router-link to="/tarot-test" class="cyber-button secondary" style="margin-left: 1rem;">塔罗牌动画测试</router-link> -->
       </div>
 
       <div class="features">
-        <router-link :to="{ name: 'RuleDetail', params: { type: 'yi-jing' } }" class="feature-card">
-          <div class="feature-icon">🔮</div>
+        <router-link
+          :to="{ name: 'RuleDetail', params: { type: 'yi-jing' } }"
+          class="feature-card"
+        >
+          <div class="feature-icon">
+            🔮
+          </div>
           <h3>易经六十四卦</h3>
           <p>传统易经算卦方法</p>
         </router-link>
 
-        <router-link :to="{ name: 'RuleDetail', params: { type: 'tarot' } }" class="feature-card">
-          <div class="feature-icon">🃏</div>
+        <router-link
+          :to="{ name: 'RuleDetail', params: { type: 'tarot' } }"
+          class="feature-card"
+        >
+          <div class="feature-icon">
+            🃏
+          </div>
           <h3>塔罗牌</h3>
           <p>78张塔罗牌随机抽取</p>
         </router-link>
@@ -33,7 +48,9 @@
           :to="{ name: 'RuleDetail', params: { type: 'qian-shi' } }"
           class="feature-card"
         >
-          <div class="feature-icon">🎋</div>
+          <div class="feature-icon">
+            🎋
+          </div>
           <h3>签诗</h3>
           <p>传统签诗的数字化抽取</p>
         </router-link>
@@ -42,7 +59,9 @@
           :to="{ name: 'RuleDetail', params: { type: 'plum-blossom' } }"
           class="feature-card"
         >
-          <div class="feature-icon">🔢</div>
+          <div class="feature-icon">
+            🔢
+          </div>
           <h3>梅花易数</h3>
           <p>基于数字和时间的算卦方法</p>
         </router-link>

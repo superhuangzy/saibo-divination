@@ -1,5 +1,9 @@
 <template>
-  <div class="divination-card" :class="{ disabled }" @click="handleClick">
+  <div
+    class="divination-card"
+    :class="{ disabled }"
+    @click="handleClick"
+  >
     <div class="card-content">
       <div class="card-icon">
         {{ icon }}

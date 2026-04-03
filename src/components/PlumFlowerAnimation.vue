@@ -2,7 +2,10 @@
   <div class="plumflower-animation-container">
     <div class="plumflower-content">
       <!-- 输入数字 -->
-      <div v-if="!isCalculating" class="input-section">
+      <div
+        v-if="!isCalculating"
+        class="input-section"
+      >
         <h3>梅花易数</h3>
         <p>请输入数字进行算卦</p>
 
@@ -26,7 +29,7 @@
                 placeholder="1-9999"
                 class="number-input"
                 @input="validateInput('first', $event)"
-              />
+              >
               <button
                 class="number-btn increment"
                 :disabled="isFirstNumberMax"
@@ -56,7 +59,7 @@
                 placeholder="1-9999"
                 class="number-input"
                 @input="validateInput('second', $event)"
-              />
+              >
               <button
                 class="number-btn increment"
                 :disabled="isSecondNumberMax"
@@ -68,13 +71,20 @@
           </div>
         </div>
 
-        <button class="cyber-button" :disabled="!canCalculate" @click="startCalculation">
+        <button
+          class="cyber-button"
+          :disabled="!canCalculate"
+          @click="startCalculation"
+        >
           开始计算
         </button>
       </div>
 
       <!-- 计算动画 -->
-      <div v-else class="calculation-animation">
+      <div
+        v-else
+        class="calculation-animation"
+      >
         <div class="hexagram-display">
           <div class="upper-trigram">
             <div
@@ -108,7 +118,10 @@
             {{ progressText }}
           </div>
           <div class="progress-bar">
-            <div class="progress-fill" :style="{ width: progressPercent + '%' }" />
+            <div
+              class="progress-fill"
+              :style="{ width: progressPercent + '%' }"
+            />
           </div>
         </div>
       </div>

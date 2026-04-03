@@ -66,7 +66,7 @@
   - `programmatic` TR-6.3: 无 lint 错误
   - `human-judgement` TR-6.4: 代码风格统一
 
-## [ ] Task 5: 拆分 DivinationProcess 组件
+## [/] Task 5: 拆分 DivinationProcess 组件
 - **Priority**: P1
 - **Depends On**: Task 3
 - **Description**: 
@@ -83,7 +83,7 @@
   - `programmatic` TR-4.3: 所有功能正常工作
   - `programmatic` TR-4.4: 无编译错误
 
-## [ ] Task 6: 粒子系统性能优化
+## [/] Task 6: 粒子系统性能优化
 - **Priority**: P1
 - **Depends On**: Task 3
 - **Description**: 
@@ -99,7 +99,7 @@
   - `human-judgement` TR-5.3: 代码逻辑清晰，易于维护
   - `programmatic` TR-5.4: 无内存泄漏
 
-## [ ] Task 7: 使用Composables重构业务逻辑
+## [/] Task 7: 使用Composables重构业务逻辑
 - **Priority**: P2
 - **Depends On**: Task 2, Task 3
 - **Description**: 
@@ -115,7 +115,7 @@
   - `programmatic` TR-7.3: 所有功能正常工作
   - `programmatic` TR-7.4: 无类型错误
 
-## [ ] Task 8: 添加Pinia状态持久化
+## [/] Task 8: 添加Pinia状态持久化
 - **Priority**: P2
 - **Depends On**: Task 2
 - **Description**: 
@@ -130,7 +130,7 @@
   - `human-judgement` TR-8.3: 持久化逻辑清晰
   - `programmatic` TR-8.4: 无错误
 
-## [ ] Task 9: 添加国际化(i18n)支持
+## [/] Task 9: 添加国际化(i18n)支持
 - **Priority**: P2
 - **Depends On**: None
 - **Description**: 

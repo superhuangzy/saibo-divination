@@ -1,9 +1,17 @@
 <template>
   <div class="iching-animation-container">
-    <div ref="coinsContainer" class="coins-container">
+    <div
+      ref="coinsContainer"
+      class="coins-container"
+    >
       <!-- 投掷动画 -->
-      <div v-if="isTossing" class="tossing-animation">
-        <div class="hexagram-title">易经六爻占卜</div>
+      <div
+        v-if="isTossing"
+        class="tossing-animation"
+      >
+        <div class="hexagram-title">
+          易经六爻占卜
+        </div>
 
         <div
           v-for="(coin, index) in coins"
@@ -24,7 +32,10 @@
 
         <div class="toss-progress">
           <div class="progress-bar">
-            <div class="progress-fill" :style="{ width: progressPercent + '%' }" />
+            <div
+              class="progress-fill"
+              :style="{ width: progressPercent + '%' }"
+            />
           </div>
           <div class="progress-text">
             {{ tossProgressText }}
@@ -32,7 +43,11 @@
         </div>
 
         <div class="yao-progress">
-          <div v-for="(_, idx) in 6" :key="idx" class="yao-indicator">
+          <div
+            v-for="(_, idx) in 6"
+            :key="idx"
+            class="yao-indicator"
+          >
             <div
               class="yao-dot"
               :class="{
@@ -49,10 +64,15 @@
       </div>
 
       <!-- 六爻结果展示 -->
-      <div v-else-if="showHexagram" class="hexagram-result">
+      <div
+        v-else-if="showHexagram"
+        class="hexagram-result"
+      >
         <div class="result-header">
           <h2>卦象结果</h2>
-          <div class="hexagram-number">第{{ hexagramNumber }}卦</div>
+          <div class="hexagram-number">
+            第{{ hexagramNumber }}卦
+          </div>
         </div>
 
         <div class="yao-container">
@@ -74,19 +94,34 @@
         </div>
 
         <div class="hexagram-info">
-          <div v-if="changingLines.length > 0" class="changing-info">
+          <div
+            v-if="changingLines.length > 0"
+            class="changing-info"
+          >
             变爻: {{ changingLines.length }}个
           </div>
         </div>
       </div>
 
       <!-- 开始按钮 -->
-      <div v-else class="start-section">
-        <div class="start-button" @click="startTossing">
-          <div class="button-text">点击开始投币</div>
-          <div class="button-subtext">六爻占卜</div>
+      <div
+        v-else
+        class="start-section"
+      >
+        <div
+          class="start-button"
+          @click="startTossing"
+        >
+          <div class="button-text">
+            点击开始投币
+          </div>
+          <div class="button-subtext">
+            六爻占卜
+          </div>
         </div>
-        <div class="toss-instruction">需要投掷三次硬币生成一爻，共六次生成六爻</div>
+        <div class="toss-instruction">
+          需要投掷三次硬币生成一爻，共六次生成六爻
+        </div>
       </div>
     </div>
   </div>

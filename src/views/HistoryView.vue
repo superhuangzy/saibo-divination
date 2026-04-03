@@ -1,8 +1,12 @@
 <template>
   <div class="history-view">
     <div class="cyber-header">
-      <h1 class="cyber-title">历史记录</h1>
-      <p class="cyber-subtitle">查看您的算卦历史</p>
+      <h1 class="cyber-title">
+        {{ $t('history.title') }}
+      </h1>
+      <p class="cyber-subtitle">
+        查看您的算卦历史
+      </p>
     </div>
 
     <div class="content">
@@ -10,29 +14,72 @@
         <!-- 筛选器 -->
         <div class="filters">
           <div class="filter-group">
-            <label for="type-filter">算卦类型:</label>
-            <select id="type-filter" v-model="filterType">
-              <option value="">全部</option>
-              <option v-for="type in divinationTypes" :key="type.id" :value="type.id">
-                {{ type.name }}
+            <label for="type-filter">{{ $t('history.type') }}:</label>
+            <select
+              id="type-filter"
+              v-model="filterType"
+            >
+              <option value="">
+                全部
+              </option>
+              <option
+                v-for="type in divinationTypes"
+                :key="type.id"
+                :value="type.id"
+              >
+                {{ $t(`divination.${type.id}`) }}
               </option>
             </select>
           </div>
 
           <div class="filter-actions">
-            <button class="cyber-button secondary" @click="clearHistory">清空记录</button>
-            <button class="cyber-button secondary" style="margin-left: 1rem" @click="goHome">
-              返回主页
+            <button
+              class="cyber-button secondary"
+              @click="exportHistory"
+            >
+              导出记录
+            </button>
+            <button
+              class="cyber-button secondary"
+              @click="triggerFileInput"
+              style="margin-left: 1rem"
+            >
+              导入记录
+            </button>
+            <input
+              ref="fileInput"
+              type="file"
+              accept=".json"
+              style="display: none"
+              @change="handleFileImport"
+            >
+            <button
+              class="cyber-button secondary"
+              @click="clearHistory"
+              style="margin-left: 1rem"
+            >
+              清空记录
+            </button>
+            <button
+              class="cyber-button secondary"
+              style="margin-left: 1rem"
+              @click="goHome"
+            >
+              {{ $t('divination.backBtn') }}
             </button>
           </div>
         </div>
 
         <!-- 历史记录列表 -->
         <div class="history-list">
-          <div v-for="record in filteredRecords" :key="record.id" class="history-item">
+          <div
+            v-for="record in filteredRecords"
+            :key="record.id"
+            class="history-item"
+          >
             <div class="item-header">
               <div class="item-type">
-                {{ getDivinationTypeName(record.type) }}
+                {{ $t(`divination.${record.type}`) }}
               </div>
               <div class="item-date">
                 {{ formatDate(record.timestamp) }}
@@ -44,14 +91,23 @@
                 {{ getResultIcon(record.type) }}
               </div>
               <div class="item-details">
-                <div v-if="record.question" class="item-question">
-                  <strong>问题:</strong> {{ record.question }}
+                <div
+                  v-if="record.question"
+                  class="item-question"
+                >
+                  <strong>{{ $t('history.question') }}:</strong> {{ record.question }}
                 </div>
-                <div v-if="record.result" class="item-result">
-                  <strong>结果:</strong>
+                <div
+                  v-if="record.result"
+                  class="item-result"
+                >
+                  <strong>{{ $t('result.title') }}:</strong>
                   <span v-if="record.type === 'tarot'">
                     <ul class="tarot-history-list">
-                      <li v-for="(card, index) in record.result.cards" :key="index">
+                      <li
+                        v-for="(card, index) in record.result.cards"
+                        :key="index"
+                      >
                         {{ getTarotCardName(card) }}
                       </li>
                     </ul>
@@ -67,21 +123,32 @@
                   </span>
                 </div>
                 <div class="item-interpretation">
-                  <strong>解读:</strong> {{ record.interpretation }}
+                  <strong>{{ $t('result.interpretation') }}:</strong> {{ record.interpretation }}
                 </div>
               </div>
             </div>
 
             <div class="item-actions">
-              <button class="cyber-button small" @click="viewDetails(record.id)">查看详情</button>
-              <button class="cyber-button small secondary" @click="removeRecord(record.id)">
-                删除
+              <button
+                class="cyber-button small"
+                @click="viewDetails(record.id)"
+              >
+                {{ $t('history.viewBtn') }}
+              </button>
+              <button
+                class="cyber-button small secondary"
+                @click="removeRecord(record.id)"
+              >
+                {{ $t('history.deleteBtn') }}
               </button>
             </div>
           </div>
 
-          <div v-if="filteredRecords.length === 0" class="no-records">
-            <p>暂无历史记录</p>
+          <div
+            v-if="filteredRecords.length === 0"
+            class="no-records"
+          >
+            <p>{{ $t('history.empty') }}</p>
           </div>
         </div>
       </div>
@@ -90,137 +157,50 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue';
-import { useRouter } from 'vue-router';
-import { useHistoryStore } from '../store/history';
-import { useDivinationStore } from '../store/divination';
-import { ElMessageBox } from 'element-plus';
+import { ref } from 'vue';
+import { useHistory } from '../composables/useHistory';
+import { exportHistory as exportHistoryUtil, importHistory as importHistoryUtil } from '../utils/exportImport';
 
-const router = useRouter();
-const historyStore = useHistoryStore();
-const divinationStore = useDivinationStore();
+const fileInput = ref<HTMLInputElement | null>(null);
 
-const filterType = ref('');
+const {
+  filterType,
+  filteredRecords,
+  divinationTypes,
+  getDivinationTypeName,
+  getResultIcon,
+  getTarotCardName,
+  formatDate,
+  viewDetails,
+  removeRecord,
+  clearHistory,
+  goHome,
+  refreshHistory,
+} = useHistory();
 
-const filteredRecords = computed(() => {
-  if (!filterType.value) {
-    return historyStore.records;
+const exportHistory = () => {
+  exportHistoryUtil();
+};
+
+const triggerFileInput = () => {
+  fileInput.value?.click();
+};
+
+const handleFileImport = async (event: Event) => {
+  const target = event.target as HTMLInputElement;
+  const file = target.files?.[0];
+  
+  if (file) {
+    const success = await importHistoryUtil(file);
+    if (success) {
+      // 刷新历史记录
+      refreshHistory();
+      alert('导入成功！');
+    }
   }
-  return historyStore.records.filter(record => record.type === filterType.value);
-});
-
-const divinationTypes = computed(() => {
-  return divinationStore.divinationTypes;
-});
-
-const getDivinationTypeName = (typeId: string) => {
-  const type = divinationStore.getDivinationTypeById(typeId);
-  return type ? type.name : typeId;
-};
-
-const getResultIcon = (typeId: string) => {
-  const icons: Record<string, string> = {
-    iChing: '🔮',
-    tarot: '🃏',
-    qianShi: '🎋',
-    plumFlower: '🌸',
-  };
-  return icons[typeId] || '🔮';
-};
-
-const getTarotCardName = (card: any) => {
-  // 如果卡片有name属性，直接使用
-  if (card.name) {
-    return card.name + (card.reversed ? ' (逆位)' : '');
-  }
-
-  // 大阿卡纳牌 (suit = -1)
-  if (card.suit === -1) {
-    const majorArcana = [
-      '愚者',
-      '魔术师',
-      '女祭司',
-      '皇后',
-      '皇帝',
-      '教皇',
-      '恋人',
-      '战车',
-      '力量',
-      '隐者',
-      '命运之轮',
-      '正义',
-      '倒吊人',
-      '死神',
-      '节制',
-      '恶魔',
-      '塔',
-      '星星',
-      '月亮',
-      '太阳',
-      '审判',
-      '世界',
-    ];
-    return (
-      (majorArcana[card.number] || `大阿卡纳${card.number}`) + (card.reversed ? ' (逆位)' : '')
-    );
-  }
-
-  // 小阿卡纳牌
-  const suits = ['♣', '♦', '♥', '♠'];
-  const suitSymbol = suits[card.suit] || '';
-
-  let cardName = '';
-  if (card.number === 1) {
-    cardName = 'A';
-  } else if (card.number > 1 && card.number <= 10) {
-    cardName = card.number.toString();
-  } else {
-    const names = ['J', 'Q', 'K'];
-    cardName = names[card.number - 11] || card.number.toString();
-  }
-
-  return `${suitSymbol}${cardName}` + (card.reversed ? ' (逆位)' : '');
-};
-
-const formatDate = (timestamp: number) => {
-  return new Date(timestamp).toLocaleString('zh-CN');
-};
-
-const viewDetails = (id: string) => {
-  // 跳转到详情页面
-  router.push(`/history/${id}`);
-};
-
-const removeRecord = (id: string) => {
-  ElMessageBox.confirm('确定要删除这条记录吗？', '确认删除', {
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
-    type: 'warning',
-  })
-    .then(() => {
-      historyStore.removeRecord(id);
-    })
-    .catch(() => {
-      // 用户取消删除
-    });
-};
-
-const clearHistory = () => {
-  ElMessageBox.confirm('确定要清空所有历史记录吗？', '确认清空', {
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
-    type: 'warning',
-  })
-    .then(() => {
-      historyStore.clearHistory();
-    })
-    .catch(() => {
-      // 用户取消清空
-    });
-};
-
-const goHome = () => {
-  router.push('/');
+  
+  // 重置文件输入
+  target.value = '';
 };
 </script>
 
