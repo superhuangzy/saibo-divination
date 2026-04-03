@@ -75,6 +75,9 @@ import CyberAnimation from '../components/CyberAnimation.vue';
 </script>
 
 <style scoped lang="scss">
+@import '../styles/variables';
+@import '../styles/mixins';
+
 .home-3d-background {
   position: fixed;
   top: 0;
@@ -86,49 +89,18 @@ import CyberAnimation from '../components/CyberAnimation.vue';
 }
 
 .home {
-  padding: 2rem;
+  padding: $spacing-xl;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0c0c14 0%, #141428 100%);
+  background: $gradient-cyber;
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start; /* 改为从顶部开始布局 */
-  padding-top: 4rem; /* 添加顶部内边距以避免与固定导航栏重叠 */
+  justify-content: flex-start;
+  padding-top: $spacing-3xl;
 
-  @media (max-width: 768px) {
-    padding: 1rem;
-    padding-top: 3rem;
-  }
-}
-
-.cyber-header {
-  text-align: center;
-  margin-bottom: 3rem;
-  position: relative;
-  z-index: 1;
-}
-
-.cyber-title {
-  font-size: 3rem;
-  font-weight: 700;
-  background: linear-gradient(90deg, #bc13fe, #00f0ff, #ff00ff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 10px rgba(188, 19, 254, 0.5);
-  margin-bottom: 1rem;
-
-  @media (max-width: 768px) {
-    font-size: 2rem;
-  }
-}
-
-.cyber-subtitle {
-  font-size: 1.2rem;
-  color: #00f0ff;
-  text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
-
-  @media (max-width: 768px) {
-    font-size: 1rem;
+  @include respond-to(sm) {
+    padding: $spacing-md;
+    padding-top: $spacing-2xl;
   }
 }
 
@@ -138,136 +110,105 @@ import CyberAnimation from '../components/CyberAnimation.vue';
   position: relative;
   z-index: 1;
   width: 100%;
-
-  @media (max-width: 768px) {
-    padding: 0 1rem;
-  }
 }
 
 .intro-card {
-  background: rgba(20, 20, 40, 0.7);
-  border: 1px solid #bc13fe;
-  border-radius: 10px;
-  padding: 2rem;
+  @include cyber-card();
+  @include glass-effect(0.15);
+  padding: $spacing-xl;
   text-align: center;
-  margin-bottom: 2rem; /* 减小间隔 */
-  box-shadow: 0 0 20px rgba(188, 19, 254, 0.3);
-  backdrop-filter: blur(10px);
+  margin-bottom: $spacing-xl;
+  box-shadow: $glow-purple;
 
-  @media (max-width: 768px) {
-    padding: 1.5rem;
+  @include respond-to(sm) {
+    padding: $spacing-lg;
   }
 }
 
 .intro-card h2 {
-  color: #ff00ff;
-  margin-bottom: 1rem;
+  @include gradient-text();
+  margin-bottom: $spacing-md;
+  font-size: $font-2xl;
+  font-weight: 700;
+  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
 }
 
 .intro-card p {
-  color: #00f0ff;
-  margin-bottom: 2rem;
-  font-size: 1.1rem;
-  line-height: 1.6;
+  color: $text-secondary;
+  margin-bottom: $spacing-xl;
+  font-size: $font-md;
+  line-height: 1.7;
 
-  @media (max-width: 768px) {
-    font-size: 1rem;
+  @include respond-to(sm) {
+    font-size: $font-sm;
   }
-}
-
-.cyber-button {
-  display: inline-block;
-  padding: 12px 30px;
-  background: linear-gradient(90deg, #bc13fe, #00f0ff);
-  color: #0c0c14;
-  font-weight: bold;
-  text-decoration: none;
-  border-radius: 30px;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 15px rgba(188, 19, 254, 0.5);
-  margin: 0 0.5rem;
-
-  @media (max-width: 768px) {
-    padding: 10px 20px;
-    font-size: 0.9rem;
-    margin: 0.5rem;
-  }
-}
-
-.cyber-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 20px rgba(188, 19, 254, 0.8);
-}
-
-.cyber-button.secondary {
-  background: transparent;
-  border: 1px solid #00f0ff;
-  color: #00f0ff;
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
-}
-
-.cyber-button.secondary:hover {
-  background: rgba(0, 240, 255, 0.1);
-  box-shadow: 0 5px 20px rgba(0, 240, 255, 0.5);
 }
 
 .features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
+  gap: $spacing-xl;
 
-  @media (max-width: 768px) {
+  @include respond-to(sm) {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: $spacing-md;
   }
 }
 
 .feature-card {
-  background: rgba(20, 20, 40, 0.7);
-  border: 1px solid #00f0ff;
-  border-radius: 10px;
-  padding: 1.5rem;
+  @include cyber-card('secondary');
+  @include glass-effect(0.1);
+  padding: $spacing-lg;
   text-align: center;
-  transition: transform 0.3s ease;
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
-  backdrop-filter: blur(5px);
+  transition: all $transition-normal ease;
   text-decoration: none;
 
-  @media (max-width: 768px) {
-    padding: 1rem;
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $glow-combo;
+    border-color: $neon-blue;
+  }
+
+  @include respond-to(sm) {
+    padding: $spacing-md;
   }
 }
 
-.feature-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 5px 20px rgba(0, 240, 255, 0.4);
-}
-
 .feature-icon {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
+  font-size: $font-4xl;
+  margin-bottom: $spacing-md;
+  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
+  transition: all $transition-normal ease;
 
-  @media (max-width: 768px) {
-    font-size: 2rem;
+  .feature-card:hover & {
+    transform: scale(1.1);
+    text-shadow: 0 0 20px rgba($neon-pink, 0.8);
+  }
+
+  @include respond-to(sm) {
+    font-size: $font-3xl;
   }
 }
 
 .feature-card h3 {
-  color: #ff00ff;
-  margin-bottom: 0.5rem;
+  @include gradient-text();
+  margin-bottom: $spacing-sm;
+  font-size: $font-lg;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba($neon-purple, 0.5);
 
-  @media (max-width: 768px) {
-    font-size: 1.2rem;
+  @include respond-to(sm) {
+    font-size: $font-md;
   }
 }
 
 .feature-card p {
-  color: #00f0ff;
-  font-size: 0.9rem;
+  color: $text-secondary;
+  font-size: $font-sm;
   line-height: 1.5;
 
-  @media (max-width: 768px) {
-    font-size: 0.8rem;
+  @include respond-to(sm) {
+    font-size: $font-xs;
   }
 }
 </style>

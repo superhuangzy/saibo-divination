@@ -76,11 +76,18 @@ const toggleLanguage = () => {
 </script>
 
 <style scoped lang="scss">
+@import '../styles/variables';
+@import '../styles/mixins';
+
 .cyber-header {
-  background: rgba(8, 8, 16, 0.9);
-  border-bottom: 1px solid #bc13fe;
-  padding: 1rem 0;
-  box-shadow: 0 0 15px rgba(188, 19, 254, 0.3);
+  background: rgba($cyber-darker, 0.95);
+  border-bottom: 1px solid $neon-purple;
+  padding: $spacing-md 0;
+  box-shadow: 0 0 20px rgba($neon-purple, 0.4);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
 .header-content {
@@ -89,84 +96,92 @@ const toggleLanguage = () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 2rem;
+  padding: 0 $spacing-lg;
 
-  @media (max-width: 768px) {
+  @include respond-to(sm) {
     flex-direction: column;
-    gap: 1rem;
-    padding: 0 1rem;
+    gap: $spacing-md;
+    padding: 0 $spacing-md;
   }
 }
 
 .logo-text {
-  font-size: 1.8rem;
-  font-weight: bold;
-  background: linear-gradient(90deg, #bc13fe, #00f0ff, #ff00ff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 10px rgba(188, 19, 254, 0.5);
+  font-size: $font-2xl;
+  font-weight: 700;
+  @include gradient-text();
+  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
+  transition: all $transition-normal ease;
 
-  @media (max-width: 768px) {
-    font-size: 1.5rem;
+  &:hover {
+    text-shadow: 0 0 20px rgba($neon-pink, 0.8);
+    transform: scale(1.05);
+  }
+
+  @include respond-to(sm) {
+    font-size: $font-xl;
   }
 }
 
 .navigation {
   display: flex;
-  gap: 2rem;
+  gap: $spacing-xl;
 
-  @media (max-width: 768px) {
-    gap: 1rem;
+  @include respond-to(sm) {
+    gap: $spacing-md;
     flex-wrap: wrap;
     justify-content: center;
   }
 }
 
 .nav-link {
-  color: #00f0ff;
+  color: $neon-blue;
   text-decoration: none;
   font-weight: 500;
-  padding: 0.5rem 1rem;
-  border-radius: 5px;
-  transition: all 0.3s ease;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-lg;
+  transition: all $transition-normal ease;
   position: relative;
   white-space: nowrap;
+  @include glass-effect(0.1);
 
-  @media (max-width: 768px) {
-    font-size: 0.9rem;
-    padding: 0.4rem 0.8rem;
+  &:hover {
+    color: $neon-pink;
+    text-shadow: 0 0 8px rgba($neon-pink, 0.7);
+    box-shadow: 0 0 15px rgba($neon-pink, 0.3);
+    transform: translateY(-2px);
   }
-}
 
-.nav-link:hover {
-  color: #ff00ff;
-  text-shadow: 0 0 5px rgba(255, 0, 255, 0.5);
-}
+  &.active {
+    background: rgba($neon-purple, 0.2);
+    color: $neon-pink;
+    box-shadow: 0 0 15px rgba($neon-purple, 0.4);
+  }
 
-.nav-link.active {
-  background: rgba(188, 19, 254, 0.2);
-  color: #ff00ff;
-  box-shadow: 0 0 10px rgba(188, 19, 254, 0.3);
-}
+  &.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: $gradient-accent;
+    box-shadow: 0 0 10px rgba($neon-purple, 0.5);
+  }
 
-.nav-link.active::after {
-  content: '';
-  position: absolute;
-  bottom: -5px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, #bc13fe, #00f0ff);
+  @include respond-to(sm) {
+    font-size: $font-sm;
+    padding: $spacing-xs $spacing-sm;
+  }
 }
 
 .nav-container {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: $spacing-xl;
 
-  @media (max-width: 768px) {
+  @include respond-to(sm) {
     flex-direction: column;
-    gap: 1rem;
+    gap: $spacing-md;
     width: 100%;
   }
 }
@@ -177,24 +192,24 @@ const toggleLanguage = () => {
 }
 
 .language-btn {
-  background: rgba(188, 19, 254, 0.2);
-  border: 1px solid #bc13fe;
-  border-radius: 5px;
-  color: #00f0ff;
-  padding: 0.5rem 1rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-weight: 500;
+  @include cyber-button($bg-color: transparent, $text-color: $neon-blue);
+  padding: $spacing-sm $spacing-md;
+  font-size: $font-sm;
+  border-radius: $radius-lg;
+  background: rgba($neon-purple, 0.2);
+  border: 1px solid $neon-purple;
+  color: $neon-blue;
 
-  @media (max-width: 768px) {
-    padding: 0.4rem 0.8rem;
-    font-size: 0.9rem;
+  &:hover {
+    background: rgba($neon-purple, 0.3);
+    color: $neon-pink;
+    box-shadow: 0 0 15px rgba($neon-purple, 0.5);
+    transform: translateY(-2px);
   }
-}
 
-.language-btn:hover {
-  background: rgba(188, 19, 254, 0.3);
-  color: #ff00ff;
-  box-shadow: 0 0 10px rgba(188, 19, 254, 0.5);
+  @include respond-to(sm) {
+    padding: $spacing-xs $spacing-sm;
+    font-size: $font-xs;
+  }
 }
 </style>

@@ -230,7 +230,7 @@ const dealCards = () => {
   // 使用循环替代递归调用，避免卡死
   const processNextCard = async () => {
     // 洗牌动画
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise(resolve => setTimeout(resolve, 800));
     currentDealStep.value = 1;
 
     // 逐张抽牌
@@ -253,7 +253,7 @@ const dealCards = () => {
       // 使用GSAP动画
       if (cardsContainer.value) {
         // 等待DOM更新
-        await new Promise(resolve => setTimeout(resolve, 100));
+        await new Promise(resolve => setTimeout(resolve, 50));
 
         const cardElements = cardsContainer.value.querySelectorAll('.tarot-card');
         if (cardElements[i]) {
@@ -272,7 +272,7 @@ const dealCards = () => {
               rotation: (i - 1) * 15,
               scale: 1,
               opacity: 1,
-              duration: 0.8,
+              duration: 0.5,
               ease: 'power2.out',
             }
           );
@@ -280,12 +280,12 @@ const dealCards = () => {
       }
 
       // 等待动画完成再继续
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      await new Promise(resolve => setTimeout(resolve, 300));
     }
 
     // 翻牌
     currentDealStep.value = cardCount.value + 1;
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await new Promise(resolve => setTimeout(resolve, 500));
 
     // 逐张翻牌
     for (let i = 0; i < cardCount.value; i++) {
@@ -304,18 +304,18 @@ const dealCards = () => {
         if (cardElements[i]) {
           gsap.to(cardElements[i] as any, {
             rotationY: 180,
-            duration: 0.6,
+            duration: 0.4,
           });
         }
       }
 
-      await new Promise(resolve => setTimeout(resolve, 300));
+      await new Promise(resolve => setTimeout(resolve, 200));
     }
 
     currentDealStep.value = cardCount.value + 2;
 
     // 完成动画
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    await new Promise(resolve => setTimeout(resolve, 500));
     const cardResults = dealtCards.value.map(card => ({
       number: card.number,
       suit: card.suit,
@@ -328,6 +328,9 @@ const dealCards = () => {
 </script>
 
 <style scoped lang="scss">
+@import '../styles/variables';
+@import '../styles/mixins';
+
 .tarot-animation-container {
   width: 100%;
   height: 100%;
@@ -335,7 +338,7 @@ const dealCards = () => {
   justify-content: center;
   align-items: center;
   position: relative;
-  perspective: 1000px;
+  perspective: 1200px;
 }
 
 .cards-container {
@@ -350,31 +353,38 @@ const dealCards = () => {
 .card-pile {
   position: relative;
   cursor: pointer;
-  perspective: 1000px;
+  perspective: 1200px;
   transform-style: preserve-3d;
-  margin-bottom: 50px;
+  margin-bottom: 60px;
+  transition: all $transition-normal ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
 }
 
 .card-back {
   width: 80px;
   height: 120px;
-  background: linear-gradient(135deg, #8a2be2, #4b0082);
-  border-radius: 8px;
+  background: $gradient-purple-blue;
+  border-radius: $radius-md;
   position: absolute;
   top: 0;
   left: 0;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-  border: 2px solid #fff;
+  box-shadow: 0 5px 20px rgba($neon-purple, 0.4);
+  border: 2px solid $neon-blue;
   display: flex;
   justify-content: center;
   align-items: center;
+  animation: pulse 2s infinite;
 
   &::before {
     content: '';
     width: 60px;
     height: 100px;
-    border: 2px solid rgba(255, 255, 255, 0.7);
-    border-radius: 5px;
+    border: 2px solid rgba($neon-blue, 0.8);
+    border-radius: $radius-sm;
+    box-shadow: 0 0 15px rgba($neon-blue, 0.5);
   }
 
   &:nth-child(1) {
@@ -396,14 +406,15 @@ const dealCards = () => {
 
 .click-hint {
   position: absolute;
-  bottom: -40px;
+  bottom: -50px;
   left: 50%;
   transform: translateX(-50%);
-  color: #00f0ff;
-  font-size: 1rem;
+  color: $neon-blue;
+  font-size: $font-md;
   text-align: center;
-  width: 120px;
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  width: 140px;
+  text-shadow: 0 0 15px rgba($neon-blue, 0.7);
+  @include pulse-animation();
 }
 
 .dealing-animation {
@@ -432,16 +443,22 @@ const dealCards = () => {
   height: 120px;
   position: absolute;
   transform-style: preserve-3d;
-  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   cursor: pointer;
   transform-origin: center;
+  box-shadow: 0 5px 20px rgba($neon-purple, 0.3);
 
   &.in-deck {
     transform: translate(0, 0) rotate(0deg);
   }
 
   &.dealt {
-    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  &:hover {
+    transform: scale(1.1) !important;
+    box-shadow: 0 8px 25px rgba($neon-pink, 0.5);
   }
 }
 
@@ -451,17 +468,17 @@ const dealCards = () => {
   width: 100%;
   height: 100%;
   backface-visibility: hidden;
-  border-radius: 8px;
+  border-radius: $radius-md;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 5px 20px rgba($neon-purple, 0.3);
 }
 
 .card-back {
-  background: linear-gradient(135deg, #8a2be2, #4b0082);
-  border: 2px solid #fff;
+  background: $gradient-purple-blue;
+  border: 2px solid $neon-blue;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -470,37 +487,42 @@ const dealCards = () => {
     content: '';
     width: 60px;
     height: 100px;
-    border: 2px solid rgba(255, 255, 255, 0.7);
-    border-radius: 5px;
+    border: 2px solid rgba($neon-blue, 0.8);
+    border-radius: $radius-sm;
+    box-shadow: 0 0 15px rgba($neon-blue, 0.5);
   }
 }
 
 .card-front {
-  background: linear-gradient(135deg, #f8f8ff, #e6e6fa);
-  border: 2px solid #4b0082;
+  background: linear-gradient(135deg, $cyber-light, $cyber-dark);
+  border: 2px solid $neon-purple;
   transform: rotateY(180deg);
-  color: #000;
+  color: $text-primary;
   padding: 5px;
+  box-shadow: 0 5px 20px rgba($neon-purple, 0.4);
 }
 
 .card-symbol {
   font-size: 2rem;
   margin-bottom: 5px;
-  color: #4b0082;
+  color: $neon-purple;
+  text-shadow: 0 0 10px rgba($neon-purple, 0.7);
 }
 
 .card-name {
   font-size: 0.8rem;
   font-weight: bold;
   margin-bottom: 5px;
-  color: #4b0082;
+  color: $neon-blue;
   text-align: center;
+  text-shadow: 0 0 8px rgba($neon-blue, 0.5);
 }
 
 .card-number {
   font-size: 1rem;
   font-weight: bold;
-  color: #4b0082;
+  color: $neon-pink;
+  text-shadow: 0 0 8px rgba($neon-pink, 0.5);
 }
 
 .tarot-card:not(.revealed) .card-front {
@@ -521,8 +543,55 @@ const dealCards = () => {
   left: 0;
   right: 0;
   text-align: center;
-  color: #00f0ff;
-  font-size: 1.2rem;
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  color: $neon-blue;
+  font-size: $font-lg;
+  text-shadow: 0 0 15px rgba($neon-blue, 0.7);
+  @include gradient-text();
+}
+
+@include respond-to(sm) {
+  .card-back {
+    width: 60px;
+    height: 90px;
+  }
+
+  .tarot-card {
+    width: 60px;
+    height: 90px;
+  }
+
+  .remaining-cards .card-back {
+    width: 45px;
+    height: 67.5px;
+  }
+
+  .remaining-cards {
+    left: -150px;
+  }
+
+  .card-front {
+    padding: 3px;
+  }
+
+  .card-symbol {
+    font-size: 1.5rem;
+  }
+
+  .card-name {
+    font-size: 0.6rem;
+  }
+
+  .card-number {
+    font-size: 0.8rem;
+  }
+
+  .click-hint {
+    font-size: $font-sm;
+    width: 120px;
+  }
+
+  .progress-text {
+    font-size: $font-md;
+  }
 }
 </style>

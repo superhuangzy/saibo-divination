@@ -96,14 +96,46 @@ onMounted(() => {
 </script>
 
 <style scoped lang="scss">
+@import '../styles/variables';
+@import '../styles/mixins';
+
 .divination-process {
   min-height: 100vh;
-  padding: 2rem 1rem;
+  padding: $spacing-xl $spacing-lg;
+  background: $gradient-cyber;
+  padding-top: $spacing-3xl;
+
+  @include respond-to(sm) {
+    padding: $spacing-md $spacing-sm;
+    padding-top: $spacing-2xl;
+  }
 }
 
 .cyber-header {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: $spacing-xl;
+}
+
+.cyber-title {
+  @include gradient-text();
+  font-size: $font-2xl;
+  font-weight: 700;
+  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
+  margin-bottom: $spacing-md;
+
+  @include respond-to(sm) {
+    font-size: $font-xl;
+  }
+}
+
+.cyber-subtitle {
+  color: $neon-blue;
+  font-size: $font-lg;
+  text-shadow: 0 0 10px rgba($neon-blue, 0.6);
+
+  @include respond-to(sm) {
+    font-size: $font-md;
+  }
 }
 
 .content {
@@ -122,10 +154,19 @@ onMounted(() => {
 .animation-area {
   width: 100%;
   min-height: 400px;
-  margin-bottom: 2rem;
+  margin-bottom: $spacing-xl;
   display: flex;
   justify-content: center;
   align-items: center;
+  @include cyber-card('glass');
+  @include glass-effect(0.1);
+  border-radius: $radius-xl;
+  padding: $spacing-lg;
+
+  @include respond-to(sm) {
+    min-height: 350px;
+    padding: $spacing-md;
+  }
 }
 
 .processing {
@@ -135,10 +176,6 @@ onMounted(() => {
   justify-content: center;
   width: 100%;
   height: 100%;
-}
-
-@media (max-width: 768px) {
-  .divination-process { padding: 1rem; }
-  .animation-area { min-height: 350px; }
+  gap: $spacing-lg;
 }
 </style>

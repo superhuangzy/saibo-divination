@@ -46,68 +46,81 @@ const handleClick = () => {
 </script>
 
 <style scoped lang="scss">
+@import '../styles/variables';
+@import '../styles/mixins';
+
 .divination-card {
-  background: rgba(20, 20, 40, 0.7);
-  border: 1px solid #bc13fe;
-  border-radius: 10px;
-  padding: 1.5rem;
+  @include cyber-card();
+  @include glass-effect(0.15);
+  padding: $spacing-lg;
   text-align: center;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 15px rgba(188, 19, 254, 0.2);
+  transition: all $transition-normal ease;
   position: relative;
   overflow: hidden;
-}
 
-.divination-card:hover:not(.disabled) {
-  transform: translateY(-5px);
-  box-shadow: 0 5px 25px rgba(188, 19, 254, 0.5);
-  border-color: #00f0ff;
-}
+  &:hover:not(.disabled) {
+    transform: translateY(-8px);
+    box-shadow: $glow-combo;
+    border-color: $neon-blue;
+  }
 
-.divination-card.disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 
-.divination-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-  transition: 0.5s;
-}
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: $transition-normal ease;
+  }
 
-.divination-card:hover:not(.disabled)::before {
-  left: 100%;
+  &:hover:not(.disabled)::before {
+    left: 100%;
+  }
 }
 
 .card-icon {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
+  font-size: $font-4xl;
+  margin-bottom: $spacing-md;
+  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
+  transition: all $transition-normal ease;
+
+  .divination-card:hover & {
+    transform: scale(1.1);
+    text-shadow: 0 0 20px rgba($neon-pink, 0.8);
+  }
 }
 
 .card-title {
-  color: #ff00ff;
-  margin-bottom: 0.5rem;
-  font-size: 1.3rem;
+  @include gradient-text();
+  margin-bottom: $spacing-sm;
+  font-size: $font-lg;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba($neon-purple, 0.5);
 }
 
 .card-description {
-  color: #00f0ff;
-  margin-bottom: 1rem;
-  font-size: 0.95rem;
-  line-height: 1.4;
+  color: $text-secondary;
+  margin-bottom: $spacing-md;
+  font-size: $font-sm;
+  line-height: 1.5;
 }
 
 .card-process {
-  color: #ffff00;
-  font-size: 0.85rem;
-  padding: 0.4rem;
-  background: rgba(0, 255, 255, 0.1);
-  border-radius: 5px;
+  color: $neon-yellow;
+  font-size: $font-xs;
+  padding: $spacing-xs $spacing-sm;
+  background: rgba($neon-blue, 0.1);
+  border-radius: $radius-lg;
+  border: 1px solid rgba($neon-blue, 0.3);
+  display: inline-block;
+  box-shadow: 0 0 10px rgba($neon-blue, 0.2);
 }
 </style>

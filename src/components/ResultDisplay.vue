@@ -33,58 +33,106 @@ defineProps<Props>();
 </script>
 
 <style scoped lang="scss">
+@import '../styles/variables';
+@import '../styles/mixins';
+
 .result-display {
-  background: rgba(20, 20, 40, 0.7);
-  border: 1px solid #bc13fe;
-  border-radius: 10px;
-  padding: 2rem;
-  box-shadow: 0 0 20px rgba(188, 19, 254, 0.3);
+  @include cyber-card();
+  @include glass-effect(0.2);
+  padding: $spacing-xl;
+  box-shadow: $glow-purple;
+  border-radius: $radius-xl;
 }
 
 .result-header {
   display: flex;
   align-items: center;
-  margin-bottom: 2rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(188, 19, 254, 0.3);
+  margin-bottom: $spacing-xl;
+  padding-bottom: $spacing-md;
+  border-bottom: 1px solid rgba($neon-purple, 0.3);
+  border-radius: $radius-lg;
 }
 
 .result-icon {
-  font-size: 2.5rem;
-  margin-right: 1rem;
+  font-size: $font-4xl;
+  margin-right: $spacing-lg;
+  text-shadow: 0 0 20px rgba($neon-purple, 0.7);
+  transition: all $transition-normal ease;
+
+  .result-display:hover & {
+    transform: scale(1.1) rotate(5deg);
+    text-shadow: 0 0 25px rgba($neon-pink, 0.9);
+  }
 }
 
 .result-title {
-  color: #ff00ff;
-  font-size: 1.8rem;
+  @include gradient-text();
+  font-size: $font-2xl;
   margin: 0;
+  font-weight: 700;
+  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
 }
 
 .result-content {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: $spacing-lg;
 }
 
 .result-main {
-  background: rgba(8, 8, 16, 0.5);
-  border: 1px solid #00f0ff;
-  border-radius: 8px;
-  padding: 1.5rem;
-  min-height: 150px;
+  @include cyber-card('secondary');
+  @include glass-effect(0.1);
+  padding: $spacing-lg;
+  min-height: 200px;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: $radius-lg;
+  box-shadow: $glow-blue;
 }
 
 .result-interpretation h3 {
-  color: #ff00ff;
-  margin-bottom: 0.5rem;
+  @include gradient-text();
+  margin-bottom: $spacing-md;
+  font-size: $font-xl;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba($neon-purple, 0.5);
 }
 
 .result-interpretation p {
-  color: #00f0ff;
-  line-height: 1.6;
-  font-size: 1.1rem;
+  color: $text-primary;
+  line-height: 1.7;
+  font-size: $font-md;
+  background: rgba($cyber-darker, 0.5);
+  padding: $spacing-md;
+  border-radius: $radius-lg;
+  border: 1px solid rgba($neon-blue, 0.2);
+  box-shadow: 0 0 15px rgba($neon-blue, 0.1);
+}
+
+@include respond-to(sm) {
+  .result-display {
+    padding: $spacing-lg;
+  }
+
+  .result-header {
+    flex-direction: column;
+    text-align: center;
+    gap: $spacing-md;
+  }
+
+  .result-icon {
+    margin-right: 0;
+    font-size: $font-3xl;
+  }
+
+  .result-title {
+    font-size: $font-xl;
+  }
+
+  .result-main {
+    min-height: 150px;
+    padding: $spacing-md;
+  }
 }
 </style>

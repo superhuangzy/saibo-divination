@@ -221,31 +221,46 @@ const handleFileImport = async (event: Event) => {
 </script>
 
 <style scoped lang="scss">
+@import '../styles/variables';
+@import '../styles/mixins';
+
 .history-view {
-  padding: 2rem;
+  padding: $spacing-xl;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0c0c14 0%, #141428 100%);
+  background: $gradient-cyber;
+  padding-top: $spacing-3xl;
+
+  @include respond-to(sm) {
+    padding: $spacing-md;
+    padding-top: $spacing-2xl;
+  }
 }
 
 .cyber-header {
   text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: $spacing-xl;
 }
 
 .cyber-title {
-  font-size: 2.5rem;
+  @include gradient-text();
+  font-size: $font-2xl;
   font-weight: 700;
-  background: linear-gradient(90deg, #bc13fe, #00f0ff, #ff00ff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 10px rgba(188, 19, 254, 0.5);
-  margin-bottom: 1rem;
+  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
+  margin-bottom: $spacing-md;
+
+  @include respond-to(sm) {
+    font-size: $font-xl;
+  }
 }
 
 .cyber-subtitle {
-  font-size: 1.2rem;
-  color: #00f0ff;
-  text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
+  color: $neon-blue;
+  font-size: $font-lg;
+  text-shadow: 0 0 10px rgba($neon-blue, 0.6);
+
+  @include respond-to(sm) {
+    font-size: $font-md;
+  }
 }
 
 .history-container {
@@ -257,108 +272,146 @@ const handleFileImport = async (event: Event) => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(20, 20, 40, 0.7);
-  border: 1px solid #00f0ff;
-  border-radius: 10px;
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+  @include cyber-card('secondary');
+  @include glass-effect(0.1);
+  border-radius: $radius-xl;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-xl;
+  box-shadow: $glow-blue;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+
+  @include respond-to(sm) {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 
 .filter-group {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: $spacing-md;
+
+  @include respond-to(sm) {
+    justify-content: center;
+  }
 }
 
 .filter-group label {
-  color: #ff00ff;
+  color: $neon-pink;
   font-weight: bold;
+  text-shadow: 0 0 8px rgba($neon-pink, 0.5);
 }
 
 .filter-group select {
-  background: rgba(8, 8, 16, 0.7);
-  border: 1px solid #bc13fe;
-  border-radius: 5px;
-  padding: 0.5rem;
-  color: #00f0ff;
+  background: rgba($cyber-darker, 0.8);
+  border: 1px solid $neon-purple;
+  border-radius: $radius-lg;
+  padding: $spacing-sm $spacing-md;
+  color: $neon-blue;
+  font-family: inherit;
+  font-size: $font-sm;
+  transition: all $transition-normal ease;
+  backdrop-filter: blur(10px);
+
+  &:focus {
+    outline: none;
+    border-color: $neon-blue;
+    box-shadow: $glow-blue;
+    transform: translateY(-2px);
+  }
+
+  &::placeholder {
+    color: $text-muted;
+  }
 }
 
-.filter-group select:focus {
-  outline: none;
-  border-color: #00f0ff;
-  box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
-}
+.filter-actions {
+  display: flex;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
 
-.cyber-button {
-  padding: 12px 25px;
-  background: linear-gradient(90deg, #bc13fe, #00f0ff);
-  color: #0c0c14;
-  font-weight: bold;
-  border: none;
-  border-radius: 30px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 15px rgba(188, 19, 254, 0.5);
-}
-
-.cyber-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 20px rgba(188, 19, 254, 0.8);
-}
-
-.cyber-button.secondary {
-  background: transparent;
-  border: 1px solid #00f0ff;
-  color: #00f0ff;
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
-}
-
-.cyber-button.secondary:hover {
-  background: rgba(0, 240, 255, 0.1);
-  box-shadow: 0 5px 20px rgba(0, 240, 255, 0.5);
+  @include respond-to(sm) {
+    justify-content: center;
+  }
 }
 
 .history-list {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: $spacing-lg;
 }
 
 .history-item {
-  background: rgba(20, 20, 40, 0.7);
-  border: 1px solid #bc13fe;
-  border-radius: 10px;
-  padding: 1.5rem;
-  box-shadow: 0 0 15px rgba(188, 19, 254, 0.2);
+  @include cyber-card();
+  @include glass-effect(0.15);
+  border-radius: $radius-xl;
+  padding: $spacing-lg;
+  box-shadow: $glow-purple;
+  transition: all $transition-normal ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $glow-combo;
+  }
+
+  @include respond-to(sm) {
+    padding: $spacing-md;
+  }
 }
 
 .item-header {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(188, 19, 254, 0.3);
+  align-items: center;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-sm;
+  border-bottom: 1px solid rgba($neon-purple, 0.3);
+
+  @include respond-to(sm) {
+    flex-direction: column;
+    gap: $spacing-sm;
+    text-align: center;
+  }
 }
 
 .item-type {
-  color: #ff00ff;
+  @include gradient-text();
   font-weight: bold;
+  text-shadow: 0 0 10px rgba($neon-purple, 0.5);
 }
 
 .item-date {
-  color: #00f0ff;
-  font-size: 0.9rem;
+  color: $neon-blue;
+  font-size: $font-sm;
+  text-shadow: 0 0 8px rgba($neon-blue, 0.5);
 }
 
 .item-content {
   display: flex;
-  margin-bottom: 1rem;
+  margin-bottom: $spacing-md;
+  gap: $spacing-md;
+
+  @include respond-to(sm) {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
 }
 
 .item-icon {
-  font-size: 2rem;
-  margin-right: 1rem;
+  font-size: $font-3xl;
+  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
+  transition: all $transition-normal ease;
+
+  .history-item:hover & {
+    transform: scale(1.1) rotate(5deg);
+    text-shadow: 0 0 20px rgba($neon-pink, 0.8);
+  }
+
+  @include respond-to(sm) {
+    font-size: $font-2xl;
+  }
 }
 
 .item-details {
@@ -368,41 +421,54 @@ const handleFileImport = async (event: Event) => {
 .item-question,
 .item-result,
 .item-interpretation {
-  color: #00f0ff;
-  margin-bottom: 0.5rem;
-  line-height: 1.4;
+  color: $text-primary;
+  margin-bottom: $spacing-sm;
+  line-height: 1.5;
+  background: rgba($cyber-darker, 0.5);
+  padding: $spacing-sm;
+  border-radius: $radius-lg;
+  border: 1px solid rgba($neon-blue, 0.2);
+  box-shadow: 0 0 10px rgba($neon-blue, 0.1);
 }
 
 .item-question strong,
 .item-result strong,
 .item-interpretation strong {
-  color: #ff00ff;
+  color: $neon-pink;
+  text-shadow: 0 0 8px rgba($neon-pink, 0.5);
 }
 
 .tarot-history-list {
   list-style-type: none;
   padding: 0;
-  margin: 0.2rem 0;
+  margin: $spacing-xs 0;
 }
 
 .tarot-history-list li {
-  margin-bottom: 0.2rem;
+  margin-bottom: $spacing-xs;
+  color: $neon-blue;
+  text-shadow: 0 0 5px rgba($neon-blue, 0.3);
 }
 
 .item-actions {
   display: flex;
-  gap: 1rem;
-}
+  gap: $spacing-sm;
+  flex-wrap: wrap;
 
-.cyber-button.small {
-  padding: 8px 15px;
-  font-size: 0.9rem;
+  @include respond-to(sm) {
+    justify-content: center;
+  }
 }
 
 .no-records {
   text-align: center;
-  color: #00f0ff;
-  font-size: 1.2rem;
-  padding: 3rem;
+  color: $neon-blue;
+  font-size: $font-lg;
+  padding: $spacing-2xl;
+  @include cyber-card('secondary');
+  @include glass-effect(0.1);
+  border-radius: $radius-xl;
+  box-shadow: $glow-purple;
+  text-shadow: 0 0 10px rgba($neon-blue, 0.6);
 }
 </style>

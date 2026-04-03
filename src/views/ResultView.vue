@@ -381,245 +381,377 @@ const goHome = () => {
 </script>
 
 <style scoped lang="scss">
+@import '../styles/variables';
+@import '../styles/mixins';
+
 .result-view {
   position: relative;
   min-height: 100vh;
-  padding: 20px;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  padding: $spacing-xl;
+  background: $gradient-cyber;
+  color: $text-primary;
+  padding-top: $spacing-3xl;
+
+  @include respond-to(sm) {
+    padding: $spacing-md;
+    padding-top: $spacing-2xl;
+  }
 }
 
 .result-container {
   max-width: 800px;
   margin: 0 auto;
-  padding: 20px;
-  background-color: var(--bg-secondary);
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: $spacing-xl;
+  @include cyber-card();
+  @include glass-effect(0.15);
+  border-radius: $radius-xl;
+  box-shadow: $glow-purple;
+
+  @include respond-to(sm) {
+    padding: $spacing-lg;
+  }
 }
 
 h2 {
-  color: var(--accent-primary);
-  margin-bottom: 20px;
+  @include gradient-text();
+  margin-bottom: $spacing-xl;
   text-align: center;
+  font-size: $font-2xl;
+  font-weight: 700;
+  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
+
+  @include respond-to(sm) {
+    font-size: $font-xl;
+  }
 }
 
 h3 {
-  color: var(--accent-secondary);
-  margin-top: 20px;
-  margin-bottom: 10px;
+  @include gradient-text();
+  margin-top: $spacing-lg;
+  margin-bottom: $spacing-md;
+  font-size: $font-lg;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba($neon-purple, 0.5);
+
+  @include respond-to(sm) {
+    font-size: $font-md;
+  }
 }
 
 .hexagram-display {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 20px;
-  padding: 15px;
-  background-color: var(--bg-tertiary);
-  border-radius: 8px;
+  align-items: center;
+  margin-bottom: $spacing-lg;
+  padding: $spacing-md;
+  @include cyber-card('secondary');
+  @include glass-effect(0.1);
+  border-radius: $radius-lg;
+  box-shadow: $glow-blue;
+
+  @include respond-to(sm) {
+    flex-direction: column;
+    gap: $spacing-md;
+    text-align: center;
+  }
 }
 
 .hexagram-name,
 .hexagram-image {
-  font-size: 18px;
+  font-size: $font-lg;
   font-weight: bold;
+  color: $neon-blue;
+  text-shadow: 0 0 10px rgba($neon-blue, 0.5);
+
+  @include respond-to(sm) {
+    font-size: $font-md;
+  }
 }
 
 .yao-details {
-  margin-bottom: 20px;
+  margin-bottom: $spacing-lg;
 }
 
 .yao-item {
   display: flex;
   justify-content: space-between;
-  padding: 10px;
-  margin-bottom: 5px;
-  background-color: var(--bg-tertiary);
-  border-radius: 5px;
+  align-items: center;
+  padding: $spacing-md;
+  margin-bottom: $spacing-sm;
+  @include cyber-card('secondary');
+  @include glass-effect(0.1);
+  border-radius: $radius-lg;
+  transition: all $transition-normal ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $glow-combo;
+  }
+
+  @include respond-to(sm) {
+    flex-direction: column;
+    gap: $spacing-sm;
+    text-align: center;
+  }
 }
 
 .yao-position {
   font-weight: bold;
+  color: $neon-pink;
+  text-shadow: 0 0 8px rgba($neon-pink, 0.5);
+}
+
+.yao-type {
+  color: $text-secondary;
 }
 
 .yao-changing {
-  color: var(--accent-primary);
+  color: $neon-yellow;
   font-weight: bold;
-  font-size: 0.9rem;
+  font-size: $font-sm;
+  padding: $spacing-xs $spacing-sm;
+  background: rgba($neon-yellow, 0.1);
+  border-radius: $radius-full;
+  border: 1px solid rgba($neon-yellow, 0.3);
+  box-shadow: 0 0 10px rgba($neon-yellow, 0.2);
 }
 
 .yao-line {
   display: flex;
-  margin-bottom: 10px;
-  padding: 10px;
-  background-color: var(--bg-tertiary);
-  border-radius: 5px;
+  flex-direction: column;
+  margin-bottom: $spacing-md;
+  padding: $spacing-md;
+  @include cyber-card('secondary');
+  @include glass-effect(0.1);
+  border-radius: $radius-lg;
+
+  @include respond-to(sm) {
+    padding: $spacing-sm;
+  }
 }
 
 .yao-line-title {
   font-weight: bold;
-  margin-right: 10px;
-  min-width: 60px;
+  margin-bottom: $spacing-sm;
+  color: $neon-pink;
+  text-shadow: 0 0 8px rgba($neon-pink, 0.5);
 }
 
 .yao-line-content {
   flex: 1;
-  line-height: 1.5;
+  line-height: 1.6;
+  color: $text-primary;
 }
 
 .tarot-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 15px;
-  margin-bottom: 20px;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-lg;
+
+  @include respond-to(sm) {
+    grid-template-columns: 1fr;
+    gap: $spacing-md;
+  }
 }
 
 .tarot-card-result {
-  padding: 15px;
-  background-color: var(--bg-tertiary);
-  border-radius: 8px;
+  padding: $spacing-lg;
+  @include cyber-card('secondary');
+  @include glass-effect(0.1);
+  border-radius: $radius-lg;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
+  transition: all $transition-normal ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $glow-combo;
+  }
+
+  @include respond-to(sm) {
+    padding: $spacing-md;
+  }
 }
 
 .card-symbol {
-  font-size: 24px;
-  margin-bottom: 5px;
+  font-size: $font-3xl;
+  margin-bottom: $spacing-sm;
+  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
+
+  @include respond-to(sm) {
+    font-size: $font-2xl;
+  }
 }
 
 .card-name {
   font-weight: bold;
-  margin-bottom: 5px;
-  font-size: 16px;
+  margin-bottom: $spacing-sm;
+  font-size: $font-md;
+  color: $neon-blue;
+  text-shadow: 0 0 10px rgba($neon-blue, 0.5);
 }
 
 .card-meaning {
-  font-size: 14px;
-  color: var(--text-secondary);
+  font-size: $font-sm;
+  color: $text-secondary;
   line-height: 1.4;
+  text-align: left;
 }
 
 .poem-result {
-  margin-bottom: 20px;
+  margin-bottom: $spacing-lg;
 }
 
 .poem-rank {
-  padding: 10px;
-  margin-bottom: 15px;
-  border-radius: 5px;
+  padding: $spacing-md;
+  margin-bottom: $spacing-lg;
+  border-radius: $radius-lg;
   text-align: center;
   font-weight: bold;
+  font-size: $font-lg;
+  text-shadow: 0 0 15px rgba($neon-yellow, 0.6);
+  border: 1px solid rgba($neon-yellow, 0.3);
+  box-shadow: 0 0 20px rgba($neon-yellow, 0.2);
 }
 
 .rank-very-good {
-  background-color: rgba(76, 175, 80, 0.2);
-  color: #4caf50;
+  background: rgba($neon-green, 0.1);
+  color: $neon-green;
+  border-color: rgba($neon-green, 0.3);
+  box-shadow: 0 0 20px rgba($neon-green, 0.2);
 }
 
 .rank-good {
-  background-color: rgba(139, 195, 74, 0.2);
-  color: #8bc34a;
+  background: rgba($neon-blue, 0.1);
+  color: $neon-blue;
+  border-color: rgba($neon-blue, 0.3);
+  box-shadow: 0 0 20px rgba($neon-blue, 0.2);
 }
 
 .rank-neutral {
-  background-color: rgba(255, 193, 7, 0.2);
-  color: #ffc107;
+  background: rgba($neon-yellow, 0.1);
+  color: $neon-yellow;
+  border-color: rgba($neon-yellow, 0.3);
+  box-shadow: 0 0 20px rgba($neon-yellow, 0.2);
 }
 
 .rank-bad {
-  background-color: rgba(255, 152, 0, 0.2);
-  color: #ff9800;
+  background: rgba($neon-pink, 0.1);
+  color: $neon-pink;
+  border-color: rgba($neon-pink, 0.3);
+  box-shadow: 0 0 20px rgba($neon-pink, 0.2);
 }
 
 .rank-very-bad {
-  background-color: rgba(244, 67, 54, 0.2);
-  color: #f44336;
+  background: rgba($neon-red, 0.1);
+  color: $neon-red;
+  border-color: rgba($neon-red, 0.3);
+  box-shadow: 0 0 20px rgba($neon-red, 0.2);
 }
 
 .poem-title {
-  padding: 15px;
-  margin-bottom: 15px;
-  background-color: var(--bg-tertiary);
-  border-radius: 8px;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+  @include cyber-card('secondary');
+  @include glass-effect(0.1);
+  border-radius: $radius-lg;
   text-align: center;
+  box-shadow: $glow-blue;
 }
 
 .poem-title h3 {
-  color: var(--accent-primary);
+  @include gradient-text();
   margin: 0;
-  font-size: 1.2rem;
+  font-size: $font-xl;
+  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
+
+  @include respond-to(sm) {
+    font-size: $font-lg;
+  }
 }
 
 .poem-content,
 .poem-meaning {
-  padding: 15px;
-  margin-bottom: 15px;
-  background-color: var(--bg-tertiary);
-  border-radius: 8px;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+  @include cyber-card('secondary');
+  @include glass-effect(0.1);
+  border-radius: $radius-lg;
+
+  @include respond-to(sm) {
+    padding: $spacing-md;
+  }
 }
 
 .interpretation {
-  padding: 15px;
-  background-color: var(--bg-tertiary);
-  border-radius: 8px;
-  margin-top: 20px;
+  padding: $spacing-lg;
+  @include cyber-card('secondary');
+  @include glass-effect(0.1);
+  border-radius: $radius-lg;
+  margin-top: $spacing-lg;
+  box-shadow: $glow-purple;
+
+  @include respond-to(sm) {
+    padding: $spacing-md;
+  }
 }
 
 .interpretation h3 {
-  color: var(--accent-primary);
-  margin-bottom: 15px;
+  @include gradient-text();
+  margin-bottom: $spacing-md;
   text-align: center;
+  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
 }
 
 .interpretation p {
   white-space: pre-line;
   line-height: 1.6;
+  color: $text-primary;
 }
 
 .result-actions {
   display: flex;
   justify-content: center;
-  gap: 15px;
-  margin-top: 30px;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+  margin-top: $spacing-xl;
+
+  @include respond-to(sm) {
+    flex-direction: column;
+    align-items: center;
+  }
 }
 
 .action-btn {
-  padding: 10px 20px;
-  background-color: var(--accent-primary);
-  color: white;
-  border: none;
-  border-radius: 5px;
+  @include cyber-button();
+  padding: $spacing-sm $spacing-lg;
+  font-size: $font-sm;
+  border-radius: $radius-full;
   cursor: pointer;
-  transition: background-color 0.3s;
-}
+  transition: all $transition-normal ease;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 
-.action-btn:hover {
-  background-color: var(--accent-secondary);
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $glow-combo;
+  }
+
+  @include respond-to(sm) {
+    width: 80%;
+    text-align: center;
+  }
 }
 
 .no-result {
   text-align: center;
-  padding: 40px;
-}
-
-@media (max-width: 768px) {
-  .result-container {
-    padding: 15px;
-  }
-
-  .tarot-cards {
-    grid-template-columns: 1fr;
-  }
-
-  .result-actions {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .action-btn {
-    width: 80%;
-  }
+  padding: $spacing-2xl;
+  @include cyber-card('secondary');
+  @include glass-effect(0.1);
+  border-radius: $radius-lg;
+  box-shadow: $glow-purple;
 }
 </style>

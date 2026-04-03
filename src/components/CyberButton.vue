@@ -38,73 +38,64 @@ const handleClick = () => {
 </script>
 
 <style scoped lang="scss">
+@import '../styles/variables';
+@import '../styles/mixins';
+
 .cyber-button {
-  font-family: inherit;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-  outline: none;
+  @include cyber-button();
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 /* Variants */
 .cyber-button.primary {
-  background: linear-gradient(90deg, #bc13fe, #00f0ff);
-  color: #0c0c14;
-  box-shadow: 0 0 15px rgba(188, 19, 254, 0.5);
+  @include cyber-button();
 }
 
 .cyber-button.secondary {
   background: transparent;
-  border: 1px solid #00f0ff;
-  color: #00f0ff;
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+  border: 1px solid $neon-blue;
+  color: $neon-blue;
+  box-shadow: 0 0 20px rgba($neon-blue, 0.3);
+
+  &:hover:not(.disabled) {
+    background: rgba($neon-blue, 0.1);
+    box-shadow: 0 0 30px rgba($neon-blue, 0.5);
+    transform: translateY(-3px);
+  }
 }
 
 .cyber-button.ghost {
   background: transparent;
-  border: 1px solid #bc13fe;
-  color: #bc13fe;
-  box-shadow: 0 0 15px rgba(188, 19, 254, 0.2);
+  border: 1px solid $neon-purple;
+  color: $neon-purple;
+  box-shadow: 0 0 20px rgba($neon-purple, 0.2);
+
+  &:hover:not(.disabled) {
+    background: rgba($neon-purple, 0.1);
+    box-shadow: 0 0 30px rgba($neon-purple, 0.3);
+    transform: translateY(-3px);
+  }
 }
 
 /* Sizes */
 .cyber-button.small {
-  padding: 8px 15px;
-  font-size: 0.9rem;
-  border-radius: 20px;
+  padding: $spacing-sm $spacing-lg;
+  font-size: $font-sm;
+  border-radius: $radius-full;
 }
 
 .cyber-button.medium {
-  padding: 12px 25px;
-  font-size: 1rem;
-  border-radius: 30px;
+  padding: $spacing-md $spacing-xl;
+  font-size: $font-md;
+  border-radius: $radius-full;
 }
 
 .cyber-button.large {
-  padding: 15px 35px;
-  font-size: 1.1rem;
-  border-radius: 35px;
-}
-
-/* Hover effects */
-.cyber-button.primary:hover:not(.disabled) {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 20px rgba(188, 19, 254, 0.8);
-}
-
-.cyber-button.secondary:hover:not(.disabled) {
-  background: rgba(0, 240, 255, 0.1);
-  transform: translateY(-3px);
-  box-shadow: 0 5px 20px rgba(0, 240, 255, 0.5);
-}
-
-.cyber-button.ghost:hover:not(.disabled) {
-  background: rgba(188, 19, 254, 0.1);
-  transform: translateY(-3px);
-  box-shadow: 0 5px 20px rgba(188, 19, 254, 0.3);
+  padding: $spacing-lg $spacing-2xl;
+  font-size: $font-lg;
+  border-radius: $radius-full;
 }
 
 /* Disabled state */
@@ -114,29 +105,9 @@ const handleClick = () => {
   transform: none !important;
 }
 
-/* Active effect */
-.cyber-button:active:not(.disabled) {
-  transform: translateY(1px);
-}
-
-/* Glow effect */
-.cyber-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transition: 0.5s;
-}
-
-.cyber-button:hover:not(.disabled)::before {
-  left: 100%;
-}
-
+/* Focus effect */
 .cyber-button:focus-visible {
-  outline: 3px solid #00f0ff;
+  outline: 3px solid $neon-blue;
   outline-offset: 3px;
 }
 </style>

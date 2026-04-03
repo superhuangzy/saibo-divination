@@ -61,89 +61,135 @@ const getIcon = (typeId: string) => {
 </script>
 
 <style scoped lang="scss">
+@import '../styles/variables';
+@import '../styles/mixins';
+
 .divination-select {
-  padding: 2rem;
+  padding: $spacing-xl;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0c0c14 0%, #141428 100%);
+  background: $gradient-cyber;
+  padding-top: $spacing-3xl;
+
+  @include respond-to(sm) {
+    padding: $spacing-md;
+    padding-top: $spacing-2xl;
+  }
 }
 
 .cyber-header {
   text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: $spacing-xl;
 }
 
 .cyber-title {
-  font-size: 2.5rem;
+  @include gradient-text();
+  font-size: $font-2xl;
   font-weight: 700;
-  background: linear-gradient(90deg, #bc13fe, #00f0ff, #ff00ff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 10px rgba(188, 19, 254, 0.5);
-  margin-bottom: 1rem;
+  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
+  margin-bottom: $spacing-md;
+
+  @include respond-to(sm) {
+    font-size: $font-xl;
+  }
 }
 
 .cyber-subtitle {
-  font-size: 1.2rem;
-  color: #00f0ff;
-  text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
+  color: $neon-blue;
+  font-size: $font-lg;
+  text-shadow: 0 0 10px rgba($neon-blue, 0.6);
+
+  @include respond-to(sm) {
+    font-size: $font-md;
+  }
 }
 
 .divination-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: $spacing-xl;
   max-width: 1200px;
   margin: 0 auto;
+
+  @include respond-to(sm) {
+    gap: $spacing-md;
+  }
 }
 
 .divination-card {
-  background: rgba(20, 20, 40, 0.7);
-  border: 1px solid #bc13fe;
-  border-radius: 10px;
-  padding: 2rem;
+  @include cyber-card();
+  @include glass-effect(0.15);
+  padding: $spacing-lg;
   text-align: center;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 15px rgba(188, 19, 254, 0.2);
-}
+  transition: all $transition-normal ease;
+  box-shadow: $glow-purple;
 
-.divination-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 5px 25px rgba(188, 19, 254, 0.5);
-  border-color: #00f0ff;
-}
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $glow-combo;
+    border-color: $neon-blue;
+  }
 
-.divination-card:focus-visible {
-  outline: 3px solid #00f0ff;
-  outline-offset: 3px;
-  transform: translateY(-5px);
-  box-shadow: 0 5px 25px rgba(188, 19, 254, 0.5);
-  border-color: #00f0ff;
+  &:focus-visible {
+    outline: 3px solid $neon-blue;
+    outline-offset: 3px;
+    transform: translateY(-8px);
+    box-shadow: $glow-combo;
+    border-color: $neon-blue;
+  }
+
+  @include respond-to(sm) {
+    padding: $spacing-md;
+  }
 }
 
 .card-icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
+  font-size: $font-4xl;
+  margin-bottom: $spacing-md;
+  text-shadow: 0 0 15px rgba($neon-purple, 0.6);
+  transition: all $transition-normal ease;
+
+  .divination-card:hover & {
+    transform: scale(1.1);
+    text-shadow: 0 0 20px rgba($neon-pink, 0.8);
+  }
+
+  @include respond-to(sm) {
+    font-size: $font-3xl;
+  }
 }
 
 .divination-card h3 {
-  color: #ff00ff;
-  margin-bottom: 1rem;
-  font-size: 1.5rem;
+  @include gradient-text();
+  margin-bottom: $spacing-md;
+  font-size: $font-lg;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba($neon-purple, 0.5);
+
+  @include respond-to(sm) {
+    font-size: $font-md;
+  }
 }
 
 .divination-card p {
-  color: #00f0ff;
-  margin-bottom: 1.5rem;
-  font-size: 1rem;
+  color: $text-secondary;
+  margin-bottom: $spacing-md;
+  font-size: $font-sm;
   line-height: 1.5;
+
+  @include respond-to(sm) {
+    font-size: $font-xs;
+  }
 }
 
 .card-process {
-  color: #ffff00;
-  font-size: 0.9rem;
-  padding: 0.5rem;
-  background: rgba(0, 255, 255, 0.1);
-  border-radius: 5px;
+  color: $neon-yellow;
+  font-size: $font-xs;
+  padding: $spacing-xs $spacing-sm;
+  background: rgba($neon-blue, 0.1);
+  border-radius: $radius-lg;
+  border: 1px solid rgba($neon-blue, 0.3);
+  display: inline-block;
+  box-shadow: 0 0 10px rgba($neon-blue, 0.2);
 }
 </style>
