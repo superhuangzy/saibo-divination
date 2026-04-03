@@ -1,5 +1,5 @@
 <template>
-  <div class="history-view">
+  <div class="history-view" role="main">
     <div class="cyber-header">
       <h1 class="cyber-title">
         {{ $t('history.title') }}
@@ -12,12 +12,13 @@
     <div class="content">
       <div class="history-container">
         <!-- 筛选器 -->
-        <div class="filters">
+        <div class="filters" role="search">
           <div class="filter-group">
             <label for="type-filter">{{ $t('history.type') }}:</label>
             <select
               id="type-filter"
               v-model="filterType"
+              aria-label="筛选算卦类型"
             >
               <option value="">
                 全部
@@ -35,12 +36,14 @@
           <div class="filter-actions">
             <button
               class="cyber-button secondary"
+              aria-label="导出历史记录"
               @click="exportHistory"
             >
               导出记录
             </button>
             <button
               class="cyber-button secondary"
+              aria-label="导入历史记录"
               @click="triggerFileInput"
               style="margin-left: 1rem"
             >
@@ -51,10 +54,12 @@
               type="file"
               accept=".json"
               style="display: none"
+              aria-hidden="true"
               @change="handleFileImport"
             >
             <button
               class="cyber-button secondary"
+              aria-label="清空所有历史记录"
               @click="clearHistory"
               style="margin-left: 1rem"
             >
@@ -63,6 +68,7 @@
             <button
               class="cyber-button secondary"
               style="margin-left: 1rem"
+              aria-label="返回首页"
               @click="goHome"
             >
               {{ $t('divination.backBtn') }}
@@ -71,11 +77,18 @@
         </div>
 
         <!-- 历史记录列表 -->
-        <div class="history-list">
+        <div
+          class="history-list"
+          role="list"
+          aria-label="历史记录列表"
+        >
           <div
             v-for="record in filteredRecords"
             :key="record.id"
             class="history-item"
+            role="listitem"
+            tabindex="0"
+            :aria-label="`${$t(`divination.${record.type}`)} - ${formatDate(record.timestamp)}`"
           >
             <div class="item-header">
               <div class="item-type">
@@ -87,7 +100,7 @@
             </div>
 
             <div class="item-content">
-              <div class="item-icon">
+              <div class="item-icon" aria-hidden="true">
                 {{ getResultIcon(record.type) }}
               </div>
               <div class="item-details">
@@ -131,12 +144,14 @@
             <div class="item-actions">
               <button
                 class="cyber-button small"
+                :aria-label="`查看${$t(`divination.${record.type}`)}详情`"
                 @click="viewDetails(record.id)"
               >
                 {{ $t('history.viewBtn') }}
               </button>
               <button
                 class="cyber-button small secondary"
+                :aria-label="`删除此记录`"
                 @click="removeRecord(record.id)"
               >
                 {{ $t('history.deleteBtn') }}
@@ -147,6 +162,7 @@
           <div
             v-if="filteredRecords.length === 0"
             class="no-records"
+            role="status"
           >
             <p>{{ $t('history.empty') }}</p>
           </div>

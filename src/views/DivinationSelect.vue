@@ -1,5 +1,5 @@
 <template>
-  <div class="divination-select">
+  <div class="divination-select" role="main">
     <div class="cyber-header">
       <h1 class="cyber-title">
         {{ $t('divination.selectTitle') }}
@@ -10,14 +10,23 @@
     </div>
 
     <div class="content">
-      <div class="divination-grid">
+      <div
+        class="divination-grid"
+        role="list"
+        aria-label="算卦类型选择"
+      >
         <div
           v-for="type in divinationTypes"
           :key="type.id"
           class="divination-card"
+          role="listitem"
+          tabindex="0"
+          :aria-label="`${$t(`divination.${type.id}`)} - ${type.description}`"
           @click="selectDivination(type.id)"
+          @keydown.enter="selectDivination(type.id)"
+          @keydown.space.prevent="selectDivination(type.id)"
         >
-          <div class="card-icon">
+          <div class="card-icon" aria-hidden="true">
             {{ getIcon(type.id) }}
           </div>
           <h3>{{ $t(`divination.${type.id}`) }}</h3>
@@ -99,6 +108,14 @@ const getIcon = (typeId: string) => {
 }
 
 .divination-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 25px rgba(188, 19, 254, 0.5);
+  border-color: #00f0ff;
+}
+
+.divination-card:focus-visible {
+  outline: 3px solid #00f0ff;
+  outline-offset: 3px;
   transform: translateY(-5px);
   box-shadow: 0 5px 25px rgba(188, 19, 254, 0.5);
   border-color: #00f0ff;

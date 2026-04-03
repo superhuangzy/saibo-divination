@@ -3,6 +3,8 @@
     class="cyber-button"
     :class="[variant, size, { disabled }]"
     :disabled="disabled"
+    :aria-label="ariaLabel"
+    :aria-disabled="disabled"
     @click="handleClick"
   >
     <slot />
@@ -14,12 +16,14 @@ interface Props {
   variant?: 'primary' | 'secondary' | 'ghost';
   size?: 'small' | 'medium' | 'large';
   disabled?: boolean;
+  ariaLabel?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   variant: 'primary',
   size: 'medium',
   disabled: false,
+  ariaLabel: '',
 });
 
 const emit = defineEmits<{
@@ -129,5 +133,10 @@ const handleClick = () => {
 
 .cyber-button:hover:not(.disabled)::before {
   left: 100%;
+}
+
+.cyber-button:focus-visible {
+  outline: 3px solid #00f0ff;
+  outline-offset: 3px;
 }
 </style>
